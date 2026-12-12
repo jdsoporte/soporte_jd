@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+export interface Props { nombre: string; texto: string; href: string; boton: string; }
+const { nombre, texto, href, boton } = Astro.props;
+---
+<div class="buybar">
+  <div class="wrap">
+    <div><strong>{nombre}</strong><span>{texto}</span></div>
+    <div class="acts">
+      <a class="btn o" href={href} target="_blank" rel="noopener noreferrer">{boton} <Icon name="arrow" /></a>
+    </div>
+  </div>
+</div>

@@ -8,28 +8,17 @@ Página de Soporte JD (Montería, Córdoba) hecha en Astro. Se publica en **sopo
 soporte_jd/
 ├── public/
 │   ├── logo.jpg
-│   ├── img/                  Fotos de los servicios (ver abajo)
+│   ├── img/                  Fotos: camaras-1/2/3, computadores, ups, redes, medicta
 │   └── robots.txt
 ├── src/
-│   ├── components/
-│   │   ├── Navbar.astro
-│   │   ├── Hero.astro
-│   │   ├── Servicios.astro
-│   │   ├── Software.astro    Software, ERP y proyectos (Doret, DISTRIMAS)
-│   │   ├── Distrimas.astro
-│   │   ├── Proceso.astro
-│   │   ├── Contacto.astro
-│   │   ├── Footer.astro
-│   │   ├── Foto.astro        Foto con color de respaldo
-│   │   └── Icon.astro        Íconos SVG
-│   ├── data/
-│   │   └── servicios.ts      Textos, colores y fotos de los 5 servicios
-│   ├── layouts/
-│   │   └── Layout.astro      SEO, Open Graph y datos de negocio local
+│   ├── components/           Header, Footer, BuyBar, Icon y maquetas (MockDoret, MockMedicta, MockMenu)
+│   ├── layouts/Layout.astro  SEO, Open Graph y datos de negocio local (JSON-LD)
 │   ├── pages/
-│   │   └── index.astro
-│   └── styles/
-│       └── global.css
+│   │   ├── index.astro       Página principal
+│   │   ├── doret.astro       /doret/
+│   │   ├── medicta.astro     /medicta/
+│   │   └── menu-digital.astro /menu-digital/
+│   └── styles/global.css
 ├── astro.config.mjs
 ├── wrangler.jsonc            Configuración del Worker de Cloudflare
 └── package.json
@@ -44,11 +33,9 @@ npm run build     # genera la carpeta dist
 npm run preview
 ```
 
-## Fotos de los servicios
+## Fotos
 
-Van en `public/img/` con estos nombres exactos:
-`camaras.jpg`, `computadores.jpg`, `software.jpg`, `ups.jpg`, `redes.jpg`.
-Si una foto no existe, la tarjeta muestra el color del servicio con su ícono.
+Van en `public/img/` (ver lista arriba). Las maquetas de software usan datos ficticios.
 
 ## Publicación (Cloudflare)
 

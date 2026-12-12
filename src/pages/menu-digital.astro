@@ -1,0 +1,137 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import MockMenu from '../components/MockMenu.astro';
+import BuyBar from '../components/BuyBar.astro';
+
+const URL_COMPRA = "https://mimenudigital.soportejd.com/";
+const bloques = [
+  { icon: "menu", t: "Un menú que da ganas de pedir", items: ["Menú con tu logo, eslogan, colores y portada", "Categorías con foto, buscador, más vendidos y destacados", "Ofertas con precio anterior tachado", "Detalle con ingredientes, y opción de quitarlos", "Aviso de si el negocio está abierto o cerrado"] },
+  { icon: "phone", t: "Pedir es fácil", items: ["Carrito, y elección de domicilio o recoger en el local", "Valor del domicilio calculado por barrio", "Cuentas de pago (Nequi, Daviplata, Bancolombia, llave) con QR", "Propina voluntaria y campo para cupón", "El pedido llega completo a tu WhatsApp"] },
+  { icon: "star", t: "Después de pedir", items: ["Seguimiento en vivo del estado del pedido", "Encuesta de satisfacción de 1 a 5 estrellas", "Enlace propio y código QR, también en afiche PDF para imprimir"] },
+];
+const equipo = [
+  { icon: "table", t: "Pedidos bajo control", items: ["Estados configurables, de pendiente a entregado", "Aviso con sonido cuando entra un pedido", "Pedidos manuales de mostrador, llamada o WhatsApp", "Filtros, historial y notas internas por cliente"] },
+  { icon: "route", t: "Domicilios sin enredos", items: ["Asignación automática del domiciliario", "Vista «Mis entregas» con botón Cómo llegar", "Control del efectivo que debe entregar cada uno", "Barrios con valor y carga masiva desde Excel"] },
+  { icon: "store", t: "Mesas y salón", items: ["Salas, una cuenta por mesa o por persona", "Mover productos entre cuentas arrastrándolos", "Envío a cocina, para comer o para llevar", "Cobro en efectivo, transferencia o dividido, con propina"] },
+  { icon: "wallet", t: "Caja del día", items: ["Resumen de efectivo, transferencias, propinas y total", "Quién cobró cada cuenta", "Efectivo por recibir de cada domiciliario"] },
+  { icon: "printer", t: "Impresión de tickets", items: ["Tickets de cocina automáticos, en impresoras de 58 y 80 mm", "Impresoras de red por sede, hasta 8", "App Android para meseros", "Ticket CANCELADO si se anula un producto ya enviado"] },
+  { icon: "chart", t: "Estadísticas que se entienden", items: ["Ventas por día, semana o mes, con comparación", "Horas y días de mayor venta", "Productos más vendidos y desempeño por domiciliario", "Exporta a Excel, PDF o imagen"] },
+];
+const faqs = [
+  { q: "¿Mis clientes tienen que instalar algo para pedir?", a: "No. Funciona desde el navegador del celular y, si quieren, se instala como una app." },
+  { q: "¿Cómo me llegan los pedidos?", a: "El pedido llega completo a tu WhatsApp y al panel, con productos, dirección y forma de pago." },
+  { q: "¿Sirve para restaurantes con mesas y para domicilios?", a: "Sí. Maneja mesas y salas, cuentas por persona, domicilios con asignación de domiciliarios y caja del día." },
+  { q: "¿Imprime los tickets de cocina?", a: "Sí. Los tickets se imprimen solos en impresoras térmicas de 58 y 80 mm, y hay una app Android para meseros." },
+  { q: "¿Puedo manejar varias sedes?", a: "Sí. Cada sede tiene su propio catálogo, horario, barrios, domiciliarios, cuentas de pago, impresoras y pedidos, desde el mismo panel." },
+  { q: "¿Es difícil empezar?", a: "No. Una guía paso a paso, «Deja tu negocio listo», te lleva por lo esencial: logo, WhatsApp, horario, barrios y tu primer producto." },
+];
+const schemas = [
+  {
+    "@context": "https://schema.org", "@type": "SoftwareApplication",
+    "name": "Mi Menú Digital", "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+    "description": "Sistema para restaurantes y negocios de comida: pedidos por enlace o QR, mesas, domicilios, caja y tickets de cocina.",
+    "url": "https://soportejd.com/menu-digital/", "inLanguage": "es-CO",
+    "publisher": { "@id": "https://soportejd.com/#negocio" },
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://soportejd.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Mi Menú Digital", "item": "https://soportejd.com/menu-digital/" } ] },
+];
+---
+<Layout
+  title="Mi Menú Digital: pedidos, mesas y domicilios para restaurantes | Soporte JD"
+  description="Menú digital con pedidos por QR, control de mesas, domicilios, caja y tickets de cocina para restaurantes, cafeterías y panaderías. Hecho en Montería por Soporte JD."
+  keywords="menú digital, menú QR restaurante, software para restaurantes, pedidos por WhatsApp, control de mesas, domicilios, Mi Menú Digital, Montería, Soporte JD"
+  schemas={schemas}
+>
+
+<section class="phero">
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/">Soporte JD</a> / Mi Menú Digital</div>
+      <span class="kicker">Para restaurantes, cafeterías y panaderías</span>
+      <h1>Recibe pedidos, controla tus mesas y entrega más rápido.</h1>
+      <p class="sub">Tus clientes piden desde su celular con un enlace o un código QR. Tu equipo gestiona pedidos, mesas, domicilios y caja desde un panel sencillo.</p>
+      <div class="cta">
+        <a class="btn o" href={URL_COMPRA} target="_blank" rel="noopener noreferrer">Adquirir Mi Menú Digital <Icon name="arrow" /></a>
+        <a class="btn l" href="https://wa.me/573016537553?text=Quiero%20una%20demostraci%C3%B3n%20de%20Mi%20Men%C3%BA%20Digital" target="_blank" rel="noopener noreferrer">Pedir una demostración</a>
+      </div>
+      <div class="pill-row"><span>Pedido por WhatsApp</span><span>Cocina, mesas y domicilios</span><span>Se ve como tu marca</span></div>
+    </div>
+    <div style="display:grid;place-items:center"><MockMenu grande /></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Por qué elegirlo</span>
+      <h2>Todo conectado, de la mesa a la cocina.</h2>
+    </div>
+    <div class="grid3 reveal">
+      <div class="fc"><div class="ic"><Icon name="phone" /></div><h3>Tus clientes piden solos</h3><p>Ven tu menú con fotos, eligen, y el pedido te llega completo por WhatsApp y al panel.</p></div>
+      <div class="fc"><div class="ic"><Icon name="printer" /></div><h3>Los tickets se imprimen solos</h3><p>La cocina recibe cada comanda sin que nadie la teclee.</p></div>
+      <div class="fc"><div class="ic"><Icon name="lock" /></div><h3>Cada quien ve lo suyo</h3><p>Permisos por usuario: el cajero, el mesero y el domiciliario tienen su propia vista.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-alt">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Para tus clientes</span>
+      <h2>Un menú que da ganas de pedir.</h2>
+    </div>
+    <div class="grid3 reveal">
+      {bloques.map(m => <div class="fc"><div class="ic"><Icon name={m.icon} /></div><h3>{m.t}</h3><ul>{m.items.map(i => <li>{i}</li>)}</ul></div>)}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Para tu equipo</span>
+      <h2>Pedidos, mesas, caja y domicilios en un solo panel.</h2>
+    </div>
+    <div class="grid3 reveal">
+      {equipo.map(m => <div class="fc"><div class="ic"><Icon name={m.icon} /></div><h3>{m.t}</h3><ul>{m.items.map(i => <li>{i}</li>)}</ul></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="sec-alt">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Vende más</span>
+      <h2>Herramientas para llenar tu local y tus pedidos.</h2>
+    </div>
+    <div class="grid2 reveal">
+      <div class="fc"><div class="ic"><Icon name="tag" /></div><h3>Promociones</h3><ul><li>Cupones por porcentaje o valor fijo, con fechas y monto mínimo</li><li>Ofertas, destacados y más vendidos en el menú</li><li>Domicilio gratis programado por día o fecha</li><li>Propina voluntaria y descuento manual en el cobro</li></ul></div>
+      <div class="fc"><div class="ic"><Icon name="chart" /></div><h3>Seguimiento de campañas</h3><ul><li>Pixel de Meta, Google Tag Manager y Google Analytics 4</li><li>Encuestas para saber qué opinan tus clientes</li><li>Varias sedes con catálogo, horario, impresoras y pedidos propios</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:860px">
+    <div class="reveal"><span class="kicker">Preguntas frecuentes</span><h2 style="margin-bottom:32px">Lo que suelen preguntarnos.</h2></div>
+    <div class="reveal">{faqs.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </div>
+</section>
+
+<section class="cta-end">
+  <div class="wrap">
+    <h2>Cuéntanos cómo trabaja tu negocio.</h2>
+    <p>Te mostramos Mi Menú Digital funcionando, con horario de Colombia y valores en pesos colombianos.</p>
+    <div class="acts" style="justify-content:center">
+      <a class="btn o" href={URL_COMPRA} target="_blank" rel="noopener noreferrer">Adquirir Mi Menú Digital</a>
+      <a class="btn w" href="https://wa.me/573016537553?text=Quiero%20una%20demostraci%C3%B3n%20de%20Mi%20Men%C3%BA%20Digital" target="_blank" rel="noopener noreferrer"><Icon name="chat" />Pedir demostración</a>
+    </div>
+  </div>
+</section>
+
+<BuyBar nombre="Mi Menú Digital" texto="Pedidos, mesas, domicilios y caja" href={URL_COMPRA} boton="Adquirir" />
+</Layout>

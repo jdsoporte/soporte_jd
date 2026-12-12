@@ -1,0 +1,147 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import MockDoret from '../components/MockDoret.astro';
+import BuyBar from '../components/BuyBar.astro';
+
+const URL_COMPRA = "https://doret.soportejd.com/login";
+const modulos = [
+  { icon: "users", t: "Terceros", items: ["Ficha completa de clientes y proveedores", "Lectura automática del RUT en PDF", "Dígito de verificación del NIT automático"] },
+  { icon: "box", t: "Inventario", items: ["Bodegas múltiples y existencias en tiempo real", "Entradas con lectura de la factura del proveedor (PDF, XML o ZIP)", "Traspasos, ajustes y toma física", "Importación y exportación en Excel"] },
+  { icon: "table", t: "Compras", items: ["Órdenes de compra", "Devoluciones a proveedores", "Cartera de proveedores con registro de pagos"] },
+  { icon: "route", t: "Ventas", items: ["Cotizaciones en PDF con tu imagen", "Pedidos, remisiones y devoluciones", "Rutas de reparto y visita con programación semanal", "Mapa de vendedores y clientes"] },
+  { icon: "wallet", t: "Caja y cartera", items: ["Turnos de caja con cuadre", "Cartera de clientes con abonos", "Cartera por edades: al día, 30, 60, 90 días y más"] },
+  { icon: "invoice", t: "Facturación electrónica", items: ["Facturas, notas crédito y débito ante la DIAN", "Documentos soporte", "Prefacturas como borrador", "Descarga de PDF y XML, reporte de IVA y resoluciones"] },
+  { icon: "laptop", t: "Gestión de equipos", items: ["Catálogo de equipos, componentes y repuestos", "Hoja de vida en PDF", "Mantenimientos y cronograma"] },
+  { icon: "cloud", t: "Catálogo digital", items: ["Catálogo en línea con enlace propio", "Tus clientes arman el carrito y envían el pedido", "Para recoger o con entrega, directo a tu sistema"] },
+  { icon: "chart", t: "Reportes y dashboard", items: ["Dashboard con el pulso del negocio", "Reporte de ventas e IVA", "Gráficos claros y datos exportables"] },
+];
+const faqs = [
+  { q: "¿Doret necesita instalación?", a: "No. Funciona en la nube desde el computador, la tablet o el celular, con conexión a internet." },
+  { q: "¿Emite facturas electrónicas ante la DIAN?", a: "Sí. Emite facturas, notas crédito y débito y documentos soporte desde el mismo sistema, con el número y el CUFE a la vista, y permite descargar el PDF y el XML." },
+  { q: "¿Sirve para negocios con vendedores en la calle?", a: "Sí. Maneja rutas de reparto y de visita con programación semanal, y cada vendedor consulta su ruta del día desde el celular." },
+  { q: "¿Puedo controlar qué ve cada empleado?", a: "Sí. Los permisos se definen por perfil, por pestaña y por acción (ver, crear, editar, eliminar, exportar e imprimir), y la auditoría registra quién hizo qué y cuándo." },
+  { q: "¿Se puede probar antes de contratar?", a: "Escríbenos por WhatsApp y te mostramos Doret funcionando en una demostración." },
+];
+const schemas = [
+  {
+    "@context": "https://schema.org", "@type": "SoftwareApplication",
+    "name": "Doret", "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+    "description": "Software de gestión comercial en la nube con inventario, ventas, compras, caja, cartera y facturación electrónica DIAN integrada.",
+    "url": "https://soportejd.com/doret/",
+    "inLanguage": "es-CO",
+    "publisher": { "@id": "https://soportejd.com/#negocio" },
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://soportejd.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Doret", "item": "https://soportejd.com/doret/" } ] },
+];
+---
+<Layout
+  title="Doret: software de facturación electrónica e inventario en Montería | Soporte JD"
+  description="Doret es un software en la nube para vender, controlar inventario, cobrar y facturar ante la DIAN desde una sola plataforma. Hecho en Montería por Soporte JD. Pide tu demostración."
+  keywords="software de facturación electrónica, software de inventario, software para distribuidoras, facturación DIAN Montería, software de gestión comercial Córdoba, Doret, Soporte JD"
+  schemas={schemas}
+>
+
+<section class="phero">
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/">Soporte JD</a> / Doret</div>
+      <span class="kicker">Software de gestión comercial</span>
+      <h1>El sistema que organiza tu negocio de punta a punta.</h1>
+      <p class="sub">Vende, controla tu inventario, cobra, factura ante la DIAN y toma decisiones con datos reales, todo desde una sola plataforma y sin instalar nada.</p>
+      <div class="cta">
+        <a class="btn o" href={URL_COMPRA} target="_blank" rel="noopener noreferrer">Adquirir Doret <Icon name="arrow" /></a>
+        <a class="btn l" href="https://wa.me/573016537553?text=Quiero%20una%20demostraci%C3%B3n%20de%20Doret" target="_blank" rel="noopener noreferrer">Pedir una demostración</a>
+      </div>
+      <div class="pill-row"><span>En la nube</span><span>Facturación DIAN</span><span>Computador, tablet y celular</span></div>
+    </div>
+    <div><MockDoret /></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">¿Por qué Doret?</span>
+      <h2>Todo conectado, sin digitar dos veces.</h2>
+      <p class="lead">Una venta descuenta inventario, genera cartera, alimenta la caja y se refleja en tus reportes.</p>
+    </div>
+    <div class="grid3 reveal">
+      <div class="fc"><div class="ic"><Icon name="invoice" /></div><h3>Facturación electrónica integrada</h3><p>Emite facturas, notas y documentos soporte desde el mismo sistema, con el número y el CUFE a la vista.</p></div>
+      <div class="fc"><div class="ic"><Icon name="clock" /></div><h3>Hecho para el día a día</h3><p>Pantallas claras, pocas vueltas, y un manual y un asistente de ayuda dentro del sistema.</p></div>
+      <div class="fc"><div class="ic"><Icon name="shield" /></div><h3>Seguro y controlado</h3><p>Cada persona ve solo lo que le corresponde, y todo queda registrado en la auditoría.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-alt">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Módulos</span>
+      <h2>Todo lo que tu negocio necesita en un solo lugar.</h2>
+    </div>
+    <div class="grid3 reveal">
+      {modulos.map(m => (
+        <div class="fc"><div class="ic"><Icon name={m.icon} /></div><h3>{m.t}</h3><ul>{m.items.map(i => <li>{i}</li>)}</ul></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Lo que ganas</span>
+      <h2>Antes y después de Doret.</h2>
+    </div>
+    <div class="compare reveal">
+      <div><span>Antes</span><span>Con Doret</span></div>
+      <div><span>Inventario en Excel que nunca cuadra</span><span>Existencias en tiempo real y toma física</span></div>
+      <div><span>Facturar en un programa y llevar cuentas en otro</span><span>Todo en un solo lugar, con la DIAN integrada</span></div>
+      <div><span>No saber quién te debe</span><span>Cartera por cliente y por edades</span></div>
+      <div><span>Vendedores sin información en la calle</span><span>Rutas, programación y mapa desde el celular</span></div>
+      <div><span>Digitar datos de RUT y facturas a mano</span><span>Lectura automática de RUT y facturas de proveedor</span></div>
+      <div><span>Cotizaciones improvisadas</span><span>Cotizaciones en PDF con tu imagen</span></div>
+      <div><span>No saber qué hizo cada empleado</span><span>Permisos por perfil y auditoría</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-alt">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Para quién es</span>
+      <h2>Para negocios que venden, compran y facturan.</h2>
+    </div>
+    <div class="grid2 reveal" style="grid-template-columns:repeat(4,1fr)">
+      <div class="fc"><div class="ic"><Icon name="box" /></div><h3>Distribuidoras y mayoristas</h3></div>
+      <div class="fc"><div class="ic"><Icon name="store" /></div><h3>Tiendas y comercios</h3></div>
+      <div class="fc"><div class="ic"><Icon name="route" /></div><h3>Empresas con vendedores en ruta</h3></div>
+      <div class="fc"><div class="ic"><Icon name="laptop" /></div><h3>Servicio técnico y mantenimiento de equipos</h3></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:860px">
+    <div class="reveal"><span class="kicker">Preguntas frecuentes</span><h2 style="margin-bottom:32px">Lo que suelen preguntarnos.</h2></div>
+    <div class="reveal">{faqs.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </div>
+</section>
+
+<section class="cta-end">
+  <div class="wrap">
+    <h2>¿Quieres ver Doret funcionando en tu negocio?</h2>
+    <p>Escríbenos y te mostramos el sistema en una demostración. Desde Montería, para todo el país.</p>
+    <div class="acts" style="justify-content:center">
+      <a class="btn o" href={URL_COMPRA} target="_blank" rel="noopener noreferrer">Adquirir Doret</a>
+      <a class="btn w" href="https://wa.me/573016537553?text=Quiero%20una%20demostraci%C3%B3n%20de%20Doret" target="_blank" rel="noopener noreferrer"><Icon name="chat" />Hablar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<BuyBar nombre="Doret" texto="Gestión comercial con facturación electrónica DIAN" href={URL_COMPRA} boton="Adquirir Doret" />
+</Layout>

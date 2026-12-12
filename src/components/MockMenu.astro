@@ -1,0 +1,13 @@
+---
+export interface Props { grande?: boolean }
+const { grande = false } = Astro.props;
+const s = grande ? 'font-size:11px;padding:10px' : '';
+---
+<div class="s-menu" role="img" aria-label="Maqueta ilustrativa del menú digital con datos ficticios" style={grande ? 'position:static;width:190px;border-width:7px;border-radius:28px' : ''}>
+  <div class="ph-top" style={grande ? 'padding:12px' : ''}>Mi Menú Digital</div>
+  <div class="it" style={s}><b>Hamburguesa</b><span>$ 18.000</span></div>
+  <div class="it" style={s}><b>Perro caliente</b><span>$ 12.000</span></div>
+  <div class="it" style={s}><b>Jugo natural</b><em>Oferta</em></div>
+  {grande && <div class="it" style={s}><b>Papas fritas</b><span>$ 7.000</span></div>}
+  <div class="ph-btn" style={grande ? 'font-size:11px;padding:11px' : ''}>Ver pedido</div>
+</div>

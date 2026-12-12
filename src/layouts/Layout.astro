@@ -1,24 +1,36 @@
 ---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/global.css';
+
 export interface Props {
   title?: string;
   description?: string;
-  canonical?: string;
   image?: string;
+  schemas?: object[];
+  keywords?: string;
 }
 
 const {
-  title = "Soporte JD | Cámaras de Seguridad, Computadores, Software, UPS y Redes – Montería, Córdoba",
-  description = "Soporte JD en Montería, Córdoba. Instalación de cámaras de seguridad, reparación y venta de computadores, desarrollo de software y ERP comercial, mantenimiento de UPS e instalación de redes y datos. Atención a domicilio.",
-  canonical = Astro.url.href,
+  title = "Soporte JD | Software, cámaras de seguridad y soporte técnico en Montería",
+  description = "Soporte JD en Montería, Córdoba: software propio (Doret, Medicta y Mi Menú Digital), desarrollo de software a la medida, cámaras de seguridad, mantenimiento de UPS, servidores y equipos de cómputo.",
   image = "https://soportejd.com/logo.jpg",
+  schemas = [],
+  keywords = "software Montería, facturación electrónica Montería, soporte técnico Montería, cámaras de seguridad Montería, instalación de cámaras Montería, reparación de computadores Montería, mantenimiento de UPS Montería, desarrollo de software a la medida, Soporte JD",
 } = Astro.props;
 
-const schema = {
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const negocio = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": "https://soportejd.com/#negocio",
   "name": "Soporte JD",
-  "description": description,
+  "description": "Software propio, desarrollo de software a la medida, cámaras de seguridad y soporte técnico en Montería, Córdoba.",
   "url": "https://soportejd.com",
+  "logo": "https://soportejd.com/logo.jpg",
+  "image": "https://soportejd.com/logo.jpg",
   "telephone": "+573016537553",
   "email": "jdsoporte98@gmail.com",
   "address": {
@@ -27,88 +39,75 @@ const schema = {
     "addressRegion": "Córdoba",
     "addressCountry": "CO"
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "8.7479",
-    "longitude": "-75.8814"
-  },
+  "geo": { "@type": "GeoCoordinates", "latitude": "8.7479", "longitude": "-75.8814" },
   "areaServed": [
     { "@type": "City", "name": "Montería" },
     { "@type": "AdministrativeArea", "name": "Córdoba" }
   ],
-  "serviceType": [
-    "Instalación de cámaras de seguridad",
-    "Reparación y venta de computadores",
-    "Desarrollo de software y ERP comercial",
-    "Mantenimiento de UPS",
-    "Instalación de redes y datos"
+  "knowsAbout": [
+    "Software de gestión comercial",
+    "Facturación electrónica DIAN",
+    "Historias clínicas con inteligencia artificial",
+    "Menú digital para restaurantes",
+    "Desarrollo de software a la medida",
+    "Instalación y reparación de cámaras de seguridad",
+    "Mantenimiento de UPS y servidores",
+    "Redes y datos"
   ],
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-    "opens": "07:00",
-    "closes": "21:00"
-  },
-  "priceRange": "$$",
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+573016537553",
-    "contactType": "customer service",
-    "availableLanguage": "Spanish"
-  }
+  "priceRange": "$$"
 };
+const todos = [negocio, ...schemas];
 ---
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-
-  <!-- SEO PRIMARIO -->
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="keywords" content="soporte técnico Montería, cámaras de seguridad Montería, CCTV Montería, venta de computadores Montería, reparación computadores Montería, desarrollo de software Montería, ERP comercial, facturación electrónica, mantenimiento UPS Montería, redes y datos Córdoba, Soporte JD" />
+  <meta name="keywords" content={keywords} />
   <meta name="author" content="Soporte JD" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href={canonical} />
 
-  <!-- GEO SEO LOCAL -->
   <meta name="geo.region" content="CO-COR" />
   <meta name="geo.placename" content="Montería, Córdoba, Colombia" />
   <meta name="geo.position" content="8.7479;-75.8814" />
   <meta name="ICBM" content="8.7479, -75.8814" />
 
-  <!-- OPEN GRAPH (Facebook / WhatsApp) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={image} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="es_CO" />
   <meta property="og:site_name" content="Soporte JD" />
-
-  <!-- TWITTER CARD -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={image} />
 
-  <!-- SCHEMA.ORG JSON-LD (SEO LOCAL) -->
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  {todos.map(s => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 
-  <!-- FUENTES -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- FAVICON -->
   <link rel="icon" type="image/jpeg" href="/logo.jpg" />
   <link rel="apple-touch-icon" href="/logo.jpg" />
 </head>
 <body>
-  <slot />
+  <Header />
+  <main id="inicio">
+    <slot />
+  </main>
+  <Footer />
+  <a class="wa" href="https://wa.me/573016537553?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20necesito%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><Icon name="chat" /></a>
+  <script>
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
 </body>
 </html>

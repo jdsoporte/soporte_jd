@@ -1,78 +1,245 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
-import Servicios from '../components/Servicios.astro';
-import Software from '../components/Software.astro';
-import Distrimas from '../components/Distrimas.astro';
-import Proceso from '../components/Proceso.astro';
-import Contacto from '../components/Contacto.astro';
-import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
-import '../styles/global.css';
+import MockDoret from '../components/MockDoret.astro';
+import MockMedicta from '../components/MockMedicta.astro';
+import MockMenu from '../components/MockMenu.astro';
 
-const stats = [
-  { num: "24/7", label: "Soporte disponible", color: "var(--c-camaras)" },
-  { num: "5", label: "Servicios especializados", color: "var(--naranja)" },
-  { num: "100%", label: "Atención personalizada", color: "var(--c-ups)" },
-  { num: "A domicilio", label: "Montería y Córdoba", color: "var(--c-redes)" },
+const faqs = [
+  { q: "¿Doret necesita instalación?", a: "No. Funciona en la nube desde el computador, la tablet o el celular." },
+  { q: "¿Puedo probar Medicta antes de pagar?", a: "Sí. Recibes 10 notas de prueba, sin tarjeta y sin límite de días." },
+  { q: "¿Pueden hacer un sistema distinto a los que ofrecen?", a: "Sí. Es el servicio de desarrollo de software a la medida." },
+  { q: "¿Instalan y reparan circuitos de cámaras?", a: "Sí: instalación de circuitos CCTV e IP, y reparación de sistemas ya instalados." },
+];
+
+const schemas = [
+  { "@context": "https://schema.org", "@type": "WebSite", "name": "Soporte JD", "url": "https://soportejd.com", "inLanguage": "es-CO" },
+  {
+    "@context": "https://schema.org", "@type": "ItemList", "name": "Software de Soporte JD",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "url": "https://soportejd.com/doret/", "name": "Doret – software de gestión comercial con facturación electrónica DIAN" },
+      { "@type": "ListItem", "position": 2, "url": "https://soportejd.com/medicta/", "name": "Medicta – historias clínicas con IA por dictado de voz" },
+      { "@type": "ListItem", "position": 3, "url": "https://soportejd.com/menu-digital/", "name": "Mi Menú Digital – pedidos, mesas y domicilios para restaurantes" },
+    ],
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
 ];
 ---
+<Layout schemas={schemas}>
 
-<Layout>
-  <Navbar />
-  <main id="main-content">
-    <Hero />
+<!-- PORTADA -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Soporte JD · Montería, Córdoba</span>
+      <h1>Tecnología que mantiene <span>tu negocio en marcha</span>.</h1>
+      <p class="sub">Desarrollamos el software con el que vendes, facturas y atiendes, y cuidamos los equipos y la seguridad que lo sostienen.</p>
+      <div class="cta">
+        <a class="btn o" href="#software">Ver nuestro software <Icon name="arrow" /></a>
+        <a class="btn l" href="https://wa.me/573016537553?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n" target="_blank" rel="noopener noreferrer">Pedir una demostración</a>
+      </div>
+      <ul>
+        <li><Icon name="check" />Sistemas propios en la nube, sin instalar nada</li>
+        <li><Icon name="check" />Facturación electrónica DIAN integrada</li>
+        <li><Icon name="check" />Cámaras, redes, UPS y servidores bajo un mismo equipo</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <div class="s-doret"><MockDoret /></div>
+      <div class="s-med"><MockMedicta /></div>
+      <MockMenu />
+    </div>
+  </div>
+</section>
 
-    <!-- STATS BAR -->
-    <div class="stats-bar" aria-label="Datos de Soporte JD">
-      {stats.map(s => (
-        <div class="stat-item" style={`--color:${s.color}`}>
-          <div class="stat-num">{s.num}</div>
-          <div class="stat-label">{s.label}</div>
-        </div>
-      ))}
+<div class="band">
+  <div class="wrap">
+    <div><Icon name="cloud" />Software propio</div>
+    <div><Icon name="code" />Desarrollo a la medida</div>
+    <div><Icon name="cam" />Cámaras de seguridad</div>
+    <div><Icon name="bolt" />UPS, servidores y equipos</div>
+  </div>
+</div>
+
+<!-- SOFTWARE -->
+<section id="software">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:24px">
+      <span class="kicker">Nuestro software</span>
+      <h2>Tres sistemas hechos para negocios reales.</h2>
+      <p class="lead">Cada uno tiene su propia página con todo el detalle, y desde ahí puedes pasar directo a la plataforma para adquirirlo.</p>
     </div>
 
-    <Servicios />
-    <Software />
-    <Distrimas />
-    <Proceso />
-    <Contacto />
-  </main>
-  <Footer />
+    <article class="prod reveal">
+      <div class="txt">
+        <span class="num">01 · Producto principal</span>
+        <h3>Doret</h3>
+        <p>Gestión comercial en la nube: vendes, controlas el inventario, cobras y facturas ante la DIAN desde una sola plataforma. Una venta descuenta inventario, genera cartera y alimenta la caja, sin digitar dos veces.</p>
+        <ul class="chk">
+          <li><Icon name="check" />Facturas, notas y documento soporte electrónicos</li>
+          <li><Icon name="check" />Inventario por bodegas, con toma física</li>
+          <li><Icon name="check" />Rutas de vendedores y cartera por edades</li>
+          <li><Icon name="check" />Permisos por perfil y auditoría</li>
+        </ul>
+        <div class="acts">
+          <a class="btn p" href="/doret/">Conocer Doret <Icon name="arrow" /></a>
+          <a class="btn l" href="https://doret.soportejd.com/login" target="_blank" rel="noopener noreferrer">Adquirir Doret</a>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="win">
+          <div class="bar"><b></b><b></b><b></b></div>
+          <div class="mods">
+            <span><Icon name="users" />Terceros</span>
+            <span><Icon name="box" />Inventario</span>
+            <span><Icon name="table" />Compras</span>
+            <span><Icon name="route" />Ventas y rutas</span>
+            <span><Icon name="wallet" />Caja y cartera</span>
+            <span><Icon name="invoice" />Facturación DIAN</span>
+            <span><Icon name="laptop" />Gestión de equipos</span>
+            <span><Icon name="cloud" />Catálogo digital</span>
+            <span><Icon name="chart" />Reportes</span>
+          </div>
+        </div>
+      </div>
+    </article>
 
-  <!-- BOTÓN FLOTANTE WHATSAPP -->
-  <a
-    href="https://wa.me/573016537553?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20necesito%20informaci%C3%B3n"
-    class="wa-float"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Contactar por WhatsApp"
-    title="Chatea con Soporte JD"
-  >
-    <Icon name="chat" />
-  </a>
+    <article class="prod rev reveal">
+      <div class="txt">
+        <span class="num">02</span>
+        <h3>Medicta</h3>
+        <p>Dictas la consulta y la IA redacta la historia clínica con la estructura de tu plantilla. Tú revisas, corriges y copias. Pensado para médicos, odontólogos, terapeutas y clínicas.</p>
+        <ul class="chk">
+          <li><Icon name="check" />Más de 40 especialidades con plantillas editables</li>
+          <li><Icon name="check" />Diagnósticos con CIE-10 desde una lista oficial</li>
+          <li><Icon name="check" />Notas prepagadas, sin mensualidades ni vencimiento</li>
+          <li><Icon name="check" />Prueba gratis con 10 notas, sin tarjeta</li>
+        </ul>
+        <div class="acts">
+          <a class="btn p" href="/medicta/">Conocer Medicta <Icon name="arrow" /></a>
+          <a class="btn l" href="https://medicta.soportejd.com/registro" target="_blank" rel="noopener noreferrer">Probar gratis</a>
+        </div>
+      </div>
+      <div class="panel"><MockMedicta grande /></div>
+    </article>
+
+    <article class="prod reveal">
+      <div class="txt">
+        <span class="num">03</span>
+        <h3>Mi Menú Digital</h3>
+        <p>Para restaurantes, cafeterías y negocios de comida: tus clientes piden desde el celular con un enlace o un código QR, y tu equipo gestiona pedidos, mesas, domicilios y caja desde un panel sencillo.</p>
+        <ul class="chk">
+          <li><Icon name="check" />Menú con tu marca, fotos, ofertas y cupones</li>
+          <li><Icon name="check" />Mesas, cuentas por persona y cobro dividido</li>
+          <li><Icon name="check" />Tickets de cocina que se imprimen solos</li>
+          <li><Icon name="check" />Varias sedes desde el mismo panel</li>
+        </ul>
+        <div class="acts">
+          <a class="btn p" href="/menu-digital/">Conocer Menú Digital <Icon name="arrow" /></a>
+          <a class="btn l" href="https://mimenudigital.soportejd.com/" target="_blank" rel="noopener noreferrer">Adquirir</a>
+        </div>
+      </div>
+      <div class="panel"><MockMenu grande /></div>
+    </article>
+  </div>
+</section>
+
+<!-- A LA MEDIDA -->
+<section class="custom" id="medida">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Desarrollo de software a la medida</span>
+      <h2>Si tu proceso no cabe en un programa de caja, lo construimos contigo.</h2>
+      <p class="lead">Doret, Medicta y Mi Menú Digital nacieron de necesidades concretas. Hacemos lo mismo para tu negocio: un sistema pensado para cómo trabajas.</p>
+      <div class="acts" style="margin-top:28px"><a class="btn o" href="https://wa.me/573016537553?text=Quiero%20un%20software%20a%20la%20medida" target="_blank" rel="noopener noreferrer">Contarnos mi caso <Icon name="arrow" /></a></div>
+    </div>
+    <div class="tl reveal">
+      <div><b>1</b><h4>Entender</h4><p>Revisamos cómo trabajas hoy y dónde se pierde tiempo.</p></div>
+      <div><b>2</b><h4>Diseñar</h4><p>Te mostramos cómo se vería antes de construirlo.</p></div>
+      <div><b>3</b><h4>Desarrollar</h4><p>Lo construimos y lo ponemos a funcionar en la nube.</p></div>
+      <div><b>4</b><h4>Acompañar</h4><p>Soporte y mejoras a medida que tu negocio crece.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGURIDAD Y EQUIPOS -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Seguridad electrónica y soporte técnico</span>
+      <h2>Instalación y reparación de circuitos de cámaras.</h2>
+      <p class="lead">Diseñamos, instalamos y reparamos sistemas de videovigilancia para negocios, bodegas y hogares.</p>
+    </div>
+
+    <div class="cam reveal">
+      <div class="imgs">
+        <div class="im"><img src="/img/camaras-1.jpg" width="1000" height="1500" loading="lazy" alt="Cámaras de seguridad instaladas en la fachada de un local comercial" /></div>
+        <div class="im"><img src="/img/camaras-2.jpg" width="1400" height="933" loading="lazy" alt="Técnico configurando un grabador de video de seguridad" /></div>
+        <div class="im"><img src="/img/camaras-3.jpg" width="1400" height="933" loading="lazy" alt="Monitoreo de las cámaras de un local desde un celular" /></div>
+      </div>
+      <div class="info">
+        <h3><Icon name="cam" />Cámaras de seguridad</h3>
+        <p>Sistemas CCTV e IP para interiores y exteriores, con grabación y monitoreo remoto desde el celular. También reparamos y ampliamos circuitos que ya tienes instalados.</p>
+        <ul class="chk" style="margin-bottom:26px">
+          <li><Icon name="check" />Diseño e instalación de circuitos CCTV e IP</li>
+          <li><Icon name="check" />Monitoreo desde el celular</li>
+          <li><Icon name="check" />Reparación y mantenimiento de sistemas existentes</li>
+        </ul>
+        <div class="acts"><a class="btn p" href="https://wa.me/573016537553?text=Quiero%20cotizar%20c%C3%A1maras%20de%20seguridad" target="_blank" rel="noopener noreferrer">Cotizar cámaras <Icon name="arrow" /></a></div>
+      </div>
+    </div>
+
+    <div class="three reveal">
+      <article class="sv">
+        <div class="im"><img src="/img/computadores.jpg" width="1400" height="933" loading="lazy" alt="Técnico reparando un computador portátil" /></div>
+        <div class="b"><h4><Icon name="laptop" />Equipos de cómputo</h4><p>Venta, diagnóstico, reparación, formateo y mantenimiento preventivo de computadores y portátiles.</p></div>
+      </article>
+      <article class="sv">
+        <div class="im"><img src="/img/ups.jpg" width="760" height="497" loading="lazy" alt="Técnico revisando un servidor y una UPS" /></div>
+        <div class="b"><h4><Icon name="bolt" />UPS y servidores</h4><p>Mantenimiento y reparación de UPS y servidores, con revisión y cambio de baterías.</p></div>
+      </article>
+      <article class="sv">
+        <div class="im"><img src="/img/redes.jpg" width="761" height="497" loading="lazy" alt="Cableado de red organizado en un rack de datos" /></div>
+        <div class="b"><h4><Icon name="net" />Redes y datos</h4><p>Cableado estructurado y redes WiFi para empresas y hogares, con mejor cobertura y seguridad.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section style="padding-top:0" id="proceso">
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">Cómo trabajamos</span><h2>Claro desde el primer mensaje.</h2></div>
+    <div class="steps4 reveal">
+      <div><b>01</b><h4>Nos escribes</h4><p>Por WhatsApp nos cuentas qué necesitas.</p></div>
+      <div><b>02</b><h4>Revisamos tu caso</h4><p>Demostración o revisión técnica, según el servicio.</p></div>
+      <div><b>03</b><h4>Recibes una propuesta</h4><p>Alcance y valor claros antes de empezar.</p></div>
+      <div><b>04</b><h4>Entregamos y acompañamos</h4><p>Todo funcionando y con soporte posterior.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN / FAQ -->
+<section class="loc">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Ubicación</span>
+      <h2>Software y soporte técnico en Montería, Córdoba.</h2>
+      <p class="lead">Trabajamos con negocios de Montería y de todo Córdoba, y nuestro software está disponible en línea para cualquier lugar de Colombia.</p>
+      <div class="pin"><Icon name="pin" />Montería, Córdoba, Colombia</div>
+    </div>
+    <div class="reveal">
+      {faqs.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </div>
+</section>
+
+<section class="cta-end" id="contacto">
+  <div class="wrap">
+    <h2>Cuéntanos qué necesita tu negocio.</h2>
+    <p>Te respondemos por WhatsApp y coordinamos una demostración o una revisión técnica.</p>
+    <a class="btn o" href="https://wa.me/573016537553" target="_blank" rel="noopener noreferrer"><Icon name="chat" />Escribir por WhatsApp</a>
+  </div>
+</section>
+
 </Layout>
-
-<style>
-.stats-bar {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
-  margin: -30px 6% 0; position: relative; z-index: 3;
-}
-.stat-item {
-  background: #fff; border-radius: 18px; padding: 22px 16px; text-align: center;
-  border: 1px solid var(--borde); box-shadow: var(--sombra);
-  border-top: 5px solid var(--color);
-}
-.stat-num {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 2.2rem; font-weight: 900; color: var(--color); line-height: 1;
-}
-.stat-label { font-size: .85rem; font-weight: 600; color: var(--texto-suave); margin-top: 6px; }
-
-@media(max-width: 860px) {
-  .stats-bar { grid-template-columns: 1fr 1fr; margin: 0 16px; }
-  .stat-num { font-size: 1.7rem; }
-}
-</style>
