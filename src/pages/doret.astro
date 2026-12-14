@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import MockDoret from '../components/MockDoret.astro';
 import BuyBar from '../components/BuyBar.astro';
+import DemoDoret from '../components/DemoDoret.astro';
 
 const URL_COMPRA = "https://doret.soportejd.com/login";
 const modulos = [
@@ -54,13 +55,15 @@ const schemas = [
       <p class="sub">Vende, controla tu inventario, cobra, factura ante la DIAN y toma decisiones con datos reales, todo desde una sola plataforma y sin instalar nada.</p>
       <div class="cta">
         <a class="btn o" href={URL_COMPRA} target="_blank" rel="noopener noreferrer">Adquirir Doret <Icon name="arrow" /></a>
-        <a class="btn l" href="https://wa.me/573016537553?text=Quiero%20una%20demostraci%C3%B3n%20de%20Doret" target="_blank" rel="noopener noreferrer">Pedir una demostración</a>
+        <a class="btn l" href="#demo">Probar la demo</a>
       </div>
       <div class="pill-row"><span>En la nube</span><span>Facturación DIAN</span><span>Computador, tablet y celular</span></div>
     </div>
     <div><MockDoret /></div>
   </div>
 </section>
+
+<DemoDoret />
 
 <section>
   <div class="wrap">

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import MockMedicta from '../components/MockMedicta.astro';
 import BuyBar from '../components/BuyBar.astro';
+import DemoMedicta from '../components/DemoMedicta.astro';
 
 const URL_REGISTRO = "https://medicta.soportejd.com/registro";
 const URL_PLANES = "https://medicta.soportejd.com/planes";
@@ -55,13 +56,15 @@ const schemas = [
       <p class="sub">Habla como lo haces siempre. Medicta transcribe tu dictado y redacta la nota con la estructura de tu plantilla. Tú revisas, corriges y copias.</p>
       <div class="cta">
         <a class="btn o" href={URL_REGISTRO} target="_blank" rel="noopener noreferrer">Probar gratis (10 notas) <Icon name="arrow" /></a>
-        <a class="btn l" href={URL_PLANES} target="_blank" rel="noopener noreferrer">Ver precios</a>
+        <a class="btn l" href="#demo">Probar la demo</a>
       </div>
       <div class="pill-row"><span>Sin tarjeta</span><span>Notas sin vencimiento</span><span>Celular o computador</span></div>
     </div>
     <div class="photo"><img src="/img/medicta.jpg" width="1400" height="933" alt="Médica dictando una consulta desde su celular frente al computador" /></div>
   </div>
 </section>
+
+<DemoMedicta />
 
 <section>
   <div class="wrap">

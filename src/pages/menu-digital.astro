@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import MockMenu from '../components/MockMenu.astro';
 import BuyBar from '../components/BuyBar.astro';
+import DemoMenu from '../components/DemoMenu.astro';
 
 const URL_COMPRA = "https://mimenudigital.soportejd.com/";
 const bloques = [
@@ -56,13 +57,15 @@ const schemas = [
       <p class="sub">Tus clientes piden desde su celular con un enlace o un código QR. Tu equipo gestiona pedidos, mesas, domicilios y caja desde un panel sencillo.</p>
       <div class="cta">
         <a class="btn o" href={URL_COMPRA} target="_blank" rel="noopener noreferrer">Adquirir Mi Menú Digital <Icon name="arrow" /></a>
-        <a class="btn l" href="https://wa.me/573016537553?text=Quiero%20una%20demostraci%C3%B3n%20de%20Mi%20Men%C3%BA%20Digital" target="_blank" rel="noopener noreferrer">Pedir una demostración</a>
+        <a class="btn l" href="#demo">Probarlo ahora</a>
       </div>
       <div class="pill-row"><span>Pedido por WhatsApp</span><span>Cocina, mesas y domicilios</span><span>Se ve como tu marca</span></div>
     </div>
     <div style="display:grid;place-items:center"><MockMenu grande /></div>
   </div>
 </section>
+
+<DemoMenu />
 
 <section>
   <div class="wrap">

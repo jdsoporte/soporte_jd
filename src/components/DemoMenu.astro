@@ -1,0 +1,255 @@
+---
+---
+<section class="demo" id="demo">
+  <div class="wrap">
+    <span class="kicker">Pruébalo tú mismo</span>
+    <h2>Haz un pedido y míralo llegar al panel.</h2>
+    <p class="lead">Esta es una demostración con datos ficticios. Pide desde el celular como lo haría tu cliente, y luego pasa a «Lo que ve tu equipo» para ver el pedido en la cocina, las mesas, la caja y las estadísticas.</p>
+
+    <div data-demo="menu">
+      <div class="dtabs" role="tablist">
+        <button data-act="tab" data-v="cliente" class="on">Lo que ve tu cliente</button>
+        <button data-act="tab" data-v="equipo">Lo que ve tu equipo</button>
+      </div>
+      <div class="dstage">
+        <div class="mn" data-pane="cliente">
+          <div class="mn-phone"><div class="mn-screen" style="display:flex;flex-direction:column;height:100%;min-height:0"></div></div>
+          <div class="guide" data-guide>
+            <div class="on"><b>01</b><span><strong>Elige del menú</strong><p>Categorías, ofertas con precio anterior y etiquetas de más vendido. Agrega productos al carrito.</p></span></div>
+            <div><b>02</b><span><strong>Domicilio o recoger</strong><p>El valor del domicilio se calcula por barrio. Prueba el cupón <em>DEMO10</em> y la propina voluntaria.</p></span></div>
+            <div><b>03</b><span><strong>El pedido llega a tu WhatsApp</strong><p>Completo y ordenado, con productos, dirección y forma de pago, y también al panel.</p></span></div>
+            <div><b>04</b><span><strong>El cliente sigue su pedido</strong><p>Pasa a «Lo que ve tu equipo», avanza el estado y vuelve para ver cómo cambia en vivo.</p></span></div>
+          </div>
+        </div>
+        <div data-pane="equipo" hidden>
+          <div class="pn">
+            <div class="pn-tabs" role="tablist">
+              <button data-act="panel" data-v="pedidos" class="on">Pedidos</button>
+              <button data-act="panel" data-v="mesas">Mesas</button>
+              <button data-act="panel" data-v="caja">Caja del día</button>
+              <button data-act="panel" data-v="stats">Estadísticas</button>
+            </div>
+            <div class="pn-body"></div>
+          </div>
+        </div>
+        <div class="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="demo-note">Demostración con datos ficticios. En tu negocio verás tu propio menú, tus barrios y tus precios.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const root = document.querySelector('[data-demo="menu"]');
+  if (!root) return;
+  const $ = (s, r = root) => r.querySelector(s);
+  const $$ = (s, r = root) => Array.from(r.querySelectorAll(s));
+  const money = n => '$ ' + Math.round(n).toLocaleString('es-CO');
+
+  const MENU = [
+    { id: 'h1', cat: 'Hamburguesas', name: 'Clásica', desc: 'Carne, queso, lechuga y tomate', price: 18000, tag: 'Más vendido' },
+    { id: 'h2', cat: 'Hamburguesas', name: 'Doble carne', desc: 'Doble carne, queso y tocineta', price: 24000 },
+    { id: 'h3', cat: 'Hamburguesas', name: 'De pollo', desc: 'Pollo apanado y salsa de la casa', price: 20000, old: 23000 },
+    { id: 'p1', cat: 'Perros', name: 'Perro especial', desc: 'Salchicha, papa ripio y salsas', price: 12000 },
+    { id: 'p2', cat: 'Perros', name: 'Perro con queso', desc: 'Con queso gratinado', price: 14000, tag: 'Destacado' },
+    { id: 'b1', cat: 'Bebidas', name: 'Jugo natural', desc: 'Mango, lulo o maracuyá', price: 6000 },
+    { id: 'b2', cat: 'Bebidas', name: 'Gaseosa', desc: 'Personal 400 ml', price: 4000 },
+    { id: 'b3', cat: 'Bebidas', name: 'Limonada de coco', desc: 'Bien fría', price: 8000, tag: 'Destacado' },
+    { id: 'd1', cat: 'Postres', name: 'Brownie', desc: 'Con helado de vainilla', price: 7000 },
+  ];
+  const CATS = ['Hamburguesas', 'Perros', 'Bebidas', 'Postres'];
+  const BARRIOS = [['Centro', 3000], ['La Castellana', 4000], ['Mocarí', 5000], ['Cantaclaro', 6000]];
+  const ESTADOS = ['Pendiente', 'En preparación', 'En camino', 'Entregado'];
+  const byId = id => MENU.find(m => m.id === id);
+
+  const S = {
+    tab: 'cliente', panel: 'pedidos', view: 'menu', cat: 'Hamburguesas', cart: {},
+    tipo: 'domicilio', barrio: 0, pago: 'Efectivo', propina: false, cuponOk: false, msg: '',
+    next: 1043, last: null, fresh: null, range: 'dia', mesaSel: null, pagoMesa: 'Efectivo',
+    caja: { efectivo: 0, transf: 0, prop: 0 },
+    orders: [
+      { n: 1040, cliente: 'Cliente de ejemplo', tipo: 'recoger', txt: 'Clásica x2', total: 36000, estado: 3, pago: 'Efectivo' },
+      { n: 1041, cliente: 'Cliente de ejemplo', tipo: 'domicilio', txt: 'Doble carne x1, Jugo natural x1', total: 33000, estado: 2, pago: 'Efectivo' },
+      { n: 1042, cliente: 'Cliente de ejemplo', tipo: 'domicilio', txt: 'Perro especial x2', total: 28000, estado: 1, pago: 'Nequi' },
+    ],
+    mesas: [
+      { n: 1, items: [] },
+      { n: 2, items: [{ id: 'h1', q: 2 }, { id: 'b2', q: 2 }] },
+      { n: 3, items: [] },
+      { n: 4, items: [{ id: 'p2', q: 1 }, { id: 'b3', q: 1 }] },
+      { n: 5, items: [] },
+      { n: 6, items: [] },
+    ],
+  };
+
+  const subtotal = () => Object.entries(S.cart).reduce((a, [id, q]) => a + byId(id).price * q, 0);
+  const count = () => Object.values(S.cart).reduce((a, q) => a + q, 0);
+  const calc = () => {
+    const sub = subtotal();
+    const desc = S.cuponOk ? sub * 0.1 : 0;
+    const dom = S.tipo === 'domicilio' ? BARRIOS[S.barrio][1] : 0;
+    const prop = S.propina ? Math.round((sub * 0.1) / 100) * 100 : 0;
+    return { sub, desc, dom, prop, total: sub - desc + dom + prop };
+  };
+  const mesaTotal = m => m.items.reduce((a, i) => a + byId(i.id).price * i.q, 0);
+
+  function toast(t) {
+    const el = $('.toast');
+    el.textContent = t; el.classList.add('on');
+    clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2800);
+  }
+  function guide(n) { $$('[data-guide] div').forEach((d, i) => d.classList.toggle('on', i === n)); }
+
+  /* ---------- Celular del cliente ---------- */
+  function renderPhone() {
+    const el = $('.mn-screen');
+    if (S.view === 'menu') {
+      const items = MENU.filter(m => m.cat === S.cat).map(m => {
+        const q = S.cart[m.id] || 0;
+        return `<div class="mn-item"><div class="mn-ph">${m.cat[0]}</div>
+          <div class="t"><strong>${m.name}</strong>${m.tag ? `<span class="chip warn">${m.tag}</span>` : ''}<small>${m.desc}</small>
+          <div class="pr">${money(m.price)}${m.old ? `<s>${money(m.old)}</s>` : ''}</div></div>
+          <div class="mn-step">${q ? `<button data-act="minus" data-id="${m.id}" aria-label="Quitar">−</button><b>${q}</b>` : ''}<button class="${q ? '' : 'add'}" data-act="plus" data-id="${m.id}" aria-label="Agregar">${q ? '+' : 'Agregar'}</button></div></div>`;
+      }).join('');
+      el.innerHTML = `<div class="mn-head" style="display:flex;align-items:center"><div class="mn-logo">R</div><div><b>Mi Restaurante</b><small>Abierto · 11:00 am a 10:00 pm</small></div></div>
+        <div class="mn-cats">${CATS.map(c => `<button data-act="cat" data-v="${c}" class="${c === S.cat ? 'on' : ''}">${c}</button>`).join('')}</div>
+        <div class="mn-scroll">${items}</div>
+        <button class="mn-cartbar" data-act="checkout" ${count() ? '' : 'disabled'}><span>Ver pedido${count() ? ` (${count()})` : ''}</span><span>${money(subtotal())}</span></button>`;
+    } else if (S.view === 'checkout') {
+      const c = calc();
+      el.innerHTML = `<div class="mn-head"><button class="mini" data-act="back" style="margin-bottom:8px">← Volver</button><br><b>Tu pedido</b></div>
+        <div class="mn-scroll" style="padding:0">
+          <div class="mn-sec"><h5>¿Cómo lo quieres?</h5><div class="seg"><button data-act="tipo" data-v="domicilio" class="${S.tipo === 'domicilio' ? 'on' : ''}">Domicilio</button><button data-act="tipo" data-v="recoger" class="${S.tipo === 'recoger' ? 'on' : ''}">Recoger en el local</button></div>
+          ${S.tipo === 'domicilio' ? `<div style="margin-top:10px"><select data-act="barrio">${BARRIOS.map((b, i) => `<option value="${i}" ${i === S.barrio ? 'selected' : ''}>${b[0]} · domicilio ${money(b[1])}</option>`).join('')}</select></div>` : ''}</div>
+          <div class="mn-sec"><h5>Forma de pago</h5><select data-act="pago">${['Efectivo', 'Nequi', 'Transferencia'].map(p => `<option ${p === S.pago ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
+          <div class="mn-sec"><h5>Cupón y propina</h5><div style="display:flex;gap:8px"><input type="text" placeholder="Cupón (prueba DEMO10)" data-cupon><button class="mini dk" data-act="cupon">Aplicar</button></div>
+          <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px"><input type="checkbox" data-act="propina" ${S.propina ? 'checked' : ''}> Propina voluntaria (10%)</label>
+          ${S.msg ? `<p style="font-size:12.5px;margin-top:8px;color:var(--orange-d);font-weight:600">${S.msg}</p>` : ''}</div>
+          <div class="mn-sec"><div class="mn-line"><span>Productos</span><span>${money(c.sub)}</span></div>
+          ${c.desc ? `<div class="mn-line"><span>Cupón DEMO10</span><span>− ${money(c.desc)}</span></div>` : ''}
+          ${c.dom ? `<div class="mn-line"><span>Domicilio</span><span>${money(c.dom)}</span></div>` : ''}
+          ${c.prop ? `<div class="mn-line"><span>Propina</span><span>${money(c.prop)}</span></div>` : ''}
+          <div class="mn-line tot"><span>Total</span><span>${money(c.total)}</span></div></div></div>
+        <button class="mn-cartbar" data-act="send" style="background:#16a34a"><span>Enviar pedido por WhatsApp</span><span>${money(c.total)}</span></button>`;
+    } else {
+      const o = S.last;
+      const lines = Object.entries(o.cartCopy).map(([id, q]) => `• ${byId(id).name} x${q}`).join('\n');
+      el.innerHTML = `<div class="mn-head"><b>Pedido #${o.n} enviado</b><small>Así le llega al negocio por WhatsApp</small></div>
+        <div class="mn-scroll" style="padding:14px">
+          <div class="wsp">Nuevo pedido #${o.n}\n${lines}\n\nTipo: ${o.tipo === 'domicilio' ? 'Domicilio · ' + BARRIOS[o.barrioIdx][0] : 'Recoger en el local'}\nPago: ${o.pago}\nTotal: ${money(o.total)}</div>
+          <h5 style="font:800 12px 'Manrope';color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 0">Seguir mi pedido</h5>
+          <ul class="trk">${ESTADOS.map((e, i) => `<li class="${i < o.estado ? 'done' : i === o.estado ? 'now' : ''}"><i>${i < o.estado ? '✓' : ''}</i>${e}</li>`).join('')}</ul>
+          <p style="font-size:12.5px;color:var(--mut);margin-top:10px">Entra a «Lo que ve tu equipo» y avanza el estado: aquí cambia al instante.</p>
+          <button class="mini pri" data-act="nuevo" style="margin-top:12px">Hacer otro pedido</button></div>`;
+    }
+  }
+
+  /* ---------- Panel del equipo ---------- */
+  function cajaTotals() {
+    let e = 185000 + S.caja.efectivo, t = 96000 + S.caja.transf, p = 12000 + S.caja.prop, porRecibir = 0;
+    S.orders.forEach(o => {
+      if (o.estado === 3) { o.pago === 'Efectivo' ? (e += o.total) : (t += o.total); }
+      if (o.estado === 2 && o.pago === 'Efectivo' && o.tipo === 'domicilio') porRecibir += o.total;
+    });
+    return { e, t, p, porRecibir, total: e + t + p };
+  }
+  const RANGES = {
+    dia: { l: ['10a', '11a', '12p', '1p', '2p', '3p', '4p', '5p', '6p', '7p', '8p', '9p'], v: [2, 4, 11, 14, 8, 5, 4, 7, 12, 16, 13, 6], u: 'pedidos' },
+    semana: { l: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'], v: [48, 52, 55, 61, 84, 97, 90], u: 'pedidos' },
+    mes: { l: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'], v: [310, 342, 365, 391], u: 'pedidos' },
+  };
+  function renderPanel() {
+    const el = $('.pn-body');
+    $$('[data-act="panel"]').forEach(b => b.classList.toggle('on', b.dataset.v === S.panel));
+    if (S.panel === 'pedidos') {
+      el.innerHTML = `<div class="board">${ESTADOS.map((e, i) => {
+        const list = S.orders.filter(o => o.estado === i);
+        return `<div class="col"><h6><span>${e}</span><span>${list.length}</span></h6>${list.map(o => `<div class="oc ${S.fresh === o.n ? 'new' : ''}"><b>#${o.n}</b> <span class="chip ${o.tipo === 'domicilio' ? 'info' : 'warn'}">${o.tipo === 'domicilio' ? 'Domicilio' : 'Recoger'}</span>
+          <p>${o.txt}<br><strong>${money(o.total)}</strong> · ${o.pago}</p>
+          ${i < 3 ? `<button class="mini pri" data-act="avanzar" data-n="${o.n}">Pasar a ${ESTADOS[i + 1]}</button>` : '<span class="chip ok">Entregado</span>'}</div>`).join('')}</div>`;
+      }).join('')}</div>
+      <p style="color:var(--mut);font-size:13px;margin-top:14px">Cuando entra un pedido, el panel avisa con sonido y el ticket de cocina se imprime solo.</p>`;
+    } else if (S.panel === 'mesas') {
+      const m = S.mesas.find(x => x.n === S.mesaSel);
+      el.innerHTML = `<div class="split"><div><div class="mesas">${S.mesas.map(x => `<div class="mesa ${x.items.length ? 'occ' : ''} ${x.n === S.mesaSel ? 'sel' : ''}" data-act="mesa" data-n="${x.n}">Mesa ${x.n}<small>${x.items.length ? money(mesaTotal(x)) : 'Libre'}</small></div>`).join('')}</div></div>
+        <div>${m ? `<h4 style="font-size:20px;margin-bottom:10px">Mesa ${m.n}</h4>
+          ${m.items.length ? m.items.map(i => `<div class="mn-line"><span>${byId(i.id).name} x${i.q}</span><span>${money(byId(i.id).price * i.q)}</span></div>`).join('') : '<p style="color:var(--mut)">Cuenta vacía. Agrega un producto.</p>'}
+          <div class="mn-line tot"><span>Total</span><span>${money(mesaTotal(m))}</span></div>
+          <div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap"><select data-act="addsel" style="flex:1;min-width:140px;font:500 13px 'Inter';padding:8px;border:1.5px solid var(--line);border-radius:8px">${MENU.map(x => `<option value="${x.id}">${x.name} · ${money(x.price)}</option>`).join('')}</select><button class="mini" data-act="addmesa">Agregar</button></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="mini dk" data-act="cocina" ${m.items.length ? '' : 'disabled'}>Enviar a cocina</button>
+          <select data-act="pagoMesa" style="font:500 13px 'Inter';padding:8px;border:1.5px solid var(--line);border-radius:8px">${['Efectivo', 'Transferencia', 'Pago dividido'].map(p => `<option ${p === S.pagoMesa ? 'selected' : ''}>${p}</option>`).join('')}</select>
+          <button class="mini pri" data-act="cobrar" ${m.items.length ? '' : 'disabled'}>Cobrar</button></div>` : '<p style="color:var(--mut)">Toca una mesa para ver su cuenta, enviar a cocina o cobrar.</p>'}</div></div>`;
+    } else if (S.panel === 'caja') {
+      const c = cajaTotals();
+      el.innerHTML = `<div class="kp"><div><small>Efectivo</small><b>${money(c.e)}</b></div><div><small>Transferencias</small><b>${money(c.t)}</b></div><div><small>Propinas</small><b>${money(c.p)}</b></div><div><small>Total del día</small><b>${money(c.total)}</b></div></div>
+        <div class="oc" style="margin-top:14px"><b>Efectivo por recibir de domiciliarios</b><p style="margin:6px 0 0"><strong style="font-size:18px">${money(c.porRecibir)}</strong><br>Pedidos en camino pagados en efectivo. Entrega un pedido y cobra una mesa para ver cómo se actualiza la caja.</p></div>`;
+    } else {
+      const r = RANGES[S.range], mx = Math.max(...r.v);
+      el.innerHTML = `<div class="seg" style="max-width:340px">${[['dia', 'Día'], ['semana', 'Semana'], ['mes', 'Mes']].map(([k, l]) => `<button data-act="range" data-v="${k}" class="${S.range === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+        <p data-read style="margin-top:14px;font:700 14px 'Manrope';color:var(--navy)">Toca una barra para ver el detalle</p>
+        <div class="bars">${r.v.map((v, i) => `<u data-act="bar" data-i="${i}" style="height:${(v / mx) * 100}%" title="${r.l[i]}: ${v} ${r.u}"></u>`).join('')}</div>
+        <div class="lbls">${r.l.map(l => `<span>${l}</span>`).join('')}</div>
+        <div class="kp" style="margin-top:16px"><div><small>Producto más vendido</small><b style="font-size:17px">Clásica</b></div><div><small>Hora de mayor venta</small><b style="font-size:17px">7 pm a 8 pm</b></div></div>`;
+    }
+  }
+
+  /* ---------- Eventos ---------- */
+  root.addEventListener('click', e => {
+    const t = e.target.closest('[data-act]'); if (!t) return;
+    const a = t.dataset.act, id = t.dataset.id, v = t.dataset.v;
+    if (a === 'tab') {
+      S.tab = v;
+      $$('[data-act="tab"]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+      $('[data-pane="cliente"]').hidden = v !== 'cliente'; $('[data-pane="equipo"]').hidden = v !== 'equipo';
+      if (v === 'cliente') renderPhone(); else renderPanel();
+    } else if (a === 'panel') { S.panel = v; renderPanel(); }
+    else if (a === 'cat') { S.cat = v; renderPhone(); }
+    else if (a === 'plus') { S.cart[id] = (S.cart[id] || 0) + 1; renderPhone(); guide(0); }
+    else if (a === 'minus') { S.cart[id] = Math.max(0, (S.cart[id] || 0) - 1); if (!S.cart[id]) delete S.cart[id]; renderPhone(); }
+    else if (a === 'checkout') { S.view = 'checkout'; S.msg = ''; renderPhone(); guide(1); }
+    else if (a === 'back') { S.view = 'menu'; renderPhone(); guide(0); }
+    else if (a === 'tipo') { S.tipo = v; renderPhone(); }
+    else if (a === 'cupon') {
+      const val = ($('[data-cupon]').value || '').trim().toUpperCase();
+      S.cuponOk = val === 'DEMO10'; S.msg = S.cuponOk ? 'Cupón aplicado: 10% de descuento.' : 'Ese cupón no existe. Prueba DEMO10.'; renderPhone();
+    }
+    else if (a === 'send') {
+      const c = calc();
+      const o = { n: S.next++, cliente: 'Cliente de ejemplo', tipo: S.tipo, txt: Object.entries(S.cart).map(([i, q]) => `${byId(i).name} x${q}`).join(', '), total: c.total, estado: 0, pago: S.pago, barrioIdx: S.barrio, cartCopy: { ...S.cart } };
+      S.orders.unshift(o); S.last = o; S.fresh = o.n; S.view = 'sent'; S.cart = {}; S.cuponOk = false; S.propina = false;
+      renderPhone(); guide(2); toast('Pedido #' + o.n + ' enviado. Míralo en «Lo que ve tu equipo».');
+    }
+    else if (a === 'nuevo') { S.view = 'menu'; S.cat = 'Hamburguesas'; renderPhone(); guide(0); }
+    else if (a === 'avanzar') {
+      const o = S.orders.find(x => x.n === +t.dataset.n); if (o && o.estado < 3) { o.estado++; S.fresh = null; renderPanel(); if (S.last && S.last.n === o.n) guide(3); toast('Pedido #' + o.n + ': ' + ESTADOS[o.estado]); }
+    }
+    else if (a === 'mesa') { S.mesaSel = +t.dataset.n; renderPanel(); }
+    else if (a === 'addmesa') {
+      const m = S.mesas.find(x => x.n === S.mesaSel), sel = $('[data-act="addsel"]').value, ex = m.items.find(i => i.id === sel);
+      ex ? ex.q++ : m.items.push({ id: sel, q: 1 }); renderPanel();
+    }
+    else if (a === 'cocina') toast('Comanda enviada: el ticket se imprime solo en la cocina.');
+    else if (a === 'cobrar') {
+      const m = S.mesas.find(x => x.n === S.mesaSel), tot = mesaTotal(m), prop = Math.round(tot * 0.1 / 100) * 100;
+      S.pagoMesa === 'Efectivo' ? (S.caja.efectivo += tot) : (S.caja.transf += tot); S.caja.prop += prop;
+      m.items = []; renderPanel(); toast('Mesa ' + m.n + ' cobrada: ' + money(tot) + ' (' + S.pagoMesa + ')');
+    }
+    else if (a === 'range') { S.range = v; renderPanel(); }
+    else if (a === 'bar') {
+      const r = RANGES[S.range], i = +t.dataset.i;
+      $$('.bars u').forEach((b, k) => b.classList.toggle('on', k === i));
+      $('[data-read]').textContent = r.l[i] + ': ' + r.v[i] + ' ' + r.u;
+    }
+  });
+  root.addEventListener('change', e => {
+    const t = e.target, a = t.dataset.act; if (!a) return;
+    if (a === 'barrio') { S.barrio = +t.value; renderPhone(); }
+    else if (a === 'pago') { S.pago = t.value; renderPhone(); }
+    else if (a === 'propina') { S.propina = t.checked; renderPhone(); }
+    else if (a === 'pagoMesa') S.pagoMesa = t.value;
+  });
+
+  renderPhone(); renderPanel();
+})();
+</script>

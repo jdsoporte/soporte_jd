@@ -1,0 +1,150 @@
+---
+import Icon from './Icon.astro';
+---
+<section class="demo" id="demo">
+  <div class="wrap">
+    <span class="kicker">Pruébalo tú mismo</span>
+    <h2>Dicta una consulta y mira cómo se escribe la nota.</h2>
+    <p class="lead">Elige una especialidad, pulsa «Dictar» y la demostración simula el dictado, la redacción con la plantilla, las marcas de verificación y el botón de copiar. Es una simulación con un texto de ejemplo: no usa tu micrófono.</p>
+
+    <div class="dstage" data-demo="medicta" style="margin-top:30px">
+      <div class="dtabs" role="tablist" style="margin-top:0">
+        <button data-act="esp" data-v="general" class="on">Medicina general</button>
+        <button data-act="esp" data-v="odonto">Odontología</button>
+        <button data-act="esp" data-v="to">Terapia ocupacional</button>
+      </div>
+      <div class="md light">
+        <div class="md-left">
+          <div class="md-top"><b>Medicta</b><span class="chip info">Notas disponibles: <b data-saldo>10</b></span></div>
+          <div class="seg" style="margin:14px 0" data-nivel>
+            <button data-act="nivel" data-v="estricto" class="on">Estricto</button>
+            <button data-act="nivel" data-v="asistido">Asistido</button>
+          </div>
+          <div class="md-mic">
+            <button class="md-rec" data-act="rec" aria-label="Dictar"><Icon name="mic" /></button>
+            <div class="md-wave" aria-hidden="true">{Array.from({ length: 24 }).map((_, i) => <u style={`animation-delay:${(i % 8) * 0.09}s`}></u>)}</div>
+            <span class="md-time" data-time>0:00</span>
+          </div>
+          <p class="md-state" data-state>Pulsa el micrófono para dictar la consulta.</p>
+          <div class="md-tr" data-tr></div>
+        </div>
+        <div class="md-right">
+          <div class="md-top"><b data-plantilla>Plantilla: Consulta general</b><span class="chip warn">Borrador de la IA</span></div>
+          <div data-note class="md-note"><p class="dr-p" style="margin:30px 0">La nota aparecerá aquí, organizada con la estructura de tu plantilla.</p></div>
+          <div class="md-act" data-act-row hidden>
+            <button class="mini" data-act="copiartodo">Copiar toda la nota</button>
+            <button class="mini" data-act="regen">Regenerar</button>
+            <button class="mini pri" data-act="aprobar">Aprobar nota</button>
+          </div>
+        </div>
+      </div>
+      <div class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <p class="demo-note">Simulación con datos ficticios. En Medicta la transcripción y la redacción las hace la inteligencia artificial, y siempre revisas y apruebas la nota antes de usarla.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const root = document.querySelector('[data-demo="medicta"]');
+  if (!root) return;
+  const $ = (s, r = root) => r.querySelector(s);
+  const $$ = (s, r = root) => Array.from(r.querySelectorAll(s));
+
+  const ESP = {
+    general: {
+      plantilla: 'Consulta general',
+      dictado: 'Paciente de ejemplo, masculino de cuarenta años, consulta por dolor de cabeza de tres días de evolución, sin fiebre. Antecedente de hipertensión arterial. Se indica acetaminofén quinientos miligramos cada ocho horas por tres días, y si no mejora ibuprofeno de cuatrocientos o seiscientos miligramos. Control en una semana. Diagnóstico principal cefalea tensional.',
+      campos: [
+        ['Motivo de consulta', { estricto: 'Dolor de cabeza de tres días de evolución.', asistido: 'Paciente masculino de 40 años que consulta por cefalea de tres días de evolución.' }],
+        ['Enfermedad actual', { estricto: 'Sin fiebre.', asistido: 'Cefalea de tres días de evolución, sin fiebre.' }],
+        ['Antecedentes', { estricto: 'Hipertensión arterial.', asistido: 'Antecedente personal de hipertensión arterial.' }],
+        ['Plan', { estricto: 'Acetaminofén 500 mg cada 8 horas por 3 días. Si no mejora, ibuprofeno 400 mg o 600 mg (verificar). Control en una semana.', asistido: 'Acetaminofén 500 mg cada 8 horas por 3 días. En caso de no mejoría, ibuprofeno 400 mg o 600 mg (verificar). Control en una semana.' }],
+        ['Dx principal', { estricto: 'G44.2 - Cefalea debida a tensión', asistido: 'G44.2 - Cefalea debida a tensión' }],
+      ],
+      aparte: 'Fórmula médica (campo aparte): Acetaminofén 500 mg, 1 tableta cada 8 horas por 3 días.',
+    },
+    odonto: {
+      plantilla: 'Odontología general',
+      dictado: 'Paciente de ejemplo, femenina, consulta por dolor al masticar en molar inferior derecho desde hace una semana. Al examen se observa caries profunda en la pieza cuarenta y seis. Se realiza limpieza y se programa obturación para la próxima cita. Diagnóstico principal caries de la dentina.',
+      campos: [
+        ['Motivo de consulta', { estricto: 'Dolor al masticar en molar inferior derecho desde hace una semana.', asistido: 'Paciente que consulta por dolor al masticar en el molar inferior derecho, de una semana de evolución.' }],
+        ['Examen clínico', { estricto: 'Caries profunda en la pieza 46.', asistido: 'Se observa caries profunda en la pieza 46.' }],
+        ['Procedimiento', { estricto: 'Limpieza realizada.', asistido: 'Se realiza limpieza de la zona afectada.' }],
+        ['Plan', { estricto: 'Obturación en la próxima cita.', asistido: 'Se programa obturación de la pieza 46 para la próxima cita.' }],
+        ['Dx principal', { estricto: 'K02.1 - Caries de la dentina', asistido: 'K02.1 - Caries de la dentina' }],
+      ],
+      aparte: 'Orden aparte: Obturación pieza 46, próxima cita.',
+    },
+    to: {
+      plantilla: 'Evolución de terapia ocupacional',
+      dictado: 'Paciente de ejemplo en sesión de terapia ocupacional. Se trabajó coordinación fina con ejercicios de agarre y ensartado, con buena tolerancia. Logra completar la actividad con apoyo verbal mínimo. Se recomienda continuar ejercicios en casa, diez minutos diarios.',
+      campos: [
+        ['Objetivos específicos', { estricto: 'Mejorar la coordinación fina.', asistido: 'Mejorar la coordinación fina mediante ejercicios de agarre y ensartado.' }],
+        ['Evolución', { estricto: 'Buena tolerancia. Completa la actividad con apoyo verbal mínimo.', asistido: 'Presenta buena tolerancia a la sesión y completa la actividad con apoyo verbal mínimo.' }],
+        ['Recomendaciones', { estricto: 'Continuar ejercicios en casa, 10 minutos diarios.', asistido: 'Se recomienda continuar los ejercicios en casa, 10 minutos diarios.' }],
+      ],
+      aparte: '',
+    },
+  };
+
+  const S = { esp: 'general', nivel: 'estricto', est: 'idle', saldo: 10, t: 0, timer: null, typer: null, note: false };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function toast(t) { const el = $('.toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); }
+  const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const esc = s => s.replace(/\(verificar\)/g, '<mark class="v">(verificar)</mark>');
+
+  function setState(est) {
+    S.est = est; root.dataset.state = est;
+    const m = { idle: 'Pulsa el micrófono para dictar la consulta.', rec: 'Grabando… pulsa de nuevo para detener.', proc: 'La IA está redactando la nota con tu plantilla…', done: 'Nota lista. Revísala, corrígela y apruébala.' };
+    $('[data-state]').textContent = m[est];
+    $('[data-act-row]').hidden = est !== 'done';
+  }
+  function renderNote() {
+    const e = ESP[S.esp];
+    $('[data-plantilla]').textContent = 'Plantilla: ' + e.plantilla;
+    if (!S.note) { $('[data-note]').innerHTML = '<p class="dr-p" style="margin:30px 0">La nota aparecerá aquí, organizada con la estructura de tu plantilla.</p>'; return; }
+    const campos = e.campos.map(([t, v], i) => `<div class="md-f" style="animation-delay:${reduce ? 0 : i * 0.18}s"><div><h6>${t}</h6><p contenteditable="true" spellcheck="false">${esc(v[S.nivel])}</p></div><button class="mini" data-act="copiar" data-i="${i}">Copiar</button></div>`).join('');
+    const ap = e.aparte ? `<div class="md-f md-ap" style="animation-delay:${reduce ? 0 : e.campos.length * 0.18}s"><div><h6>Aparte</h6><p>${e.aparte}</p></div><button class="mini" data-act="copiaraparte">Copiar</button></div>` : '';
+    $('[data-note]').innerHTML = campos + ap;
+  }
+  function reset() {
+    clearInterval(S.timer); clearInterval(S.typer);
+    S.t = 0; S.note = false; $('[data-time]').textContent = '0:00'; $('[data-tr]').textContent = ''; setState('idle'); renderNote();
+  }
+  function stopAndProcess() {
+    clearInterval(S.timer); clearInterval(S.typer);
+    $('[data-tr]').textContent = ESP[S.esp].dictado;
+    setState('proc');
+    setTimeout(() => { S.note = true; renderNote(); setState('done'); }, reduce ? 100 : 1500);
+  }
+  function startRec() {
+    const words = ESP[S.esp].dictado.split(' '); let i = 0;
+    S.t = 0; S.note = false; renderNote(); $('[data-tr]').textContent = ''; setState('rec');
+    S.timer = setInterval(() => { S.t++; $('[data-time]').textContent = fmt(S.t); }, 1000);
+    S.typer = setInterval(() => {
+      i++; $('[data-tr]').textContent = words.slice(0, i).join(' ');
+      if (i >= words.length) stopAndProcess();
+    }, reduce ? 10 : 140);
+  }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); toast('Copiado. Pégalo en tu software de historias clínicas.'); }
+    catch (e) { toast('Tu navegador no permitió copiar. Selecciona el texto y cópialo.'); }
+  }
+
+  root.addEventListener('click', e => {
+    const t = e.target.closest('[data-act]'); if (!t) return;
+    const a = t.dataset.act, v = t.dataset.v, e2 = ESP[S.esp];
+    if (a === 'esp') { S.esp = v; $$('[data-act="esp"]').forEach(b => b.classList.toggle('on', b === t)); reset(); }
+    else if (a === 'nivel') { S.nivel = v; $$('[data-act="nivel"]').forEach(b => b.classList.toggle('on', b === t)); if (S.note) renderNote(); }
+    else if (a === 'rec') { if (S.est === 'rec') stopAndProcess(); else if (S.est !== 'proc') startRec(); }
+    else if (a === 'copiar') copy($$('.md-f')[+t.dataset.i].querySelector('p').textContent);
+    else if (a === 'copiaraparte') copy(e2.aparte);
+    else if (a === 'copiartodo') copy(e2.campos.map(([h], i) => h + ': ' + $$('.md-f')[i].querySelector('p').textContent).join('\n'));
+    else if (a === 'regen') { S.note = false; renderNote(); setState('proc'); setTimeout(() => { S.note = true; renderNote(); setState('done'); }, reduce ? 100 : 900); }
+    else if (a === 'aprobar') { if (S.saldo > 0) { S.saldo--; $('[data-saldo]').textContent = S.saldo; toast('Nota aprobada. Se descontó 1 nota de tu saldo.'); t.disabled = true; setTimeout(() => (t.disabled = false), 1200); } else toast('Sin notas en la demo. En Medicta compras más sin vencimiento.'); }
+  });
+  renderNote(); setState('idle');
+})();
+</script>

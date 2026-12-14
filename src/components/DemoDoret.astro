@@ -1,0 +1,149 @@
+---
+import Icon from './Icon.astro';
+const vistas = [
+  ['dash', 'Dashboard', 'chart'], ['inv', 'Inventario', 'box'], ['ven', 'Ventas', 'route'],
+  ['fac', 'Facturación DIAN', 'invoice'], ['car', 'Cartera', 'wallet'], ['rut', 'Rutas', 'pin'],
+];
+---
+<section class="demo" id="demo">
+  <div class="wrap">
+    <span class="kicker">Pruébalo tú mismo</span>
+    <h2>Navega Doret como si ya fuera tu sistema.</h2>
+    <p class="lead">Mueve inventario, convierte una cotización en factura, emítela a la DIAN y revisa tu cartera. Todo con datos ficticios, directamente aquí.</p>
+
+    <div class="dstage" data-demo="doret" style="margin-top:30px">
+      <div class="dr light">
+        <div class="bar"><b></b><b></b><b></b><span style="margin-left:10px;font:500 11px 'JetBrains Mono',monospace;color:var(--mut)">doret.soportejd.com</span></div>
+        <div class="dr-body">
+          <aside class="dr-side">
+            {vistas.map(([k, l, ic], i) => <button data-act="view" data-v={k} class={i === 0 ? 'on' : ''}><Icon name={ic} />{l}</button>)}
+          </aside>
+          <div class="dr-main"></div>
+        </div>
+      </div>
+      <div class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <p class="demo-note">Demostración con datos ficticios. Los números y clientes son de ejemplo y no se guardan.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const root = document.querySelector('[data-demo="doret"]');
+  if (!root) return;
+  const $ = (s, r = root) => r.querySelector(s);
+  const $$ = (s, r = root) => Array.from(r.querySelectorAll(s));
+  const money = n => '$ ' + Math.round(n).toLocaleString('es-CO');
+  const main = $('.dr-main');
+
+  const S = {
+    view: 'dash', q: '', fn: 1, hover: null, ruta: 0,
+    inv: [
+      { p: 'Arroz 500 g', a: 42, b: 18, pr: 2800 }, { p: 'Aceite 1 L', a: 9, b: 14, pr: 11500 },
+      { p: 'Azúcar 1 kg', a: 60, b: 25, pr: 4200 }, { p: 'Detergente 1 kg', a: 7, b: 6, pr: 9800 },
+      { p: 'Harina 1 kg', a: 33, b: 12, pr: 3600 }, { p: 'Café 250 g', a: 21, b: 8, pr: 8900 },
+    ],
+    docs: [
+      { id: 'COT-0031', cli: 'Cliente de ejemplo A', total: 1280000, etapa: 0 },
+      { id: 'COT-0032', cli: 'Cliente de ejemplo B', total: 465000, etapa: 1 },
+    ],
+    fac: [
+      { n: 'FE-0123', cli: 'Cliente de ejemplo C', total: 920000, st: 'Aceptada', cufe: 'a91f3c07d2b6e4415c80…' },
+      { n: 'FE-0122', cli: 'Cliente de ejemplo D', total: 310000, st: 'Aceptada', cufe: '5be2d09a17f34c6e8b11…' },
+    ],
+    cart: [
+      { b: 'Al día', v: 4200000, cl: [['Cliente de ejemplo E', 2600000], ['Cliente de ejemplo F', 1600000]] },
+      { b: '1 a 30 días', v: 1850000, cl: [['Cliente de ejemplo G', 1850000]] },
+      { b: '31 a 60 días', v: 720000, cl: [['Cliente de ejemplo H', 720000]] },
+      { b: '61 a 90 días', v: 310000, cl: [['Cliente de ejemplo I', 310000]] },
+      { b: 'Más de 90 días', v: 180000, cl: [['Cliente de ejemplo J', 180000]] },
+    ],
+    cartSel: 0,
+    ventas: [38, 52, 44, 71, 60, 88, 69],
+    rutas: [
+      { v: 'Vendedor 1', stops: [['Tienda A', 30, 60], ['Tienda B', 90, 30], ['Tienda C', 160, 70], ['Tienda D', 220, 40]], done: [true, false, false, false] },
+      { v: 'Vendedor 2', stops: [['Local E', 40, 40], ['Local F', 110, 80], ['Local G', 190, 30]], done: [false, false, false] },
+    ],
+  };
+  const stages = ['Cotización', 'Pedido', 'Remisión', 'Factura'];
+
+  function toast(t) { const el = $('.toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2800); }
+  const facTotal = () => S.fac.filter(f => f.st === 'Aceptada').reduce((a, f) => a + f.total, 0);
+
+  function render() {
+    $$('[data-act="view"]').forEach(b => b.classList.toggle('on', b.dataset.v === S.view));
+    const v = S.view;
+    if (v === 'dash') {
+      const mx = Math.max(...S.ventas), dias = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+      main.innerHTML = `<h4 class="dr-h">Resumen del negocio</h4>
+        <div class="kp" style="grid-template-columns:repeat(3,1fr)"><div><small>Ventas facturadas</small><b>${money(2480000 + facTotal())}</b></div><div><small>Por cobrar</small><b>${money(S.cart.reduce((a, c) => a + c.v, 0))}</b></div><div><small>Facturas aceptadas</small><b>${S.fac.filter(f => f.st === 'Aceptada').length + 16}</b></div></div>
+        <p data-read style="margin:16px 0 0;font:700 14px 'Manrope';color:var(--navy)">Ventas de la semana · toca una barra</p>
+        <div class="bars" style="height:150px">${S.ventas.map((x, i) => `<u data-act="bar" data-i="${i}" style="height:${(x / mx) * 100}%"></u>`).join('')}</div>
+        <div class="lbls">${dias.map(d => `<span>${d}</span>`).join('')}</div>`;
+    } else if (v === 'inv') {
+      const rows = S.inv.filter(r => r.p.toLowerCase().includes(S.q.toLowerCase()));
+      main.innerHTML = `<h4 class="dr-h">Inventario por bodega</h4>
+        <input class="dr-in" data-q type="text" placeholder="Buscar producto…" value="${S.q}">
+        <table class="dr-t"><thead><tr><th>Producto</th><th>Principal</th><th>Sucursal</th><th>Precio</th><th></th></tr></thead><tbody>
+        ${rows.map((r, i) => { const idx = S.inv.indexOf(r); return `<tr><td>${r.p} ${r.a < 10 ? '<span class="chip bad">Stock bajo</span>' : ''}</td><td><b>${r.a}</b></td><td>${r.b}</td><td>${money(r.pr)}</td>
+        <td style="white-space:nowrap"><button class="mini" data-act="sale" data-i="${idx}">Salida −1</button> <button class="mini" data-act="entry" data-i="${idx}">Entrada +10</button> <button class="mini" data-act="transfer" data-i="${idx}">Traspaso</button></td></tr>`; }).join('') || '<tr><td colspan="5">Sin resultados</td></tr>'}
+        </tbody></table><p class="dr-p">Cada movimiento actualiza las existencias al instante. En Doret también haces toma física y cargas facturas de proveedor en PDF o XML.</p>`;
+      const inp = $('[data-q]'); if (inp && document.activeElement !== inp && S.focus) { inp.focus(); inp.setSelectionRange(S.q.length, S.q.length); }
+    } else if (v === 'ven') {
+      main.innerHTML = `<h4 class="dr-h">Del primer contacto a la factura</h4>
+        ${S.docs.map((d, i) => `<div class="dr-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>${d.id}</b><span>${d.cli} · ${money(d.total)}</span></div>
+        <div class="dr-flow">${stages.map((s, k) => `<span class="${k < d.etapa ? 'done' : k === d.etapa ? 'now' : ''}">${s}</span>`).join('')}</div>
+        ${d.etapa < 3 ? `<button class="mini pri" data-act="adv" data-i="${i}">Convertir en ${stages[d.etapa + 1]}</button>` : '<span class="chip ok">Facturada, revísala en Facturación DIAN</span>'}</div>`).join('')}
+        <p class="dr-p">Cada paso descuenta inventario, genera cartera y alimenta la caja sin digitar de nuevo.</p>`;
+    } else if (v === 'fac') {
+      main.innerHTML = `<h4 class="dr-h">Facturas electrónicas</h4>
+        <table class="dr-t"><thead><tr><th>Número</th><th>Cliente</th><th>Total</th><th>Estado DIAN</th><th></th></tr></thead><tbody>
+        ${S.fac.map((f, i) => `<tr><td><b>${f.n}</b></td><td>${f.cli}</td><td>${money(f.total)}</td>
+        <td><span class="chip ${f.st === 'Aceptada' ? 'ok' : f.st === 'Enviando…' ? 'info' : 'warn'}">${f.st}</span>${f.st === 'Aceptada' ? `<br><small style="color:var(--mut)">CUFE de ejemplo: ${f.cufe}</small>` : ''}</td>
+        <td>${f.st === 'Borrador' ? `<button class="mini pri" data-act="emit" data-i="${i}">Emitir a la DIAN</button>` : f.st === 'Aceptada' ? `<button class="mini" data-act="dl">PDF</button> <button class="mini" data-act="dl">XML</button>` : ''}</td></tr>`).join('')}
+        </tbody></table><p class="dr-p">Emite facturas, notas crédito y débito y documentos soporte desde el mismo sistema. Crea una factura en «Ventas» y vuelve para emitirla.</p>`;
+    } else if (v === 'car') {
+      const c = S.cart[S.cartSel], mx = Math.max(...S.cart.map(x => x.v));
+      main.innerHTML = `<h4 class="dr-h">Cartera por edades</h4>
+        ${S.cart.map((x, i) => `<div class="dr-bar ${i === S.cartSel ? 'on' : ''}" data-act="bucket" data-i="${i}"><span>${x.b}</span><div><u style="width:${(x.v / mx) * 100}%"></u></div><b>${money(x.v)}</b></div>`).join('')}
+        <div class="dr-card" style="margin-top:14px"><b>${c.b}</b>${c.cl.map((k, j) => `<div class="mn-line"><span>${k[0]}</span><span>${money(k[1])} <button class="mini" data-act="abono" data-i="${j}">Registrar abono</button></span></div>`).join('') || '<p style="color:var(--mut)">Sin saldos en este rango.</p>'}</div>`;
+    } else {
+      const r = S.rutas[S.ruta];
+      main.innerHTML = `<h4 class="dr-h">Rutas de vendedores</h4>
+        <div class="seg" style="max-width:340px">${S.rutas.map((x, i) => `<button data-act="ruta" data-i="${i}" class="${i === S.ruta ? 'on' : ''}">${x.v}</button>`).join('')}</div>
+        <svg viewBox="0 0 260 120" style="width:100%;max-width:560px;background:var(--bg);border-radius:14px;margin-top:14px">
+          <polyline fill="none" stroke="#9db8ee" stroke-width="2" stroke-dasharray="5 4" points="${r.stops.map(s => s[1] + ',' + s[2]).join(' ')}"/>
+          ${r.stops.map((s, i) => `<g data-act="stop" data-i="${i}" style="cursor:pointer"><circle cx="${s[1]}" cy="${s[2]}" r="9" fill="${r.done[i] ? '#16a34a' : '#F7931E'}"/><text x="${s[1]}" y="${s[2] + 4}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${i + 1}</text><text x="${s[1]}" y="${s[2] + 22}" text-anchor="middle" font-size="8" fill="#5A6782">${s[0]}</text></g>`).join('')}
+        </svg>
+        <p class="dr-p">${r.done.filter(Boolean).length} de ${r.stops.length} visitas hechas. Toca un punto para marcarlo como visitado, así lo ve el vendedor desde su celular.</p>`;
+    }
+  }
+
+  root.addEventListener('click', e => {
+    const t = e.target.closest('[data-act]'); if (!t) return;
+    const a = t.dataset.act, i = +t.dataset.i;
+    if (a === 'view') { S.view = t.dataset.v; render(); }
+    else if (a === 'bar') { const d = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']; $$('.bars u').forEach((b, k) => b.classList.toggle('on', k === i)); $('[data-read]').textContent = 'Ventas del ' + d[i] + ': ' + money(S.ventas[i] * 41000); }
+    else if (a === 'sale') { if (S.inv[i].a > 0) S.inv[i].a--; S.focus = false; render(); }
+    else if (a === 'entry') { S.inv[i].a += 10; S.focus = false; render(); toast('Entrada registrada: +10 en ' + S.inv[i].p); }
+    else if (a === 'transfer') { const r = S.inv[i]; if (r.a > 0) { r.a--; r.b++; } S.focus = false; render(); toast('Traspaso de Principal a Sucursal'); }
+    else if (a === 'adv') {
+      const d = S.docs[i]; d.etapa++;
+      if (d.etapa === 3) { const n = 'FE-0' + (124 + S.fn++); S.fac.unshift({ n, cli: d.cli, total: d.total, st: 'Borrador', cufe: '' }); toast('Se creó la factura ' + n + ' en borrador. Emítela en Facturación DIAN.'); d.id = d.id; }
+      render();
+    }
+    else if (a === 'emit') {
+      const f = S.fac[i]; f.st = 'Enviando…'; render();
+      setTimeout(() => { f.st = 'Aceptada'; f.cufe = Array.from({ length: 20 }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('') + '…'; render(); toast(f.n + ' aceptada por la DIAN (simulación)'); }, 1300);
+    }
+    else if (a === 'dl') toast('En Doret descargas el PDF y el XML de cada documento.');
+    else if (a === 'bucket') { S.cartSel = i; render(); }
+    else if (a === 'abono') { const c = S.cart[S.cartSel], k = c.cl[i]; const ab = Math.round(k[1] * 0.5 / 1000) * 1000; k[1] -= ab; c.v -= ab; if (k[1] <= 0) c.cl.splice(i, 1); render(); toast('Abono registrado: ' + money(ab)); }
+    else if (a === 'ruta') { S.ruta = i; render(); }
+    else if (a === 'stop') { const r = S.rutas[S.ruta]; r.done[i] = !r.done[i]; render(); }
+  });
+  root.addEventListener('input', e => { if (e.target.matches('[data-q]')) { S.q = e.target.value; S.focus = true; render(); } });
+
+  render();
+})();
+</script>
