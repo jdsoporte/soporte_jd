@@ -1,10 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import MockDoret from '../components/MockDoret.astro';
+import ProductHero from '../components/ProductHero.astro';
+import Tour from '../components/Tour.astro';
+import Mods from '../components/Mods.astro';
+import Others from '../components/Others.astro';
 import BuyBar from '../components/BuyBar.astro';
 import DemoDoret from '../components/DemoDoret.astro';
-import Galeria from '../components/Galeria.astro';
 
 const URL_COMPRA = "https://doret.soportejd.com/login";
 const modulos = [
@@ -44,38 +46,35 @@ const schemas = [
   title="Doret: software de facturación electrónica e inventario en Montería | Soporte JD"
   description="Doret es un software en la nube para vender, controlar inventario, cobrar y facturar ante la DIAN desde una sola plataforma. Hecho en Montería por Soporte JD. Pide tu demostración."
   keywords="software de facturación electrónica, software de inventario, software para distribuidoras, facturación DIAN Montería, software de gestión comercial Córdoba, Doret, Soporte JD"
+  image="https://soportejd.com/img/software/hero-doret.jpg"
   schemas={schemas}
+  prod="doret"
 >
 
-<section class="phero">
-  <div class="wrap">
-    <div>
-      <div class="crumbs"><a href="/">Soporte JD</a> / Doret</div>
-      <span class="kicker">Software de gestión comercial</span>
-      <h1>El sistema que organiza tu negocio de punta a punta.</h1>
-      <p class="sub">Vende, controla tu inventario, cobra, factura ante la DIAN y toma decisiones con datos reales, todo desde una sola plataforma y sin instalar nada.</p>
-      <div class="cta">
-        <a class="btn o" href={URL_COMPRA} target="_blank" rel="noopener noreferrer">Adquirir Doret <Icon name="arrow" /></a>
-        <a class="btn l" href="#demo">Probar la demo</a>
-      </div>
-      <div class="pill-row"><span>En la nube</span><span>Facturación DIAN</span><span>Computador, tablet y celular</span></div>
-    </div>
-    <div><MockDoret /></div>
-  </div>
-</section>
+<ProductHero
+  p="doret" icon="invoice" badge="Software de gestión comercial" crumb="Doret"
+  h1={["El sistema que organiza ", "tu negocio", " de punta a punta."]}
+  sub="Vende, controla tu inventario, cobra, factura ante la DIAN y toma decisiones con datos reales, todo desde una sola plataforma y sin instalar nada."
+  cta={{ href: URL_COMPRA, label: "Adquirir Doret" }}
+  pills={["En la nube", "Facturación DIAN", "Computador, tablet y celular"]}
+/>
+
+<Tour
+  kicker="Recorrido"
+  titulo="Así se ve Doret por dentro."
+  lead="Pantallas del sistema real. Toca un paso para ver esa parte, o déjalo avanzar solo."
+  url="doret.soportejd.com"
+  imgs={[{ k: 'full', src: '/img/software/hero-doret.jpg', w: 1600, h: 719, alt: 'Doret: panel con el total facturado, histórico de ventas, ventas por categoría y facturas electrónicas aceptadas por la DIAN' }]}
+  steps={[
+    { t: 'Tu negocio de un vistazo', d: 'Lo facturado hoy y en el mes, la cartera vencida y los productos agotados, apenas entras al sistema.', img: 'full', focus: { x: 12.4, y: 19, w: 86.8, h: 9.6 } },
+    { t: 'Histórico y ventas por categoría', d: 'Mira qué días vendes más y qué línea de productos mueve tu caja.', img: 'full', focus: { x: 12.4, y: 30.4, w: 86.8, h: 38.2 } },
+    { t: 'Facturas ante la DIAN', d: 'Cada factura con su estado ante la DIAN y botones para imprimir o descargar el ZIP.', img: 'full', focus: { x: 12.4, y: 77, w: 86.8, h: 23 } },
+    { t: 'Todo en el menú lateral', d: 'Terceros, inventario, compras, ventas, caja, facturación electrónica, reportes y gestión de equipos, a un clic.', img: 'full', focus: { x: 0.6, y: 7.2, w: 10.6, h: 63 } },
+  ]}
+  nota="Capturas con nombres y cifras de ejemplo."
+/>
 
 <DemoDoret />
-
-<Galeria
-  kicker="Así se ve por dentro"
-  titulo="Capturas del sistema real."
-  lead="Doret tal como lo usan los negocios: pantallas claras, el menú a la izquierda y todo a un clic."
-  nota="Capturas con nombres y datos de ejemplo."
-  items={[
-    { k: 'dash', label: 'Dashboard', src: '/img/software/doret-dashboard.jpg', w: 1600, h: 509, alt: 'Dashboard de Doret con total facturado, cartera vencida, histórico de ventas y ventas por categoría', cap: 'El dashboard muestra lo facturado hoy y en el mes, la cartera vencida, los productos agotados y el histórico de ventas.', url: 'doret.soportejd.com' },
-    { k: 'fac', label: 'Facturas electrónicas', src: '/img/software/doret-facturas.jpg', w: 1600, h: 227, alt: 'Listado de facturas electrónicas de Doret con estado Aceptada DIAN y botones para imprimir y descargar ZIP', cap: 'Cada factura con su estado ante la DIAN y botones para imprimir o descargar el ZIP.', url: 'doret.soportejd.com' },
-  ]}
-/>
 
 <section>
   <div class="wrap">
@@ -83,6 +82,13 @@ const schemas = [
       <span class="kicker">¿Por qué Doret?</span>
       <h2>Todo conectado, sin digitar dos veces.</h2>
       <p class="lead">Una venta descuenta inventario, genera cartera, alimenta la caja y se refleja en tus reportes.</p>
+    </div>
+    <div class="chain reveal">
+      <div><i><Icon name="invoice" /></i><b>Venta</b><span>Cotizas, facturas y cobras</span></div>
+      <div><i><Icon name="box" /></i><b>Inventario</b><span>Descuenta de la bodega</span></div>
+      <div><i><Icon name="wallet" /></i><b>Cartera</b><span>Queda lo que te deben</span></div>
+      <div><i><Icon name="table" /></i><b>Caja</b><span>Se refleja en tu turno</span></div>
+      <div><i><Icon name="chart" /></i><b>Reportes</b><span>Y en tu dashboard</span></div>
     </div>
     <div class="grid3 reveal">
       <div class="fc"><div class="ic"><Icon name="invoice" /></div><h3>Facturación electrónica integrada</h3><p>Emite facturas, notas y documentos soporte desde el mismo sistema, con el número y el CUFE a la vista.</p></div>
@@ -92,19 +98,7 @@ const schemas = [
   </div>
 </section>
 
-<section class="sec-alt">
-  <div class="wrap">
-    <div class="reveal">
-      <span class="kicker">Módulos</span>
-      <h2>Todo lo que tu negocio necesita en un solo lugar.</h2>
-    </div>
-    <div class="grid3 reveal">
-      {modulos.map(m => (
-        <div class="fc"><div class="ic"><Icon name={m.icon} /></div><h3>{m.t}</h3><ul>{m.items.map(i => <li>{i}</li>)}</ul></div>
-      ))}
-    </div>
-  </div>
-</section>
+<Mods kicker="Módulos" titulo="Todo lo que tu negocio necesita en un solo lugar." lead="Elige un módulo y mira qué incluye." mods={modulos} />
 
 <section>
   <div class="wrap">
@@ -131,7 +125,7 @@ const schemas = [
       <span class="kicker">Para quién es</span>
       <h2>Para negocios que venden, compran y facturan.</h2>
     </div>
-    <div class="grid2 reveal" style="grid-template-columns:repeat(4,1fr)">
+    <div class="grid4 reveal">
       <div class="fc"><div class="ic"><Icon name="box" /></div><h3>Distribuidoras y mayoristas</h3></div>
       <div class="fc"><div class="ic"><Icon name="store" /></div><h3>Tiendas y comercios</h3></div>
       <div class="fc"><div class="ic"><Icon name="route" /></div><h3>Empresas con vendedores en ruta</h3></div>
@@ -141,17 +135,19 @@ const schemas = [
 </section>
 
 <section>
-  <div class="wrap" style="max-width:860px">
-    <div class="reveal"><span class="kicker">Preguntas frecuentes</span><h2 style="margin-bottom:32px">Lo que suelen preguntarnos.</h2></div>
+  <div class="wrap narrow">
+    <div class="reveal"><span class="kicker">Preguntas frecuentes</span><h2>Lo que suelen preguntarnos.</h2></div>
     <div class="reveal">{faqs.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
   </div>
 </section>
+
+<Others cur="doret" />
 
 <section class="cta-end">
   <div class="wrap">
     <h2>¿Quieres ver Doret funcionando en tu negocio?</h2>
     <p>Escríbenos y te mostramos el sistema en una demostración. Desde Montería, para todo el país.</p>
-    <div class="acts" style="justify-content:center">
+    <div class="acts c">
       <a class="btn o" href={URL_COMPRA} target="_blank" rel="noopener noreferrer">Adquirir Doret</a>
       <a class="btn w" href="https://wa.me/573016537553?text=Quiero%20una%20demostraci%C3%B3n%20de%20Doret" target="_blank" rel="noopener noreferrer"><Icon name="chat" />Hablar por WhatsApp</a>
     </div>

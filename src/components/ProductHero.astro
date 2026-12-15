@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import Scene from './Scene.astro';
+export interface Props {
+  p: 'doret' | 'medicta' | 'menu'; icon: string; badge: string; crumb: string;
+  h1: [string, string, string]; sub: string; cta: { href: string; label: string }; demo?: string; pills: string[];
+}
+const { p, icon, badge, crumb, h1, sub, cta, demo = 'Probar la demo', pills } = Astro.props;
+---
+<section class="phero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/">Soporte JD</a><span>/</span><span>{crumb}</span></div>
+      <span class="pbadge"><i><Icon name={icon} /></i>{badge}</span>
+      <h1>{h1[0]}<em>{h1[1]}</em>{h1[2]}</h1>
+      <p class="sub">{sub}</p>
+      <div class="cta">
+        <a class="btn o" href={cta.href} target="_blank" rel="noopener noreferrer">{cta.label} <Icon name="arrow" /></a>
+        <a class="btn w" href="#demo"><Icon name="play" />{demo}</a>
+      </div>
+      <div class="pill-row">{pills.map(t => <span>{t}</span>)}</div>
+    </div>
+    <div class="show-stage"><Scene p={p} on /></div>
+  </div>
+</section>

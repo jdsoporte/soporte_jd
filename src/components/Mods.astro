@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+export interface Mod { icon: string; t: string; items: string[] }
+export interface Props { kicker: string; titulo: string; lead?: string; mods: Mod[]; alt?: boolean }
+const { kicker, titulo, lead, mods, alt = true } = Astro.props;
+---
+<section class={alt ? 'sec-alt' : ''}>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">{kicker}</span>
+      <h2>{titulo}</h2>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+    <div class="mods reveal" data-mods>
+      <div class="mods-nav" role="tablist" aria-label={titulo}>
+        {mods.map((m, i) => (
+          <button type="button" role="tab" class={i === 0 ? 'on' : ''} aria-selected={i === 0 ? 'true' : 'false'} data-m={i}>
+            <i><Icon name={m.icon} /></i><span>{m.t}</span>
+          </button>
+        ))}
+      </div>
+      <div class="mods-view">
+        {mods.map((m, i) => (
+          <div class={`mods-p${i === 0 ? ' on' : ''}`} role="tabpanel" data-p={i}>
+            <span class="mods-n">{String(i + 1).padStart(2, '0')}</span>
+            <div class="mods-h"><i><Icon name={m.icon} /></i><h3>{m.t}</h3></div>
+            <ul>{m.items.map(x => <li><Icon name="check" />{x}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

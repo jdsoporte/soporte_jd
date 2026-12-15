@@ -1,15 +1,75 @@
 ---
+import Icon from './Icon.astro';
+const wa = "https://wa.me/573016537553?text=Hola%2C%20quiero%20hablar%20con%20un%20asesor";
+const sw = [
+  { href: '/doret/', c: '#2457E6', icon: 'invoice', n: 'Doret', d: 'Ventas, inventario, cartera y facturación electrónica DIAN.' },
+  { href: '/medicta/', c: '#1F7A36', icon: 'mic', n: 'Medicta', d: 'Historias clínicas redactadas por IA a partir de tu voz.' },
+  { href: '/menu-digital/', c: '#3340A5', icon: 'menu', n: 'Mi Menú Digital', d: 'Pedidos, mesas y comandas a la impresora de cocina.' },
+];
 ---
-<header class="top">
-  <div class="wrap">
-    <a href="/" aria-label="Soporte JD, inicio"><img src="/logo.jpg" alt="Soporte JD" width="62" height="46" /></a>
-    <nav aria-label="Menú principal">
-      <a href="/#software">Software</a>
+<header class="nav" data-nav>
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="Soporte JD, inicio"><img src="/logo.jpg" alt="Soporte JD" width="62" height="46" /></a>
+    <nav class="nav-links" aria-label="Menú principal">
+      <div class="dd" data-dd>
+        <button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true">Software <Icon name="down" /></button>
+        <div class="mega" role="menu">
+          {sw.map(s => (
+            <a class="mg" role="menuitem" href={s.href} style={`--c:${s.c}`}>
+              <i><Icon name={s.icon} /></i>
+              <b>{s.n}</b>
+              <span>{s.d}</span>
+              <em>Ver página <Icon name="arrow" /></em>
+            </a>
+          ))}
+        </div>
+      </div>
       <a href="/#medida">A la medida</a>
       <a href="/#servicios">Seguridad y equipos</a>
       <a href="/#proceso">Cómo trabajamos</a>
       <a href="/#contacto">Contacto</a>
     </nav>
-    <a class="btn p" href="https://wa.me/573016537553?text=Hola%2C%20quiero%20hablar%20con%20un%20asesor" target="_blank" rel="noopener noreferrer">Hablar con un asesor</a>
+    <a class="btn o sm" href={wa} target="_blank" rel="noopener noreferrer">Hablar con un asesor</a>
+    <button class="burger" type="button" aria-label="Abrir el menú" aria-expanded="false"><span></span><span></span></button>
+    <div class="progress" aria-hidden="true"><i></i></div>
+  </div>
+  <div class="mm" aria-label="Menú móvil">
+    <a href="/">Inicio</a>
+    <a href="/#software">Software</a>
+    <div class="sub">
+      {sw.map(s => <a href={s.href} style={`--c:${s.c}`}><i></i>{s.n}</a>)}
+    </div>
+    <a href="/#medida">A la medida</a>
+    <a href="/#servicios">Seguridad y equipos</a>
+    <a href="/#proceso">Cómo trabajamos</a>
+    <a class="btn o" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="chat" />Hablar con un asesor</a>
   </div>
 </header>
+<script>
+  const nav = document.querySelector('[data-nav]') as HTMLElement;
+  const dd = nav.querySelector('[data-dd]') as HTMLElement;
+  const ddBtn = dd.querySelector('.dd-btn') as HTMLElement;
+  const burger = nav.querySelector('.burger') as HTMLElement;
+  const setDD = (on: boolean) => { dd.classList.toggle('open', on); ddBtn.setAttribute('aria-expanded', String(on)); };
+  ddBtn.addEventListener('click', () => setDD(!dd.classList.contains('open')));
+  dd.addEventListener('mouseenter', () => setDD(true));
+  dd.addEventListener('mouseleave', () => setDD(false));
+  document.addEventListener('click', e => { if (!dd.contains(e.target as Node)) setDD(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { setDD(false); setMenu(false); } });
+  const setMenu = (on: boolean) => {
+    nav.classList.toggle('open', on);
+    burger.setAttribute('aria-expanded', String(on));
+    burger.setAttribute('aria-label', on ? 'Cerrar el menú' : 'Abrir el menú');
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+  };
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('.mm a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  const onScroll = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    nav.style.setProperty('--sp', String(max > 0 ? Math.min(1, h.scrollTop / max) : 0));
+    nav.classList.toggle('scrolled', h.scrollTop > 24);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

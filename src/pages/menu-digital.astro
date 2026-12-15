@@ -1,10 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import MockMenu from '../components/MockMenu.astro';
+import ProductHero from '../components/ProductHero.astro';
+import MeseroFlow from '../components/MeseroFlow.astro';
+import Tour from '../components/Tour.astro';
+import Mods from '../components/Mods.astro';
+import Others from '../components/Others.astro';
 import BuyBar from '../components/BuyBar.astro';
 import DemoMenu from '../components/DemoMenu.astro';
-import Galeria from '../components/Galeria.astro';
 
 const URL_COMPRA = "https://mimenudigital.soportejd.com/";
 const bloques = [
@@ -46,43 +49,46 @@ const schemas = [
   title="Mi Menú Digital: pedidos, mesas y domicilios para restaurantes | Soporte JD"
   description="Menú digital con pedidos por QR, control de mesas, domicilios, caja y tickets de cocina para restaurantes, cafeterías y panaderías. Hecho en Montería por Soporte JD."
   keywords="menú digital, menú QR restaurante, software para restaurantes, pedidos por WhatsApp, control de mesas, domicilios, Mi Menú Digital, Montería, Soporte JD"
+  image="https://soportejd.com/img/software/hero-menu.jpg"
   schemas={schemas}
+  prod="menu"
 >
 
-<section class="phero">
-  <div class="wrap">
-    <div>
-      <div class="crumbs"><a href="/">Soporte JD</a> / Mi Menú Digital</div>
-      <span class="kicker">Para restaurantes, cafeterías y panaderías</span>
-      <h1>Recibe pedidos, controla tus mesas y entrega más rápido.</h1>
-      <p class="sub">Tus clientes piden desde su celular con un enlace o un código QR. Tu equipo gestiona pedidos, mesas, domicilios y caja desde un panel sencillo.</p>
-      <div class="cta">
-        <a class="btn o" href={URL_COMPRA} target="_blank" rel="noopener noreferrer">Adquirir Mi Menú Digital <Icon name="arrow" /></a>
-        <a class="btn l" href="#demo">Probarlo ahora</a>
-      </div>
-      <div class="pill-row"><span>Pedido por WhatsApp</span><span>Cocina, mesas y domicilios</span><span>Se ve como tu marca</span></div>
-    </div>
-    <div style="display:grid;place-items:center"><MockMenu grande /></div>
-  </div>
-</section>
+<ProductHero
+  p="menu" icon="menu" badge="Para restaurantes, cafeterías y panaderías" crumb="Mi Menú Digital"
+  h1={["Recibe pedidos, controla tus ", "mesas", " y entrega más rápido."]}
+  sub="Tus clientes piden desde su celular con un enlace o un código QR. Tu equipo gestiona pedidos, mesas, domicilios y caja desde un panel sencillo."
+  cta={{ href: URL_COMPRA, label: "Adquirir Mi Menú Digital" }}
+  demo="Probarlo ahora"
+  pills={["Pedido por WhatsApp", "Cocina, mesas y domicilios", "Se ve como tu marca"]}
+/>
+
+<MeseroFlow />
+
+<Tour
+  kicker="Recorrido"
+  titulo="El sistema real, pantalla por pantalla."
+  lead="Lo que ven tus clientes y lo que maneja tu equipo. Toca un paso, o déjalo avanzar solo."
+  url="mimenudigital.soportejd.com"
+  imgs={[
+    { k: 'cliente', src: '/img/software/menu-cliente-inicio.jpg', w: 1250, h: 746, alt: 'Menú digital de ejemplo con buscador y categorías con foto' },
+    { k: 'cat', src: '/img/software/menu-cliente-categorias.jpg', w: 929, h: 736, alt: 'Productos de ejemplo por categoría, con foto, descripción y precio' },
+    { k: 'pasos', src: '/img/software/menu-clientes.jpg', w: 1677, h: 592, alt: 'Pasos del cliente: eligen y agregan, envían el pedido por WhatsApp, siguen su pedido y lo califican' },
+    { k: 'inicio', src: '/img/software/menu-inicio.jpg', w: 1600, h: 455, alt: 'Panel de inicio de Mi Menú Digital con el enlace del menú para copiar y compartir' },
+    { k: 'mesas', src: '/img/software/hero-menu.jpg', w: 1330, h: 591, alt: 'Panel de mesas de Mi Menú Digital con mesas libres y ocupadas y el menú lateral' },
+  ]}
+  steps={[
+    { t: 'Un menú que da ganas de pedir', d: 'Buscador y categorías con foto, y los productos más vendidos primero.', img: 'cliente', focus: { x: 6, y: 23.5, w: 88, h: 34 } },
+    { t: 'Productos con foto y precio', d: 'Cada producto con su foto, su descripción y su precio, organizado por categorías.', img: 'cat', focus: { x: 7, y: 3, w: 87, h: 32 } },
+    { t: 'Del pedido al WhatsApp', d: 'Tus clientes eligen, envían el pedido por WhatsApp, lo siguen en tiempo real y lo califican.', img: 'pasos', focus: { x: 13, y: 14, w: 65.5, h: 36 } },
+    { t: 'Tu enlace y tu QR', d: 'Desde el inicio copias y compartes el enlace de tu menú y descargas tu código QR.', img: 'inicio', focus: { x: 31, y: 29, w: 51, h: 68 } },
+    { t: 'Mesas de un vistazo', d: 'Mesas libres y ocupadas. Tocas una mesa para abrirla o seguir con su cuenta.', img: 'mesas', focus: { x: 37, y: 24.5, w: 62, h: 36 } },
+    { t: 'Todo en un solo panel', d: 'Pedidos, caja, domicilios, pagos y estadísticas, cada uno en su pestaña.', img: 'mesas', focus: { x: 0, y: 17, w: 16, h: 78 } },
+  ]}
+  nota="Capturas con un negocio de muestra: nombres, logo y datos de ejemplo."
+/>
 
 <DemoMenu />
-
-<Galeria
-  kicker="Así se ve por dentro"
-  titulo="El sistema real, pantalla por pantalla."
-  lead="Capturas del panel de Mi Menú Digital. Tu negocio entra con su propio usuario, y ve su logo, su enlace y sus mesas."
-  nota="Capturas con nombres y datos de ejemplo."
-  items={[
-    { k: 'menu', label: 'Menú de tus clientes', src: '/img/software/menu-cliente-inicio.jpg', w: 1250, h: 746, alt: 'Menú digital de ejemplo con buscador y categorías con foto', cap: 'Así abre tu menú: buscador, categorías con foto y los productos más vendidos primero.' },
-    { k: 'prod', label: 'Productos y precios', src: '/img/software/menu-cliente-categorias.jpg', w: 929, h: 736, alt: 'Productos de ejemplo por categoría con foto, descripción y precio', cap: 'Cada producto con su foto, su descripción y su precio, organizado por categorías.' },
-    { k: 'prod2', label: 'Más categorías', src: '/img/software/menu-cliente-productos.jpg', w: 1184, h: 705, alt: 'Categorías de ejemplo: perros calientes, hamburguesas y picadas', cap: 'Categorías y productos de ejemplo. Tu carta se carga desde el panel, sin ayuda de nadie.' },
-    { k: 'inicio', label: 'Panel de inicio', src: '/img/software/menu-inicio.jpg', w: 1600, h: 455, alt: 'Panel de inicio de Mi Menú Digital con el enlace del menú para copiar y compartir', cap: 'Desde el inicio copias y compartes el enlace de tu menú, y descargas tu código QR.' },
-    { k: 'mesas', label: 'Mesas', src: '/img/software/menu-mesas.jpg', w: 1600, h: 763, alt: 'Pantalla de mesas de Mi Menú Digital con mesas libres y ocupadas', cap: 'Mesas libres y ocupadas de un vistazo. Tocas una mesa para abrirla o seguir con su cuenta.' },
-    { k: 'clientes', label: 'Cómo lo ven tus clientes', src: '/img/software/menu-clientes.jpg', w: 1677, h: 592, alt: 'Pasos del cliente: eligen y agregan, envían el pedido por WhatsApp, siguen su pedido y lo califican', cap: 'Tus clientes eligen, envían el pedido por WhatsApp, lo siguen en tiempo real y lo califican. Tú manejas todo desde un solo lugar.' },
-    { k: 'sitio', label: 'Página de bienvenida', src: '/img/software/menu-sitio.jpg', w: 1600, h: 730, alt: 'Página de bienvenida de Menú Digital con un celular mostrando un menú de hamburguesas', cap: 'Un menú digital propio con pedidos por WhatsApp, con tu logo, tu nombre y tus colores.' },
-  ]}
-/>
 
 <section>
   <div class="wrap">
@@ -102,7 +108,7 @@ const schemas = [
   <div class="wrap">
     <div class="reveal">
       <span class="kicker">Para tus clientes</span>
-      <h2>Un menú que da ganas de pedir.</h2>
+      <h2>La experiencia de tus clientes, de punta a punta.</h2>
     </div>
     <div class="grid3 reveal">
       {bloques.map(m => <div class="fc"><div class="ic"><Icon name={m.icon} /></div><h3>{m.t}</h3><ul>{m.items.map(i => <li>{i}</li>)}</ul></div>)}
@@ -110,17 +116,7 @@ const schemas = [
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="reveal">
-      <span class="kicker">Para tu equipo</span>
-      <h2>Pedidos, mesas, caja y domicilios en un solo panel.</h2>
-    </div>
-    <div class="grid3 reveal">
-      {equipo.map(m => <div class="fc"><div class="ic"><Icon name={m.icon} /></div><h3>{m.t}</h3><ul>{m.items.map(i => <li>{i}</li>)}</ul></div>)}
-    </div>
-  </div>
-</section>
+<Mods kicker="Para tu equipo" titulo="Pedidos, mesas, caja y domicilios en un solo panel." lead="Elige un área y mira qué incluye." mods={equipo} alt={false} />
 
 <section class="sec-alt">
   <div class="wrap">
@@ -136,17 +132,19 @@ const schemas = [
 </section>
 
 <section>
-  <div class="wrap" style="max-width:860px">
-    <div class="reveal"><span class="kicker">Preguntas frecuentes</span><h2 style="margin-bottom:32px">Lo que suelen preguntarnos.</h2></div>
+  <div class="wrap narrow">
+    <div class="reveal"><span class="kicker">Preguntas frecuentes</span><h2>Lo que suelen preguntarnos.</h2></div>
     <div class="reveal">{faqs.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
   </div>
 </section>
+
+<Others cur="menu" />
 
 <section class="cta-end">
   <div class="wrap">
     <h2>Cuéntanos cómo trabaja tu negocio.</h2>
     <p>Te mostramos Mi Menú Digital funcionando, con horario de Colombia y valores en pesos colombianos.</p>
-    <div class="acts" style="justify-content:center">
+    <div class="acts c">
       <a class="btn o" href={URL_COMPRA} target="_blank" rel="noopener noreferrer">Adquirir Mi Menú Digital</a>
       <a class="btn w" href="https://wa.me/573016537553?text=Quiero%20una%20demostraci%C3%B3n%20de%20Mi%20Men%C3%BA%20Digital" target="_blank" rel="noopener noreferrer"><Icon name="chat" />Pedir demostración</a>
     </div>

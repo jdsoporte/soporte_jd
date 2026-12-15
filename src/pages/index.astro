@@ -1,9 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import MockDoret from '../components/MockDoret.astro';
-import MockMedicta from '../components/MockMedicta.astro';
-import MockMenu from '../components/MockMenu.astro';
+import Showcase from '../components/Showcase.astro';
+import NoteCard from '../components/NoteCard.astro';
+import PhoneMenu from '../components/PhoneMenu.astro';
+import TicketCard from '../components/TicketCard.astro';
+import DianCard from '../components/DianCard.astro';
 import DemoMenu from '../components/DemoMenu.astro';
 import DemoDoret from '../components/DemoDoret.astro';
 import DemoMedicta from '../components/DemoMedicta.astro';
@@ -14,6 +16,14 @@ const faqs = [
   { q: "¿Pueden hacer un sistema distinto a los que ofrecen?", a: "Sí. Es el servicio de desarrollo de software a la medida." },
   { q: "¿Instalan y reparan circuitos de cámaras?", a: "Sí: instalación de circuitos CCTV e IP, y reparación de sistemas ya instalados." },
 ];
+
+const marq = [
+  ['invoice', 'Facturación electrónica DIAN'], ['box', 'Inventario por bodegas'], ['wallet', 'Cartera por edades'],
+  ['mic', 'Historias clínicas por voz'], ['chat', 'Pedidos por WhatsApp'], ['printer', 'Comandas a la impresora'],
+  ['code', 'Software a la medida'], ['cam', 'Cámaras de seguridad'], ['bolt', 'UPS y servidores'],
+  ['laptop', 'Equipos de cómputo'], ['net', 'Redes y datos'],
+];
+const wa = (t: string) => `https://wa.me/573016537553?text=${encodeURIComponent(t)}`;
 
 const schemas = [
   { "@context": "https://schema.org", "@type": "WebSite", "name": "Soporte JD", "url": "https://soportejd.com", "inLanguage": "es-CO" },
@@ -32,124 +42,111 @@ const schemas = [
 
 <!-- PORTADA -->
 <section class="hero">
+  <div class="hero-bg"></div>
   <div class="wrap">
-    <div>
-      <span class="kicker">Soporte JD · Montería, Córdoba</span>
-      <h1>Tecnología que mantiene <span>tu negocio en marcha</span>.</h1>
+    <div class="hero-in">
+      <span class="pill"><i></i>Soporte JD · Montería, Córdoba</span>
+      <h1>Tecnología que mantiene <em>tu negocio en marcha</em>.</h1>
       <p class="sub">Desarrollamos el software con el que vendes, facturas y atiendes, y cuidamos los equipos y la seguridad que lo sostienen.</p>
       <div class="cta">
         <a class="btn o" href="#software">Ver nuestro software <Icon name="arrow" /></a>
-        <a class="btn l" href="https://wa.me/573016537553?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n" target="_blank" rel="noopener noreferrer">Pedir una demostración</a>
+        <a class="btn w" href="#probar"><Icon name="play" />Probar una demostración</a>
       </div>
-      <ul>
+      <ul class="trust">
         <li><Icon name="check" />Sistemas propios en la nube, sin instalar nada</li>
         <li><Icon name="check" />Facturación electrónica DIAN integrada</li>
-        <li><Icon name="check" />Cámaras, redes, UPS y servidores bajo un mismo equipo</li>
+        <li><Icon name="check" />Cámaras, redes, UPS y servidores en un solo equipo</li>
       </ul>
     </div>
-    <div class="stack">
-      <div class="s-doret"><MockDoret /></div>
-      <div class="s-med"><MockMedicta /></div>
-      <MockMenu />
+    <Showcase />
+  </div>
+</section>
+
+<!-- SOFTWARE -->
+<section class="sw-top" id="software">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Nuestro software</span>
+      <h2>Tres sistemas hechos para negocios reales.</h2>
+      <p class="lead">Cada uno tiene su propia página, con capturas del sistema, una demostración que puedes usar y el botón para adquirirlo.</p>
+    </div>
+
+    <div class="sw">
+      <article class="sc sc-d reveal">
+        <div class="sc-t">
+          <span class="tag"><Icon name="invoice" />Producto principal</span>
+          <h3>Doret</h3>
+          <p>Vendes, controlas el inventario, cobras y facturas ante la DIAN desde una sola plataforma, sin digitar dos veces.</p>
+          <ul class="chips"><li>Facturación DIAN</li><li>Inventario por bodegas</li><li>Cartera por edades</li><li>Rutas de vendedores</li></ul>
+          <div class="acts">
+            <a class="btn o stretch" href="/doret/">Conocer Doret <Icon name="arrow" /></a>
+            <a class="btn w" href="/doret/#demo">Probar la demo</a>
+          </div>
+        </div>
+        <div class="sc-v">
+          <div class="bw">
+            <div class="bw-bar"><i></i><i></i><i></i><span class="bw-url">doret.soportejd.com</span></div>
+            <div class="bw-body"><img src="/img/software/hero-doret.jpg" width="1600" height="719" alt="Panel de Doret con ventas, histórico y facturas electrónicas" loading="lazy" /></div>
+          </div>
+          <div class="fl fl-dian"><DianCard /></div>
+        </div>
+      </article>
+
+      <article class="sc sc-m reveal">
+        <div class="sc-t">
+          <span class="tag"><Icon name="mic" />Historias clínicas</span>
+          <h3>Medicta</h3>
+          <p>Dictas la consulta y la IA redacta la historia clínica con la estructura de tu plantilla. Tú revisas, corriges y copias.</p>
+          <ul class="chips"><li>+40 especialidades</li><li>Diagnósticos CIE-10</li><li>10 notas gratis</li></ul>
+          <div class="acts">
+            <a class="btn a stretch" href="/medicta/">Conocer Medicta <Icon name="arrow" /></a>
+            <a class="btn l" href="/medicta/#demo">Probar la demo</a>
+          </div>
+        </div>
+        <div class="sc-v">
+          <div class="bw">
+            <div class="bw-bar"><i></i><i></i><i></i><span class="bw-url">medicta.soportejd.com</span></div>
+            <div class="bw-body"><img src="/img/software/hero-medicta.jpg" width="1600" height="711" alt="Pantalla de entrada de Medicta" loading="lazy" /></div>
+          </div>
+          <div class="fl fl-note"><NoteCard /></div>
+        </div>
+      </article>
+
+      <article class="sc sc-n reveal">
+        <div class="sc-t">
+          <span class="tag"><Icon name="menu" />Pedidos, mesas y caja</span>
+          <h3>Mi Menú Digital</h3>
+          <p>Tus clientes piden desde el celular con un enlace o un QR. El mesero toma la comanda en su celular y sale directo en la impresora de la cocina.</p>
+          <ul class="chips"><li>Pedidos por WhatsApp</li><li>Mesas y caja</li><li>Tickets de cocina</li></ul>
+          <div class="acts">
+            <a class="btn o stretch" href="/menu-digital/">Conocer Menú Digital <Icon name="arrow" /></a>
+            <a class="btn w" href="/menu-digital/#demo">Probar la demo</a>
+          </div>
+        </div>
+        <div class="sc-v">
+          <div class="ph-w"><PhoneMenu /></div>
+          <div class="fl fl-ticket"><TicketCard /></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="figs reveal">
+      <div><b><span data-count="3">3</span></b><span>sistemas propios, listos en la nube</span></div>
+      <div><b><span data-count="9">9</span></b><span>módulos en Doret, del inventario a la facturación DIAN</span></div>
+      <div><b><sup>+</sup><span data-count="40">40</span></b><span>especialidades con plantilla en Medicta</span></div>
+      <div><b><span data-count="10">10</span></b><span>notas gratis para probar Medicta, sin tarjeta</span></div>
     </div>
   </div>
 </section>
 
-<div class="band">
-  <div class="wrap">
-    <div><Icon name="cloud" />Software propio</div>
-    <div><Icon name="code" />Desarrollo a la medida</div>
-    <div><Icon name="cam" />Cámaras de seguridad</div>
-    <div><Icon name="bolt" />UPS, servidores y equipos</div>
+<div class="marq" aria-label="Lo que hacemos">
+  <div class="marq-t">
+    {[...marq, ...marq].map(([i, t]) => <span><Icon name={i} />{t}</span>)}
   </div>
 </div>
 
-<!-- SOFTWARE -->
-<section id="software">
-  <div class="wrap">
-    <div class="reveal" style="margin-bottom:24px">
-      <span class="kicker">Nuestro software</span>
-      <h2>Tres sistemas hechos para negocios reales.</h2>
-      <p class="lead">Cada uno tiene su propia página con una demostración que puedes usar, y desde ahí pasas directo a la plataforma para adquirirlo.</p>
-    </div>
-
-    <article class="prod reveal">
-      <div class="txt">
-        <span class="num">01 · Producto principal</span>
-        <h3>Doret</h3>
-        <p>Gestión comercial en la nube: vendes, controlas el inventario, cobras y facturas ante la DIAN desde una sola plataforma. Una venta descuenta inventario, genera cartera y alimenta la caja, sin digitar dos veces.</p>
-        <ul class="chk">
-          <li><Icon name="check" />Facturas, notas y documento soporte electrónicos</li>
-          <li><Icon name="check" />Inventario por bodegas, con toma física</li>
-          <li><Icon name="check" />Rutas de vendedores y cartera por edades</li>
-          <li><Icon name="check" />Permisos por perfil y auditoría</li>
-        </ul>
-        <div class="acts">
-          <a class="btn p" href="/doret/#demo">Probar la demo de Doret <Icon name="arrow" /></a>
-          <a class="btn l" href="https://doret.soportejd.com/login" target="_blank" rel="noopener noreferrer">Adquirir Doret</a>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="win">
-          <div class="bar"><b></b><b></b><b></b></div>
-          <div class="mods">
-            <span><Icon name="users" />Terceros</span>
-            <span><Icon name="box" />Inventario</span>
-            <span><Icon name="table" />Compras</span>
-            <span><Icon name="route" />Ventas y rutas</span>
-            <span><Icon name="wallet" />Caja y cartera</span>
-            <span><Icon name="invoice" />Facturación DIAN</span>
-            <span><Icon name="laptop" />Gestión de equipos</span>
-            <span><Icon name="cloud" />Catálogo digital</span>
-            <span><Icon name="chart" />Reportes</span>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="prod rev reveal">
-      <div class="txt">
-        <span class="num">02</span>
-        <h3>Medicta</h3>
-        <p>Dictas la consulta y la IA redacta la historia clínica con la estructura de tu plantilla. Tú revisas, corriges y copias. Pensado para médicos, odontólogos, terapeutas y clínicas.</p>
-        <ul class="chk">
-          <li><Icon name="check" />Más de 40 especialidades con plantillas editables</li>
-          <li><Icon name="check" />Diagnósticos con CIE-10 desde una lista oficial</li>
-          <li><Icon name="check" />Notas prepagadas, sin mensualidades ni vencimiento</li>
-          <li><Icon name="check" />Prueba gratis con 10 notas, sin tarjeta</li>
-        </ul>
-        <div class="acts">
-          <a class="btn p" href="/medicta/#demo">Probar la demo de Medicta <Icon name="arrow" /></a>
-          <a class="btn l" href="https://medicta.soportejd.com/registro" target="_blank" rel="noopener noreferrer">Probar gratis</a>
-        </div>
-      </div>
-      <div class="panel"><MockMedicta grande /></div>
-    </article>
-
-    <article class="prod reveal">
-      <div class="txt">
-        <span class="num">03</span>
-        <h3>Mi Menú Digital</h3>
-        <p>Para restaurantes, cafeterías y negocios de comida: tus clientes piden desde el celular con un enlace o un código QR, y tu equipo gestiona pedidos, mesas, domicilios y caja desde un panel sencillo.</p>
-        <ul class="chk">
-          <li><Icon name="check" />Menú con tu marca, fotos, ofertas y cupones</li>
-          <li><Icon name="check" />Mesas, cuentas por persona y cobro dividido</li>
-          <li><Icon name="check" />Tickets de cocina que se imprimen solos</li>
-          <li><Icon name="check" />Varias sedes desde el mismo panel</li>
-        </ul>
-        <div class="acts">
-          <a class="btn p" href="/menu-digital/#demo">Probar Menú Digital <Icon name="arrow" /></a>
-          <a class="btn l" href="https://mimenudigital.soportejd.com/" target="_blank" rel="noopener noreferrer">Adquirir</a>
-        </div>
-      </div>
-      <div class="panel"><MockMenu grande /></div>
-    </article>
-  </div>
-</section>
-
-<!-- A LA MEDIDA -->
-<!-- PRUEBALO AQUI -->
-<section id="probar" class="tryit">
+<!-- PRUÉBALO AQUÍ -->
+<section id="probar" class="tryit dark">
   <div class="wrap reveal">
     <span class="kicker">Pruébalo aquí mismo</span>
     <h2>Usa el software sin salir de esta página.</h2>
@@ -165,25 +162,26 @@ const schemas = [
   <div data-tryp="menu" hidden><DemoMenu id="demo-menu" /></div>
 </section>
 <script>
-  document.querySelectorAll('[data-try]').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('[data-try]').forEach(x=>x.classList.toggle('on',x===b));
-    document.querySelectorAll('[data-tryp]').forEach(x=>x.hidden=x.dataset.tryp!==b.dataset.try);
+  document.querySelectorAll<HTMLElement>('[data-try]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-try]').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll<HTMLElement>('[data-tryp]').forEach(x => { x.hidden = x.dataset.tryp !== b.dataset.try; });
   }));
 </script>
 
-<section class="custom" id="medida">
+<!-- A LA MEDIDA -->
+<section id="medida">
   <div class="wrap">
-    <div class="reveal">
+    <div class="med-p dark reveal">
       <span class="kicker">Desarrollo de software a la medida</span>
       <h2>Si tu proceso no cabe en un programa de caja, lo construimos contigo.</h2>
       <p class="lead">Doret, Medicta y Mi Menú Digital nacieron de necesidades concretas. Hacemos lo mismo para tu negocio: un sistema pensado para cómo trabajas.</p>
-      <div class="acts" style="margin-top:28px"><a class="btn o" href="https://wa.me/573016537553?text=Quiero%20un%20software%20a%20la%20medida" target="_blank" rel="noopener noreferrer">Contarnos mi caso <Icon name="arrow" /></a></div>
-    </div>
-    <div class="tl reveal">
-      <div><b>1</b><h4>Entender</h4><p>Revisamos cómo trabajas hoy y dónde se pierde tiempo.</p></div>
-      <div><b>2</b><h4>Diseñar</h4><p>Te mostramos cómo se vería antes de construirlo.</p></div>
-      <div><b>3</b><h4>Desarrollar</h4><p>Lo construimos y lo ponemos a funcionar en la nube.</p></div>
-      <div><b>4</b><h4>Acompañar</h4><p>Soporte y mejoras a medida que tu negocio crece.</p></div>
+      <div class="acts" style="margin-top:30px"><a class="btn o" href={wa('Quiero un software a la medida')} target="_blank" rel="noopener noreferrer">Contarnos mi caso <Icon name="arrow" /></a></div>
+      <div class="tl">
+        <div><b>1</b><h4>Entender</h4><p>Revisamos cómo trabajas hoy y dónde se pierde tiempo.</p></div>
+        <div><b>2</b><h4>Diseñar</h4><p>Te mostramos cómo se vería antes de construirlo.</p></div>
+        <div><b>3</b><h4>Desarrollar</h4><p>Lo construimos y lo ponemos a funcionar en la nube.</p></div>
+        <div><b>4</b><h4>Acompañar</h4><p>Soporte y mejoras a medida que tu negocio crece.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -233,7 +231,7 @@ const schemas = [
 </section>
 
 <!-- PROCESO -->
-<section style="padding-top:0" id="proceso">
+<section class="sec-alt" id="proceso">
   <div class="wrap">
     <div class="reveal"><span class="kicker">Cómo trabajamos</span><h2>Claro desde el primer mensaje.</h2></div>
     <div class="steps4 reveal">

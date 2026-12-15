@@ -1,11 +1,43 @@
 ---
+import Icon from './Icon.astro';
 ---
 <footer>
   <div class="wrap">
-    <span>Soporte JD · Montería, Córdoba, Colombia</span>
-    <span>
-      <a href="/doret/">Doret</a> · <a href="/medicta/">Medicta</a> · <a href="/menu-digital/">Mi Menú Digital</a>
-    </span>
-    <span>WhatsApp +57 301 653 7553 · jdsoporte98@gmail.com</span>
+    <div class="ft">
+      <div class="br">
+        <img src="/logo.jpg" alt="Soporte JD" width="64" height="48" loading="lazy" />
+        <p>Software propio, desarrollo a la medida, cámaras de seguridad y soporte técnico para negocios de Montería y de todo Córdoba.</p>
+      </div>
+      <div>
+        <h5>Software</h5>
+        <ul>
+          <li><a href="/doret/">Doret</a></li>
+          <li><a href="/medicta/">Medicta</a></li>
+          <li><a href="/menu-digital/">Mi Menú Digital</a></li>
+          <li><a href="/#medida">Desarrollo a la medida</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="/#servicios">Cámaras de seguridad</a></li>
+          <li><a href="/#servicios">Equipos de cómputo</a></li>
+          <li><a href="/#servicios">UPS y servidores</a></li>
+          <li><a href="/#servicios">Redes y datos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <ul class="ct">
+          <li><Icon name="chat" /><a href="https://wa.me/573016537553" target="_blank" rel="noopener noreferrer">WhatsApp +57 301 653 7553</a></li>
+          <li><Icon name="mail" /><a href="mailto:jdsoporte98@gmail.com">jdsoporte98@gmail.com</a></li>
+          <li><Icon name="pin" />Montería, Córdoba, Colombia</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-b">
+      <span>© Soporte JD. Todos los derechos reservados.</span>
+      <span>Hecho en Montería, Córdoba.</span>
+    </div>
   </div>
 </footer>

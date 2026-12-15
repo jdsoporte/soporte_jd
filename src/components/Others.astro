@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+export interface Props { cur: 'doret' | 'medicta' | 'menu' }
+const { cur } = Astro.props;
+const all = {
+  doret: { href: '/doret/', c: '#2457E6', icon: 'invoice', n: 'Doret', d: 'Gestión comercial con inventario, cartera y facturación electrónica DIAN.' },
+  medicta: { href: '/medicta/', c: '#1F7A36', icon: 'mic', n: 'Medicta', d: 'Historias clínicas que la IA redacta a partir de tu dictado de voz.' },
+  menu: { href: '/menu-digital/', c: '#3340A5', icon: 'menu', n: 'Mi Menú Digital', d: 'Pedidos por QR, mesas, domicilios y comandas a la impresora de cocina.' },
+};
+const list = Object.entries(all).filter(([k]) => k !== cur).map(([, v]) => v);
+---
+<section class="sec-alt">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Más de Soporte JD</span>
+      <h2>Conoce los otros sistemas.</h2>
+    </div>
+    <div class="others reveal">
+      {list.map(o => (
+        <a class="oc2" href={o.href} style={`--c:${o.c}`}>
+          <i><Icon name={o.icon} /></i><b>{o.n}</b><span>{o.d}</span>
+          <em>Ver {o.n} <Icon name="arrow" /></em>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

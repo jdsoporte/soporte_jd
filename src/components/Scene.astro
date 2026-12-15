@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+import DianCard from './DianCard.astro';
+import NoteCard from './NoteCard.astro';
+import PhoneMenu from './PhoneMenu.astro';
+import TicketCard from './TicketCard.astro';
+export interface Props { p: 'doret' | 'medicta' | 'menu'; on?: boolean; }
+const { p, on = false } = Astro.props;
+const S = {
+  doret: {
+    url: 'doret.soportejd.com', src: '/img/software/hero-doret.jpg', w: 1600, h: 719,
+    alt: 'Panel de Doret con el total facturado, el histórico de ventas, las ventas por categoría y facturas aceptadas por la DIAN',
+    hs: [
+      { x: 38.5, y: 24, t: 'Facturado hoy y en el mes', d: 'El pulso del negocio, apenas entras al sistema.' },
+      { x: 62.7, y: 43.4, t: 'Histórico de ventas', d: 'Mira qué días vendes más.' },
+      { x: 76.8, y: 48.7, t: 'Ventas por categoría', d: 'Qué línea de productos mueve tu caja.' },
+      { x: 4.3, y: 55.4, t: 'Facturación electrónica', d: 'Facturas, notas y documento soporte ante la DIAN.', c: 'l' },
+      { x: 80.5, y: 85.8, t: 'Estado ante la DIAN', d: 'Cada factura con su estado, su PDF y su ZIP.', c: 'r' },
+    ],
+  },
+  medicta: {
+    url: 'medicta.soportejd.com', src: '/img/software/hero-medicta.jpg', w: 1600, h: 711,
+    alt: 'Pantalla de entrada de Medicta: dictado por voz, IA a tu servicio y acceso seguro', hs: [],
+  },
+  menu: {
+    url: 'mimenudigital.soportejd.com', src: '/img/software/hero-menu.jpg', w: 1330, h: 591,
+    alt: 'Panel de Mi Menú Digital con el menú lateral y las mesas libres y ocupadas',
+    hs: [
+      { x: 44.7, y: 33, t: 'Mesas libres y ocupadas', d: 'Toca una mesa para abrirla o seguir con su cuenta.' },
+      { x: 3.8, y: 42.3, t: 'Todo en un solo panel', d: 'Pedidos, caja, domicilios, pagos y estadísticas.', c: 'l' },
+    ],
+  },
+}[p];
+---
+<div class={`scene${on ? ' on' : ''}`} data-scene={p}>
+  <div class="bw">
+    <div class="bw-bar"><i></i><i></i><i></i><span class="bw-url"><Icon name="lock" />{S.url}</span></div>
+    <div class="bw-body">
+      <img src={S.src} width={S.w} height={S.h} alt={S.alt} fetchpriority={on ? 'high' : 'auto'} />
+      {S.hs.map(h => (
+        <button type="button" class={`hs ${h.c ?? ''}`} style={`left:${h.x}%;top:${h.y}%`} aria-label={h.t}>
+          <span class="tip"><b>{h.t}</b>{h.d}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+  {p === 'doret' && <div class="fl fl-dian"><DianCard /></div>}
+  {p === 'medicta' && (
+    <>
+      <div class="fl fl-mic"><div class="mic"><span class="mi"><Icon name="mic" /></span><span>Dictando…</span><span class="wv"><u></u><u></u><u></u><u></u><u></u><u></u></span></div></div>
+      <div class="fl fl-note"><NoteCard /></div>
+    </>
+  )}
+  {p === 'menu' && (
+    <>
+      <div class="fl fl-ticket"><TicketCard /></div>
+      <div class="fl fl-phone"><PhoneMenu /></div>
+    </>
+  )}
+</div>

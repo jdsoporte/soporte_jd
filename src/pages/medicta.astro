@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import MockMedicta from '../components/MockMedicta.astro';
+import ProductHero from '../components/ProductHero.astro';
+import NoteCard from '../components/NoteCard.astro';
+import Others from '../components/Others.astro';
 import BuyBar from '../components/BuyBar.astro';
 import DemoMedicta from '../components/DemoMedicta.astro';
 
@@ -45,26 +47,16 @@ const schemas = [
   keywords="historia clínica con IA, dictado por voz historia clínica, software para médicos Colombia, transcripción de consultas, CIE-10, plantillas de historia clínica, Medicta, Soporte JD"
   image="https://soportejd.com/img/medicta.jpg"
   schemas={schemas}
+  prod="medicta"
 >
 
-<section class="phero">
-  <div class="wrap">
-    <div>
-      <div class="crumbs"><a href="/">Soporte JD</a> / Medicta</div>
-      <span class="kicker">Historias clínicas con inteligencia artificial</span>
-      <h1>Dicta la consulta y la historia clínica se escribe sola.</h1>
-      <p class="sub">Habla como lo haces siempre. Medicta transcribe tu dictado y redacta la nota con la estructura de tu plantilla. Tú revisas, corriges y copias.</p>
-      <div class="cta">
-        <a class="btn o" href={URL_REGISTRO} target="_blank" rel="noopener noreferrer">Probar gratis (10 notas) <Icon name="arrow" /></a>
-        <a class="btn l" href="#demo">Probar la demo</a>
-      </div>
-      <div class="pill-row"><span>Sin tarjeta</span><span>Notas sin vencimiento</span><span>Celular o computador</span></div>
-    </div>
-    <div class="photo"><img src="/img/medicta.jpg" width="1400" height="933" alt="Médica dictando una consulta desde su celular frente al computador" /></div>
-  </div>
-</section>
-
-<DemoMedicta />
+<ProductHero
+  p="medicta" icon="mic" badge="Historias clínicas con inteligencia artificial" crumb="Medicta"
+  h1={["Dicta la consulta y la ", "historia clínica", " se escribe sola."]}
+  sub="Habla como lo haces siempre. Medicta transcribe tu dictado y redacta la nota con la estructura de tu plantilla. Tú revisas, corriges y copias."
+  cta={{ href: URL_REGISTRO, label: "Probar gratis (10 notas)" }}
+  pills={["Sin tarjeta", "Notas sin vencimiento", "Celular o computador"]}
+/>
 
 <section>
   <div class="wrap">
@@ -72,22 +64,24 @@ const schemas = [
       <span class="kicker">¿Cómo funciona?</span>
       <h2>Tres pasos por consulta.</h2>
     </div>
-    <div class="grid3 reveal">
-      <div class="fc"><div class="ic"><Icon name="mic" /></div><h3>1. Dicta</h3><p>Graba la consulta desde el celular o el computador, o sube un audio que ya tengas.</p></div>
-      <div class="fc"><div class="ic"><Icon name="stethoscope" /></div><h3>2. La IA redacta</h3><p>Transcribe tu voz y organiza el texto en tu plantilla, con lenguaje técnico de tu especialidad.</p></div>
-      <div class="fc"><div class="ic"><Icon name="check" /></div><h3>3. Revisa y copia</h3><p>Corriges lo que quieras, apruebas y copias la nota completa, por sección o campo por campo, para pegarla en tu software de historias clínicas.</p></div>
+    <div class="steps3 reveal">
+      <div class="fc"><div class="ic"><Icon name="mic" /></div><h3>Dicta</h3><p>Graba la consulta desde el celular o el computador, o sube un audio que ya tengas.</p></div>
+      <div class="fc"><div class="ic"><Icon name="stethoscope" /></div><h3>La IA redacta</h3><p>Transcribe tu voz y organiza el texto en tu plantilla, con lenguaje técnico de tu especialidad.</p></div>
+      <div class="fc"><div class="ic"><Icon name="check" /></div><h3>Revisa y copia</h3><p>Corriges lo que quieras, apruebas y copias la nota completa, por sección o campo por campo, para pegarla en tu software de historias clínicas.</p></div>
     </div>
     <p class="note reveal"><strong>Tú tienes la última palabra.</strong> La IA propone un borrador; el profesional revisa y aprueba cada nota antes de usarla.</p>
   </div>
 </section>
 
+<DemoMedicta />
+
 <section class="sec-alt">
   <div class="wrap">
-    <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
-      <div>
+    <div class="split2">
+      <div class="reveal">
         <span class="kicker">Hecho a tu medida</span>
         <h2>Tu estructura, tu estilo, tu forma de redactar.</h2>
-        <ul class="chk">
+        <ul class="chk" style="margin-top:28px">
           <li><Icon name="check" />Plantillas por especialidad, listas para usar y editables, y varias para elegir en cada consulta.</li>
           <li><Icon name="check" />Campos «aparte» para fórmula médica, órdenes o incapacidad, cada uno con su botón de copiar.</li>
           <li><Icon name="check" />Instrucciones de estilo: dile a la IA cómo escribes.</li>
@@ -95,7 +89,10 @@ const schemas = [
           <li><Icon name="check" />Dos niveles de ayuda: estricto (solo lo que dictaste) o asistido (te ayuda a completar y redactar, sin inventar hechos).</li>
         </ul>
       </div>
-      <div><MockMedicta grande /></div>
+      <div class="np reveal">
+        <img src="/img/medicta.jpg" width="1400" height="933" alt="Médica dictando una consulta desde su celular frente al computador" loading="lazy" />
+        <NoteCard />
+      </div>
     </div>
   </div>
 </section>
@@ -121,7 +118,7 @@ const schemas = [
       <h2>Más de 40 especialidades disponibles.</h2>
       <p class="lead">Profesionales independientes, consultorios y centros pequeños, y clínicas e IPS con saldo compartido y panel para acompañar a su equipo.</p>
     </div>
-    <div class="grid2 reveal" style="grid-template-columns:repeat(4,1fr)">
+    <div class="grid4 reveal">
       <div class="fc"><h3>Especialidades médicas</h3><p>Medicina general, familiar e interna, pediatría, cardiología, neurología, endocrinología, dermatología, psiquiatría, geriatría y más.</p></div>
       <div class="fc"><h3>Quirúrgicas y ginecología</h3><p>Cirugía general, ortopedia, oftalmología, ginecología y obstetricia, cirugía plástica, neurocirugía y más.</p></div>
       <div class="fc"><h3>Odontología, nutrición y enfermería</h3><p>Odontología general, ortodoncia, endodoncia, periodoncia, odontopediatría, nutrición y dietética, enfermería y más.</p></div>
@@ -155,23 +152,25 @@ const schemas = [
     </div>
     <div class="grid2 reveal">
       <div class="fc"><div class="ic"><Icon name="lock" /></div><h3>Audio y notas</h3><ul><li>El audio no se guarda en nuestros servidores: se usa solo para transcribirlo.</li><li>Mientras grabas queda una copia temporal en tu teléfono (hasta 3 días) por si falla la conexión.</li><li>El texto de las notas se elimina automáticamente a los 30 días: copia lo que necesites antes.</li></ul></div>
-      <div class="fc"><div class="ic"><Icon name="shield" /></div><h3>Transparencia</h3><ul><li>Te decimos qué inteligencia artificial usamos y qué recibe cada proveedor, en la <a href={URL_POLITICAS} target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline">política de datos e IA</a>.</li><li>Aviso de consentimiento al ingresar y referencia a la Ley 1581 de 2012: cada profesional es responsable de contar con la autorización de sus pacientes o de su institución.</li></ul></div>
+      <div class="fc"><div class="ic"><Icon name="shield" /></div><h3>Transparencia</h3><ul><li>Te decimos qué inteligencia artificial usamos y qué recibe cada proveedor, en la <a href={URL_POLITICAS} target="_blank" rel="noopener noreferrer">política de datos e IA</a>.</li><li>Aviso de consentimiento al ingresar y referencia a la Ley 1581 de 2012: cada profesional es responsable de contar con la autorización de sus pacientes o de su institución.</li></ul></div>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="wrap" style="max-width:860px">
-    <div class="reveal"><span class="kicker">Preguntas frecuentes</span><h2 style="margin-bottom:32px">Lo que suelen preguntarnos.</h2></div>
+  <div class="wrap narrow">
+    <div class="reveal"><span class="kicker">Preguntas frecuentes</span><h2>Lo que suelen preguntarnos.</h2></div>
     <div class="reveal">{faqs.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
   </div>
 </section>
+
+<Others cur="medicta" />
 
 <section class="cta-end">
   <div class="wrap">
     <h2>Empieza hoy: crea tu cuenta de prueba gratis.</h2>
     <p>10 notas sin tarjeta. ¿Dudas? Escríbenos por WhatsApp al 301 653 7553.</p>
-    <div class="acts" style="justify-content:center">
+    <div class="acts c">
       <a class="btn o" href={URL_REGISTRO} target="_blank" rel="noopener noreferrer">Crear mi cuenta gratis</a>
       <a class="btn w" href="https://wa.me/573016537553?text=Tengo%20una%20duda%20sobre%20Medicta" target="_blank" rel="noopener noreferrer"><Icon name="chat" />Escribir por WhatsApp</a>
     </div>

@@ -1,0 +1,45 @@
+---
+export interface Img { k: string; src: string; w: number; h: number; alt: string }
+export interface Step { t: string; d: string; img: string; focus?: { x: number; y: number; w: number; h: number } }
+export interface Props { kicker: string; titulo: string; lead: string; url: string; imgs: Img[]; steps: Step[]; nota?: string }
+const { kicker, titulo, lead, url, imgs, steps, nota } = Astro.props;
+const ratios = Object.fromEntries(imgs.map(i => [i.k, i.h / i.w]));
+const data = steps.map(s => ({ img: s.img, ...(s.focus ?? {}) }));
+---
+<section class="tour" data-tour data-steps={JSON.stringify(data)} data-ratios={JSON.stringify(ratios)}>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">{kicker}</span>
+      <h2>{titulo}</h2>
+      <p class="lead">{lead}</p>
+    </div>
+    <div class="tour-grid reveal">
+      <ol class="tour-steps">
+        {steps.map((s, i) => (
+          <li>
+            <button type="button" data-step={i} class={i === 0 ? 'on' : ''} aria-label={s.t}>
+              <span class="n">{i + 1}</span>
+              <span><b>{s.t}</b><small>{s.d}</small></span>
+              <i class="bar"><u></u></i>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div>
+        <div class="bw">
+          <div class="bw-bar"><i></i><i></i><i></i><span class="bw-url">{url}</span></div>
+          <div class="tv">
+            {imgs.map((im, i) => (
+              <div class={`shot${i === 0 ? ' on' : ''}`} data-img={im.k}>
+                <img src={im.src} width={im.w} height={im.h} alt={im.alt} loading="lazy" />
+              </div>
+            ))}
+            <div class="spot" data-spot></div>
+          </div>
+        </div>
+        <p class="tour-cap" data-cap>{steps[0].d}</p>
+        {nota && <p class="demo-note" style="color:var(--mut);margin-top:14px;font-size:13.5px">{nota}</p>}
+      </div>
+    </div>
+  </div>
+</section>

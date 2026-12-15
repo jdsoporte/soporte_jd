@@ -2,7 +2,8 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
-import '../styles/global.css';
+import '../styles/site.css';
+import '../styles/demos.css';
 
 export interface Props {
   title?: string;
@@ -10,6 +11,7 @@ export interface Props {
   image?: string;
   schemas?: object[];
   keywords?: string;
+  prod?: 'doret' | 'medicta' | 'menu';
 }
 
 const {
@@ -17,6 +19,7 @@ const {
   description = "Soporte JD en Montería, Córdoba: software propio (Doret, Medicta y Mi Menú Digital), desarrollo de software a la medida, cámaras de seguridad, mantenimiento de UPS, servidores y equipos de cómputo.",
   image = "https://soportejd.com/logo.jpg",
   schemas = [],
+  prod,
   keywords = "software Montería, facturación electrónica Montería, soporte técnico Montería, cámaras de seguridad Montería, instalación de cámaras Montería, reparación de computadores Montería, mantenimiento de UPS Montería, desarrollo de software a la medida, Soporte JD",
 } = Astro.props;
 
@@ -89,14 +92,15 @@ const todos = [negocio, ...schemas];
 
   {todos.map(s => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="theme-color" content="#06132E" />
+  <script is:inline>document.documentElement.classList.add('js')</script>
 
   <link rel="icon" type="image/jpeg" href="/logo.jpg" />
   <link rel="apple-touch-icon" href="/logo.jpg" />
 </head>
-<body>
+<body data-prod={prod}>
   <Header />
   <main id="inicio">
     <slot />
@@ -104,10 +108,29 @@ const todos = [negocio, ...schemas];
   <Footer />
   <a class="wa" href="https://wa.me/573016537553?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20necesito%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><Icon name="chat" /></a>
   <script>
+    import '../scripts/fx';
+  </script>
+  <script>
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: .1 });
+    }), { threshold: .08 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const co = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      co.unobserve(e.target);
+      const el = e.target as HTMLElement;
+      const end = Number(el.dataset.count);
+      if (reduce) { el.textContent = String(end); return; }
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / 1400);
+        el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: .6 });
+    document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
   </script>
 </body>
 </html>

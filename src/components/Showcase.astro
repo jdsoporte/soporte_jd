@@ -1,0 +1,22 @@
+---
+import Scene from './Scene.astro';
+const tabs = [
+  { k: 'doret', n: 'Doret', d: 'Gestión comercial y facturación DIAN', c: '#7FA9FF' },
+  { k: 'medicta', n: 'Medicta', d: 'Historias clínicas con IA por voz', c: '#5EDB8A' },
+  { k: 'menu', n: 'Mi Menú Digital', d: 'Pedidos, mesas y comandas', c: '#FFB454' },
+];
+---
+<div class="show" data-show>
+  <div class="show-tabs" role="tablist" aria-label="Software de Soporte JD">
+    {tabs.map((t, i) => (
+      <button class={`stab${i === 0 ? ' on' : ''}`} role="tab" data-tab type="button" aria-selected={i === 0} style={`--tc:${t.c}`}>
+        <b><i></i>{t.n}</b><span>{t.d}</span><i class="bar"><u></u></i>
+      </button>
+    ))}
+  </div>
+  <div class="show-stage">
+    <Scene p="doret" on />
+    <Scene p="medicta" />
+    <Scene p="menu" />
+  </div>
+</div>
