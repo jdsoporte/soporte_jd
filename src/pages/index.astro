@@ -4,6 +4,9 @@ import Icon from '../components/Icon.astro';
 import MockDoret from '../components/MockDoret.astro';
 import MockMedicta from '../components/MockMedicta.astro';
 import MockMenu from '../components/MockMenu.astro';
+import DemoMenu from '../components/DemoMenu.astro';
+import DemoDoret from '../components/DemoDoret.astro';
+import DemoMedicta from '../components/DemoMedicta.astro';
 
 const faqs = [
   { q: "¿Doret necesita instalación?", a: "No. Funciona en la nube desde el computador, la tablet o el celular." },
@@ -145,6 +148,29 @@ const schemas = [
 </section>
 
 <!-- A LA MEDIDA -->
+<!-- PRUEBALO AQUI -->
+<section id="probar" class="tryit">
+  <div class="wrap reveal">
+    <span class="kicker">Pruébalo aquí mismo</span>
+    <h2>Usa el software sin salir de esta página.</h2>
+    <p class="lead">Elige un sistema y úsalo con datos de ejemplo: factura en Doret, dicta una nota en Medicta o haz un pedido en Mi Menú Digital.</p>
+    <div class="dtabs tryit-tabs" role="tablist">
+      <button class="on" data-try="doret" type="button">Doret</button>
+      <button data-try="medicta" type="button">Medicta</button>
+      <button data-try="menu" type="button">Mi Menú Digital</button>
+    </div>
+  </div>
+  <div data-tryp="doret"><DemoDoret id="demo-doret" /></div>
+  <div data-tryp="medicta" hidden><DemoMedicta id="demo-medicta" /></div>
+  <div data-tryp="menu" hidden><DemoMenu id="demo-menu" /></div>
+</section>
+<script>
+  document.querySelectorAll('[data-try]').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-try]').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('[data-tryp]').forEach(x=>x.hidden=x.dataset.tryp!==b.dataset.try);
+  }));
+</script>
+
 <section class="custom" id="medida">
   <div class="wrap">
     <div class="reveal">

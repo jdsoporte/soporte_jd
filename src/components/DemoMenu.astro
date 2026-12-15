@@ -1,6 +1,7 @@
 ---
+const { id = 'demo' } = Astro.props;
 ---
-<section class="demo" id="demo">
+<section class="demo" id={id}>
   <div class="wrap">
     <span class="kicker">Pruébalo tú mismo</span>
     <h2>Haz un pedido y míralo llegar al panel.</h2>

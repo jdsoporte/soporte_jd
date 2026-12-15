@@ -1,11 +1,12 @@
 ---
+const { id = 'demo' } = Astro.props;
 import Icon from './Icon.astro';
 const vistas = [
   ['dash', 'Dashboard', 'chart'], ['inv', 'Inventario', 'box'], ['ven', 'Ventas', 'route'],
   ['fac', 'Facturación DIAN', 'invoice'], ['car', 'Cartera', 'wallet'], ['rut', 'Rutas', 'pin'],
 ];
 ---
-<section class="demo" id="demo">
+<section class="demo" id={id}>
   <div class="wrap">
     <span class="kicker">Pruébalo tú mismo</span>
     <h2>Navega Doret como si ya fuera tu sistema.</h2>

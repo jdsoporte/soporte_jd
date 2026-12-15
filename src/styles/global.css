@@ -441,3 +441,9 @@ body:has(.buybar) .wa{bottom:88px}
 .gal-frame{border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(11,29,69,.18);background:#fff;border:1px solid var(--line)}
 .gal-frame img{display:block;width:100%;height:auto}
 .gal-cap{margin-top:14px;color:var(--mut);font-size:15px;max-width:720px}
+.tryit{padding-bottom:0}
+.tryit .wrap{padding-bottom:8px}
+.tryit-tabs{margin-top:18px}
+.tryit .demo{scroll-margin-top:80px}
+.tryit-tabs button{border-color:#c9d3e6!important;color:var(--navy)!important;background:#fff!important}
+.tryit-tabs button.on,.tryit-tabs button:hover{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}

@@ -1,7 +1,8 @@
 ---
+const { id = 'demo' } = Astro.props;
 import Icon from './Icon.astro';
 ---
-<section class="demo" id="demo">
+<section class="demo" id={id}>
   <div class="wrap">
     <span class="kicker">Pruébalo tú mismo</span>
     <h2>Dicta una consulta y mira cómo se escribe la nota.</h2>
