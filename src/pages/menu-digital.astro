@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import MockMenu from '../components/MockMenu.astro';
 import BuyBar from '../components/BuyBar.astro';
 import DemoMenu from '../components/DemoMenu.astro';
+import Galeria from '../components/Galeria.astro';
 
 const URL_COMPRA = "https://mimenudigital.soportejd.com/";
 const bloques = [
@@ -66,6 +67,22 @@ const schemas = [
 </section>
 
 <DemoMenu />
+
+<Galeria
+  kicker="Así se ve por dentro"
+  titulo="El sistema real, pantalla por pantalla."
+  lead="Capturas del panel de Mi Menú Digital. Tu negocio entra con su propio usuario, y ve su logo, su enlace y sus mesas."
+  nota="Capturas con nombres y datos de ejemplo."
+  items={[
+    { k: 'menu', label: 'Menú de tus clientes', src: '/img/software/menu-cliente-inicio.jpg', w: 1250, h: 746, alt: 'Menú digital de ejemplo con buscador y categorías con foto', cap: 'Así abre tu menú: buscador, categorías con foto y los productos más vendidos primero.' },
+    { k: 'prod', label: 'Productos y precios', src: '/img/software/menu-cliente-categorias.jpg', w: 929, h: 736, alt: 'Productos de ejemplo por categoría con foto, descripción y precio', cap: 'Cada producto con su foto, su descripción y su precio, organizado por categorías.' },
+    { k: 'prod2', label: 'Más categorías', src: '/img/software/menu-cliente-productos.jpg', w: 1184, h: 705, alt: 'Categorías de ejemplo: perros calientes, hamburguesas y picadas', cap: 'Categorías y productos de ejemplo. Tu carta se carga desde el panel, sin ayuda de nadie.' },
+    { k: 'inicio', label: 'Panel de inicio', src: '/img/software/menu-inicio.jpg', w: 1600, h: 455, alt: 'Panel de inicio de Mi Menú Digital con el enlace del menú para copiar y compartir', cap: 'Desde el inicio copias y compartes el enlace de tu menú, y descargas tu código QR.' },
+    { k: 'mesas', label: 'Mesas', src: '/img/software/menu-mesas.jpg', w: 1600, h: 763, alt: 'Pantalla de mesas de Mi Menú Digital con mesas libres y ocupadas', cap: 'Mesas libres y ocupadas de un vistazo. Tocas una mesa para abrirla o seguir con su cuenta.' },
+    { k: 'clientes', label: 'Cómo lo ven tus clientes', src: '/img/software/menu-clientes.jpg', w: 1677, h: 592, alt: 'Pasos del cliente: eligen y agregan, envían el pedido por WhatsApp, siguen su pedido y lo califican', cap: 'Tus clientes eligen, envían el pedido por WhatsApp, lo siguen en tiempo real y lo califican. Tú manejas todo desde un solo lugar.' },
+    { k: 'sitio', label: 'Página de bienvenida', src: '/img/software/menu-sitio.jpg', w: 1600, h: 730, alt: 'Página de bienvenida de Menú Digital con un celular mostrando un menú de hamburguesas', cap: 'Un menú digital propio con pedidos por WhatsApp, con tu logo, tu nombre y tus colores.' },
+  ]}
+/>
 
 <section>
   <div class="wrap">

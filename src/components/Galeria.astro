@@ -1,0 +1,36 @@
+---
+export interface Item { k: string; label: string; src: string; w: number; h: number; alt: string; cap: string; url?: string }
+export interface Props { kicker: string; titulo: string; lead: string; items: Item[]; nota?: string }
+const { kicker, titulo, lead, items, nota } = Astro.props;
+---
+<section class="gal" data-gal>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">{kicker}</span>
+      <h2>{titulo}</h2>
+      <p class="lead">{lead}</p>
+    </div>
+    <div class="dtabs" role="tablist">
+      {items.map((it, i) => <button data-gv={it.k} class={i === 0 ? 'on' : ''}>{it.label}</button>)}
+    </div>
+    {items.map((it, i) => (
+      <figure data-gp={it.k} hidden={i !== 0}>
+        <div class="gal-frame">
+          <div class="bar"><b></b><b></b><b></b>{it.url && <span style="margin-left:10px;font:500 11px 'JetBrains Mono',monospace;color:var(--mut)">{it.url}</span>}</div>
+          <img src={it.src} width={it.w} height={it.h} alt={it.alt} loading="lazy" />
+        </div>
+        <figcaption class="gal-cap">{it.cap}</figcaption>
+      </figure>
+    ))}
+    {nota && <p class="demo-note" style="color:var(--mut)">{nota}</p>}
+  </div>
+</section>
+<script>
+document.querySelectorAll('[data-gal]').forEach(g => {
+  g.addEventListener('click', e => {
+    const b = e.target.closest('[data-gv]'); if (!b) return;
+    g.querySelectorAll('[data-gv]').forEach(x => x.classList.toggle('on', x === b));
+    g.querySelectorAll('[data-gp]').forEach(p => (p.hidden = p.dataset.gp !== b.dataset.gv));
+  });
+});
+</script>

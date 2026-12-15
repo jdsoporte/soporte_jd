@@ -4,12 +4,13 @@
   <div class="wrap">
     <span class="kicker">Pruébalo tú mismo</span>
     <h2>Haz un pedido y míralo llegar al panel.</h2>
-    <p class="lead">Esta es una demostración con datos ficticios. Pide desde el celular como lo haría tu cliente, y luego pasa a «Lo que ve tu equipo» para ver el pedido en la cocina, las mesas, la caja y las estadísticas.</p>
+    <p class="lead">Esta es una demostración con datos ficticios. Pide desde el celular como lo haría tu cliente, mira el pedido en el panel de tu equipo, y mira cómo el mesero toma una comanda en su celular y llega directo a la impresora de la cocina.</p>
 
     <div data-demo="menu">
       <div class="dtabs" role="tablist">
         <button data-act="tab" data-v="cliente" class="on">Lo que ve tu cliente</button>
         <button data-act="tab" data-v="equipo">Lo que ve tu equipo</button>
+        <button data-act="tab" data-v="mesero">Mesero y cocina</button>
       </div>
       <div class="dstage">
         <div class="mn" data-pane="cliente">
@@ -30,6 +31,22 @@
               <button data-act="panel" data-v="stats">Estadísticas</button>
             </div>
             <div class="pn-body"></div>
+          </div>
+        </div>
+        <div class="mn" data-pane="mesero" hidden>
+          <div class="mn-phone"><div class="mw-screen" style="display:flex;flex-direction:column;height:100%;min-height:0"></div></div>
+          <div>
+            <div class="printer" aria-label="Impresora térmica de cocina, ilustración">
+              <div class="pr-body"><span class="pr-led"></span><b>Impresora de cocina</b><small>Térmica 80 mm · en red</small></div>
+              <div class="pr-slot"></div>
+              <div class="pr-out" data-tickets><p class="pr-empty">Envía una comanda desde el celular y verás cómo se imprime aquí.</p></div>
+            </div>
+            <div class="guide" data-guide2 style="margin-top:22px">
+              <div class="on"><b>01</b><span><strong>El mesero toma el pedido en su celular</strong><p>Elige la mesa, los productos, y si es para comer o para llevar.</p></span></div>
+              <div><b>02</b><span><strong>Envía a cocina</strong><p>La app busca las impresoras de la red y manda la comanda directamente.</p></span></div>
+              <div><b>03</b><span><strong>La comanda se imprime sola</strong><p>Nadie la teclea ni la grita. La cuenta de la mesa se actualiza al instante.</p></span></div>
+              <div><b>04</b><span><strong>Si se cancela, la cocina se entera</strong><p>Al cancelar algo ya enviado, sale un ticket CANCELADO para que no lo preparen.</p></span></div>
+            </div>
           </div>
         </div>
         <div class="toast" role="status" aria-live="polite"></div>
@@ -68,6 +85,7 @@
     tipo: 'domicilio', barrio: 0, pago: 'Efectivo', propina: false, cuponOk: false, msg: '',
     next: 1043, last: null, fresh: null, range: 'dia', mesaSel: null, pagoMesa: 'Efectivo',
     caja: { efectivo: 0, transf: 0, prop: 0 },
+    mw: { mesa: 3, cart: {}, modo: 'comer', sent: [], tickets: [], fresh: null, n: 0 },
     orders: [
       { n: 1040, cliente: 'Cliente de ejemplo', tipo: 'recoger', txt: 'Clásica x2', total: 36000, estado: 3, pago: 'Efectivo' },
       { n: 1041, cliente: 'Cliente de ejemplo', tipo: 'domicilio', txt: 'Doble carne x1, Jugo natural x1', total: 33000, estado: 2, pago: 'Efectivo' },
@@ -194,6 +212,35 @@
     }
   }
 
+  /* ---------- Mesero (celular) e impresora de cocina ---------- */
+  const hora = () => new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+  function guide2(n) { $$('[data-guide2] div').forEach((d, i) => d.classList.toggle('on', i === n)); }
+  function renderMesero() {
+    const w = S.mw, el = $('.mw-screen');
+    const total = Object.entries(w.cart).reduce((a, [id, q]) => a + byId(id).price * q, 0);
+    const n = Object.values(w.cart).reduce((a, q) => a + q, 0);
+    const lista = MENU.map(m => { const q = w.cart[m.id] || 0;
+      return `<div class="mn-item" style="padding:9px 0"><div class="t"><strong style="font-size:13px">${m.name}</strong><div class="pr">${money(m.price)}</div></div>
+      <div class="mn-step">${q ? `<button data-act="mminus" data-id="${m.id}" aria-label="Quitar">−</button><b>${q}</b>` : ''}<button class="${q ? '' : 'add'}" data-act="mplus" data-id="${m.id}" aria-label="Agregar">${q ? '+' : 'Agregar'}</button></div></div>`; }).join('');
+    const enviados = w.sent.length ? `<div class="mn-sec" style="padding:10px 0 0;border:0"><h5>Ya enviado a cocina · Mesa ${w.mesa}</h5>${w.sent.filter(s => s.mesa === w.mesa).map(s => `<div class="mn-line"><span>${s.q} x ${byId(s.id).name}</span><button class="mini" data-act="mcancel" data-id="${s.id}">Cancelar 1</button></div>`).join('') || '<p style="font-size:12px;color:var(--mut)">Nada enviado a esta mesa todavía.</p>'}</div>` : '';
+    el.innerHTML = `<div class="mn-head"><b>App del mesero</b><small>Impresora: Cocina (red)</small></div>
+      <div class="mn-cats">${[1, 2, 3, 4, 5, 6].map(m => `<button data-act="mmesa" data-v="${m}" class="${m === w.mesa ? 'on' : ''}">Mesa ${m}</button>`).join('')}</div>
+      <div class="mn-scroll"><div class="seg" style="margin:10px 0 4px"><button data-act="mmodo" data-v="comer" class="${w.modo === 'comer' ? 'on' : ''}">Para comer</button><button data-act="mmodo" data-v="llevar" class="${w.modo === 'llevar' ? 'on' : ''}">Para llevar</button></div>${lista}${enviados}</div>
+      <button class="mn-cartbar" data-act="menviar" ${n ? '' : 'disabled'} style="background:var(--orange);color:#1b1100"><span>Enviar a cocina${n ? ` (${n})` : ''}</span><span>${money(total)}</span></button>`;
+  }
+  function renderTickets() {
+    const box = $('[data-tickets]'), w = S.mw;
+    if (!w.tickets.length) { box.innerHTML = '<p class="pr-empty">Envía una comanda desde el celular y verás cómo se imprime aquí.</p>'; return; }
+    box.innerHTML = w.tickets.slice(0, 3).map((k, i) => `<div class="tk ${k.tipo === 'CANCELADO' ? 'cx' : ''} ${i === 0 && w.fresh === k.id ? 'feed' : ''}">
+      <b class="tk-h">${k.tipo === 'CANCELADO' ? '*** CANCELADO ***' : 'COCINA'}</b>
+      <div>Mesa ${k.mesa} · ${k.hora}</div><div>${k.modo === 'comer' ? 'PARA COMER' : 'PARA LLEVAR'}</div><hr>
+      ${k.lines.map(l => `<div>${l.q} x ${l.name}</div>`).join('')}<hr><small>Mesero: usuario demo</small></div>`).join('');
+  }
+  function printTicket(tipo, lines) {
+    const w = S.mw, k = { id: ++w.n, tipo, mesa: w.mesa, hora: hora(), modo: w.modo, lines };
+    w.tickets.unshift(k); w.fresh = k.id; renderTickets();
+  }
+
   /* ---------- Eventos ---------- */
   root.addEventListener('click', e => {
     const t = e.target.closest('[data-act]'); if (!t) return;
@@ -201,8 +248,8 @@
     if (a === 'tab') {
       S.tab = v;
       $$('[data-act="tab"]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-      $('[data-pane="cliente"]').hidden = v !== 'cliente'; $('[data-pane="equipo"]').hidden = v !== 'equipo';
-      if (v === 'cliente') renderPhone(); else renderPanel();
+      $$('[data-pane]').forEach(p => (p.hidden = p.dataset.pane !== v));
+      if (v === 'cliente') renderPhone(); else if (v === 'equipo') renderPanel(); else { renderMesero(); renderTickets(); }
     } else if (a === 'panel') { S.panel = v; renderPanel(); }
     else if (a === 'cat') { S.cat = v; renderPhone(); }
     else if (a === 'plus') { S.cart[id] = (S.cart[id] || 0) + 1; renderPhone(); guide(0); }
@@ -234,6 +281,26 @@
       const m = S.mesas.find(x => x.n === S.mesaSel), tot = mesaTotal(m), prop = Math.round(tot * 0.1 / 100) * 100;
       S.pagoMesa === 'Efectivo' ? (S.caja.efectivo += tot) : (S.caja.transf += tot); S.caja.prop += prop;
       m.items = []; renderPanel(); toast('Mesa ' + m.n + ' cobrada: ' + money(tot) + ' (' + S.pagoMesa + ')');
+    }
+    else if (a === 'mmesa') { S.mw.mesa = +v; renderMesero(); }
+    else if (a === 'mmodo') { S.mw.modo = v; renderMesero(); }
+    else if (a === 'mplus') { S.mw.cart[id] = (S.mw.cart[id] || 0) + 1; renderMesero(); }
+    else if (a === 'mminus') { S.mw.cart[id] = Math.max(0, (S.mw.cart[id] || 0) - 1); if (!S.mw.cart[id]) delete S.mw.cart[id]; renderMesero(); }
+    else if (a === 'menviar') {
+      const w = S.mw, lines = Object.entries(w.cart).map(([i, q]) => ({ q, name: byId(i).name }));
+      const mesa = S.mesas.find(x => x.n === w.mesa);
+      Object.entries(w.cart).forEach(([i, q]) => {
+        const ex = mesa.items.find(k => k.id === i); ex ? (ex.q += q) : mesa.items.push({ id: i, q });
+        const s = w.sent.find(k => k.id === i && k.mesa === w.mesa); s ? (s.q += q) : w.sent.push({ id: i, q, mesa: w.mesa });
+      });
+      w.cart = {}; renderMesero(); printTicket('ORDEN', lines); guide2(2); toast('Comanda enviada: se imprimió en la cocina.');
+    }
+    else if (a === 'mcancel') {
+      const w = S.mw, s = w.sent.find(k => k.id === id && k.mesa === w.mesa); if (!s) return;
+      s.q--; if (s.q <= 0) w.sent.splice(w.sent.indexOf(s), 1);
+      const mesa = S.mesas.find(x => x.n === w.mesa), it = mesa.items.find(k => k.id === id);
+      if (it) { it.q--; if (it.q <= 0) mesa.items.splice(mesa.items.indexOf(it), 1); }
+      renderMesero(); printTicket('CANCELADO', [{ q: 1, name: byId(id).name }]); guide2(3); toast('Producto cancelado: la cocina recibe un ticket CANCELADO.');
     }
     else if (a === 'range') { S.range = v; renderPanel(); }
     else if (a === 'bar') {

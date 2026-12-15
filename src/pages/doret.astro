@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import MockDoret from '../components/MockDoret.astro';
 import BuyBar from '../components/BuyBar.astro';
 import DemoDoret from '../components/DemoDoret.astro';
+import Galeria from '../components/Galeria.astro';
 
 const URL_COMPRA = "https://doret.soportejd.com/login";
 const modulos = [
@@ -64,6 +65,17 @@ const schemas = [
 </section>
 
 <DemoDoret />
+
+<Galeria
+  kicker="Así se ve por dentro"
+  titulo="Capturas del sistema real."
+  lead="Doret tal como lo usan los negocios: pantallas claras, el menú a la izquierda y todo a un clic."
+  nota="Capturas con nombres y datos de ejemplo."
+  items={[
+    { k: 'dash', label: 'Dashboard', src: '/img/software/doret-dashboard.jpg', w: 1600, h: 509, alt: 'Dashboard de Doret con total facturado, cartera vencida, histórico de ventas y ventas por categoría', cap: 'El dashboard muestra lo facturado hoy y en el mes, la cartera vencida, los productos agotados y el histórico de ventas.', url: 'doret.soportejd.com' },
+    { k: 'fac', label: 'Facturas electrónicas', src: '/img/software/doret-facturas.jpg', w: 1600, h: 227, alt: 'Listado de facturas electrónicas de Doret con estado Aceptada DIAN y botones para imprimir y descargar ZIP', cap: 'Cada factura con su estado ante la DIAN y botones para imprimir o descargar el ZIP.', url: 'doret.soportejd.com' },
+  ]}
+/>
 
 <section>
   <div class="wrap">
