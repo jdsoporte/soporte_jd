@@ -59,14 +59,14 @@ header.top .btn{padding:11px 20px;font-size:14px}
 .hero li .i{color:var(--blue);font-size:18px}
 
 /* composición de tres productos */
-.stack{position:relative;height:470px}
+.stack{position:relative;height:580px}
 .stack>*{position:absolute}
 .win{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(11,29,69,.16);overflow:hidden}
 .win .bar{display:flex;gap:6px;padding:10px 14px;background:#F0F3F9;border-bottom:1px solid var(--line)}
 .win .bar b{width:9px;height:9px;border-radius:50%;background:#cbd4e5}
-.s-doret{left:0;top:10px;width:78%}
-.s-med{right:0;top:230px;width:48%;padding:16px;border-radius:14px}
-.s-menu{right:8%;top:0;width:128px;border-radius:22px;border:6px solid var(--navy);background:#fff;box-shadow:0 24px 60px rgba(11,29,69,.22);overflow:hidden;z-index:3}
+.s-doret{left:0;top:0;width:68%}
+.s-med{right:0;top:310px;width:64%;padding:18px;border-radius:14px;z-index:2}
+.s-menu{right:0;top:0;width:168px;border-radius:22px;border:6px solid var(--navy);background:#fff;box-shadow:0 24px 60px rgba(11,29,69,.22);overflow:hidden;z-index:3}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px}
 .dh strong{font:800 14px 'Manrope';color:var(--navy)}
 .dh small{font-size:10px;color:var(--mut)}
@@ -176,7 +176,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
   header.top nav{display:none}
   .hero .wrap,.prod,.cam,.loc .wrap{grid-template-columns:1fr}
   .prod.rev .txt{order:0}
-  .stack{height:470px;max-width:560px}
+  .stack{height:580px;max-width:600px}
   .band .wrap,.steps4,.tl{grid-template-columns:1fr 1fr}
   .tl::before{display:none}.tl div{margin-bottom:26px}
   .three{grid-template-columns:1fr}
@@ -185,7 +185,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
   section{padding:60px 0}.wrap{padding:0 18px}
   .band .wrap,.steps4,.tl{grid-template-columns:1fr}
   .band div{border-left:0;border-top:1px solid var(--line)}
-  .stack{height:520px}.s-doret{width:100%}.s-med{width:70%;top:300px}.s-menu{right:0;top:230px}
   .imgs{min-height:320px}
   .mods{grid-template-columns:1fr 1fr}
 }
@@ -254,7 +253,7 @@ footer a:hover{color:#fff}
 @media(max-width:620px){
   .stack{height:auto}
   .stack>*{position:static}
-  .stack .s-med,.stack .s-menu{display:none}
+  .stack>*{margin-bottom:16px}.stack .s-menu{width:200px;margin-left:auto;margin-right:auto}
 }
 
 /* ---------- Demos interactivas ---------- */
