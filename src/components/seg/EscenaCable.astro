@@ -1,0 +1,43 @@
+---
+// Recorrido de un punto de red: del puesto de trabajo hasta Internet (se anima con seg.ts).
+import { icons } from '../../data/icons';
+const nodes = [
+  { x: 10, t: 'Punto de red', s: 'Datos y voz' },
+  { x: 160, t: 'Cable UTP', s: 'Hasta 90 m' },
+  { x: 310, t: 'Patch panel', s: 'Rotulado' },
+  { x: 460, t: 'Switch', s: 'Con PoE' },
+  { x: 610, t: 'Internet', s: 'Y servidores' },
+];
+const ic = (n: string, x: number, y: number, s: number) => ({ n, tf: `translate(${x} ${y}) scale(${s})` });
+---
+<svg class="cbl" data-cable viewBox="0 0 740 232" role="img" aria-label="Recorrido de un punto de red: punto de red, cable UTP, patch panel, switch e Internet">
+  <rect class="rack" x="296" y="22" width="298" height="140" rx="20" />
+  <text class="rack-l" x="312" y="42">RACK</text>
+
+  {[0, 1, 2, 3].map(i => <path class="cn" data-c={i} d={`M${nodes[i].x + 120} 94H${nodes[i + 1].x}`} />)}
+
+  {nodes.map((n, i) => (
+    <g class={`nd${i === 0 ? ' on' : ''}`} data-n={i} transform={`translate(${n.x} 42)`}>
+      <rect class="nd-b" width="120" height="104" rx="18" />
+      {i === 0 ? (
+        <g class="nd-i4">
+          <g transform="translate(26 12) scale(.88)" set:html={icons.monitor} />
+          <g transform="translate(74 12) scale(.88)" set:html={icons.cctv} />
+          <g transform="translate(26 38) scale(.88)" set:html={icons.headset} />
+          <g transform="translate(74 38) scale(.88)" set:html={icons.wifi} />
+        </g>
+      ) : (
+        <g class="nd-i1" transform="translate(40 14) scale(1.7)" set:html={icons[['', 'cable', 'network', 'router', 'cloud'][i]]} />
+      )}
+      <text class="nd-t" x="60" y="82">{n.t}</text>
+      <text class="nd-s" x="60" y="97">{n.s}</text>
+    </g>
+  ))}
+
+  <g class="br" data-b="perm">
+    <path d="M70 170V178H370V170" /><text x="220" y="198">Enlace permanente: hasta 90 m</text>
+  </g>
+  <g class="br" data-b="chan">
+    <path d="M70 206V214H520V206" /><text x="295" y="230">Canal completo: hasta 100 m con los cables de conexión</text>
+  </g>
+</svg>

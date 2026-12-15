@@ -285,6 +285,7 @@ section{padding:112px 0}
 .sv h4{font-size:22px;display:flex;gap:11px;align-items:center}
 .sv h4 .i{color:var(--blue)}
 .sv p{color:var(--mut);font-size:16px;margin-top:9px}
+.sv p a{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* proceso, preguntas, cierre */
 .steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}

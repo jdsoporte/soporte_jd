@@ -20,8 +20,9 @@ const faqs = [
 const marq = [
   ['invoice', 'Facturación electrónica DIAN'], ['box', 'Inventario por bodegas'], ['wallet', 'Cartera por edades'],
   ['mic', 'Historias clínicas por voz'], ['chat', 'Pedidos por WhatsApp'], ['printer', 'Comandas a la impresora'],
-  ['code', 'Software a la medida'], ['cam', 'Cámaras de seguridad'], ['bolt', 'UPS y servidores'],
-  ['laptop', 'Equipos de cómputo'], ['net', 'Redes y datos'],
+  ['code', 'Software a la medida'], ['cam', 'Cámaras de seguridad'], ['net', 'Cableado estructurado'],
+  ['door', 'Videoporteros'], ['siren', 'Alarmas'], ['phonecall', 'Telefonía IP'],
+  ['bolt', 'UPS y servidores'], ['laptop', 'Equipos de cómputo'],
 ];
 const wa = (t: string) => `https://wa.me/573016537553?text=${encodeURIComponent(t)}`;
 
@@ -192,7 +193,7 @@ const schemas = [
     <div class="reveal">
       <span class="kicker">Seguridad electrónica y soporte técnico</span>
       <h2>Instalación y reparación de circuitos de cámaras.</h2>
-      <p class="lead">Diseñamos, instalamos y reparamos sistemas de videovigilancia para negocios, bodegas y hogares.</p>
+      <p class="lead">Diseñamos, instalamos y reparamos cámaras de seguridad, cableado estructurado, videoporteros, alarmas y telefonía IP para negocios, bodegas y hogares de Montería y todo Córdoba.</p>
     </div>
 
     <div class="cam reveal">
@@ -208,8 +209,12 @@ const schemas = [
           <li><Icon name="check" />Diseño e instalación de circuitos CCTV e IP</li>
           <li><Icon name="check" />Monitoreo desde el celular</li>
           <li><Icon name="check" />Reparación y mantenimiento de sistemas existentes</li>
+          <li><Icon name="check" />Cableado estructurado, videoporteros, cantoneras, alarmas y telefonía IP</li>
         </ul>
-        <div class="acts"><a class="btn p" href="https://wa.me/573016537553?text=Quiero%20cotizar%20c%C3%A1maras%20de%20seguridad" target="_blank" rel="noopener noreferrer">Cotizar cámaras <Icon name="arrow" /></a></div>
+        <div class="acts">
+          <a class="btn p" href="/seguridad-electronica/">Ver seguridad electrónica <Icon name="arrow" /></a>
+          <a class="btn l" href="https://wa.me/573016537553?text=Quiero%20cotizar%20c%C3%A1maras%20de%20seguridad" target="_blank" rel="noopener noreferrer">Cotizar cámaras</a>
+        </div>
       </div>
     </div>
 
@@ -224,7 +229,7 @@ const schemas = [
       </article>
       <article class="sv">
         <div class="im"><img src="/img/redes.jpg" width="761" height="497" loading="lazy" alt="Cableado de red organizado en un rack de datos" /></div>
-        <div class="b"><h4><Icon name="net" />Redes y datos</h4><p>Cableado estructurado y redes WiFi para empresas y hogares, con mejor cobertura y seguridad.</p></div>
+        <div class="b"><h4><Icon name="net" />Redes y datos</h4><p>Cableado estructurado y redes WiFi para empresas y hogares, con mejor cobertura y seguridad. <a href="/seguridad-electronica/#cableado">Ver cableado estructurado</a></p></div>
       </article>
     </div>
   </div>

@@ -1,0 +1,168 @@
+---
+// Plano interactivo del encabezado: un local de ejemplo con cinco capas (cámaras, cableado, alarma, acceso y telefonía).
+import Icon from '../Icon.astro';
+import { icons } from '../../data/icons';
+
+const f = (n: number) => n.toFixed(1);
+const cone = (x: number, y: number, a: number, fov: number, r: number) => {
+  const r1 = ((a - fov / 2) * Math.PI) / 180, r2 = ((a + fov / 2) * Math.PI) / 180;
+  return `M${x} ${y}L${f(x + r * Math.cos(r1))} ${f(y + r * Math.sin(r1))}A${r} ${r} 0 0 1 ${f(x + r * Math.cos(r2))} ${f(y + r * Math.sin(r2))}Z`;
+};
+
+const layers = [
+  { k: 'cam', n: 'Cámaras', icon: 'cctv', t: 'Cámaras de seguridad', d: 'Hikvision, Dahua y EZVIZ. Cada cámara cubre una zona, todo queda grabado y lo ves en vivo desde el celular.', h: '#camaras' },
+  { k: 'net', n: 'Cableado', icon: 'cable', t: 'Cableado estructurado', d: 'Un cableado ordenado lleva datos, cámaras, teléfonos y WiFi desde cada punto hasta el rack.', h: '#cableado' },
+  { k: 'alm', n: 'Alarma', icon: 'siren', t: 'Alarma alámbrica o inalámbrica', d: 'Sensores en puertas, ventanas y zonas de paso. Si algo se activa, suena la sirena y puedes recibir el aviso.', h: '#alarmas' },
+  { k: 'acc', n: 'Acceso', icon: 'door', t: 'Videoportero y cantonera', d: 'Ves quién llama, hablas y abres la puerta con la cantonera eléctrica, desde el monitor o el celular.', h: '#videoporteros' },
+  { k: 'tel', n: 'Telefonía', icon: 'headset', t: 'Planta telefónica y telefonía IP', d: 'Las extensiones de la sede se comunican entre sí y con la línea externa a través de la planta.', h: '#telefonia' },
+  { k: 'all', n: 'Todo junto', icon: 'shield', t: 'Todo en un mismo sistema', d: 'Se planea en conjunto: comparten cableado y respaldo de energía, y un solo equipo responde por todo.', h: '#servicios-seg' },
+];
+
+type Hs = { k: string; x: number; y: number; i?: string; n?: string; t: string; d: string };
+const cams = [
+  { k: 'c1', x: 100, y: 330, a: -90, fov: 100, r: 112, t: 'Cámara de entrada', d: 'Registra quién entra y sale por la puerta principal. Todo queda grabado y lo puedes revisar desde el celular.' },
+  { k: 'c2', x: 300, y: 181, a: 90, fov: 100, r: 120, ptz: true, t: 'Cámara de atención', d: 'Cubre el mostrador y la zona de atención. Una cámara PTZ gira y acerca la imagen hacia donde la necesites.' },
+  { k: 'c3', x: 200, y: 347, a: 90, fov: 92, r: 62, t: 'Cámara de fachada', d: 'Vigila el frente del local y la calle desde el exterior.' },
+  { k: 'c4', x: 598, y: 183, a: 135, fov: 84, r: 120, t: 'Cámara de bodega', d: 'Cuida la mercancía y los accesos de la bodega.' },
+];
+const net: Hs[] = [
+  { k: 'rack', x: 510, y: 100, i: 'server', t: 'Rack y patch panel', d: 'Aquí llegan todos los cables. Cada punto queda rotulado en el patch panel y se conecta al switch.' },
+  { k: 'tray', x: 350, y: 176, i: 'cable', t: 'Canalización y cable UTP', d: 'El cable va por canaleta o bandeja, ordenado y separado de la energía, hasta cada punto de red.' },
+  { k: 'ap', x: 400, y: 240, i: 'wifi', t: 'Punto de acceso WiFi', d: 'Se conecta por cable al switch y reparte WiFi estable por todo el local. Puede alimentarse por el mismo cable (PoE).' },
+  { k: 'pt', x: 250, y: 262, i: 'monitor', t: 'Punto de red', d: 'Salida de datos y voz en el puesto de trabajo: sirve para un computador, un teléfono IP o una impresora.' },
+];
+const alm: Hs[] = [
+  { k: 'panel', x: 46, y: 236, i: 'shield', t: 'Central de alarma', d: 'Es el cerebro del sistema: recibe los sensores y activa la sirena. Tiene batería de respaldo para seguir funcionando si falla la luz.' },
+  { k: 'kp', x: 52, y: 314, i: 'calc', t: 'Teclado', d: 'Sirve para armar y desarmar la alarma con una clave, cerca de la puerta de entrada.' },
+  { k: 'ct1', x: 100, y: 338, i: 'door', t: 'Contacto magnético de puerta', d: 'Avisa en el momento en que se abre la puerta principal con la alarma armada.' },
+  { k: 'ct2', x: 280, y: 338, t: 'Contacto magnético de ventana', d: 'Detecta cuando se abre una ventana.' },
+  { k: 'sir', x: 400, y: 351, i: 'siren', t: 'Sirena', d: 'Suena fuerte al activarse la alarma para alertar y disuadir.' },
+];
+const pirs = [
+  { k: 'pir1', x: 44, y: 190, a: 40, fov: 90, r: 118, t: 'Sensor de movimiento', d: 'Detecta movimiento dentro del local cuando la alarma está armada.' },
+  { k: 'pir2', x: 604, y: 326, a: 225, fov: 90, r: 108, t: 'Sensor de movimiento en bodega', d: 'Cubre la bodega cuando nadie está.' },
+];
+const acc: Hs[] = [
+  { k: 'plate', x: 160, y: 358, i: 'video', t: 'Placa exterior del videoportero', d: 'Tiene cámara, micrófono, parlante y pulsador. Quien llama se ve y se escucha adentro.' },
+  { k: 'mon', x: 172, y: 320, i: 'monitor', t: 'Monitor interior', d: 'Muestra al visitante y permite hablar y abrir la puerta con un botón.' },
+  { k: 'cant', x: 134, y: 338, i: 'key', t: 'Cantonera eléctrica', d: 'Va en el marco de la puerta: al recibir el pulso libera el pestillo y la puerta abre sin llave.' },
+  { k: 'cel', x: 240, y: 298, i: 'phone', t: 'Celular con la aplicación', d: 'En los videoporteros con aplicación contestas con Internet desde donde estés y, según el modelo, abres la puerta.' },
+];
+const tel: Hs[] = [
+  { k: 'pbx', x: 470, y: 100, i: 'router', t: 'Planta telefónica (PBX)', d: 'Administra las llamadas internas y externas de la sede entre todas las extensiones.' },
+  { k: 'line', x: 588, y: 62, i: 'cloud', t: 'Línea externa', d: 'La planta se conecta a la red pública con líneas telefónicas o con una troncal SIP.' },
+  { k: 'e101', x: 120, y: 100, i: 'phonecall', n: '101', t: 'Extensión 101', d: 'Teléfono de oficina. Cada puesto tiene su propia extensión.' },
+  { k: 'e102', x: 310, y: 100, i: 'phonecall', n: '102', t: 'Extensión 102', d: 'Teléfono de la segunda oficina, que puede recibir llamadas internas y externas.' },
+  { k: 'e103', x: 250, y: 262, i: 'phonecall', n: '103', t: 'Extensión 103', d: 'Teléfono de la zona de atención.' },
+  { k: 'e104', x: 330, y: 306, i: 'laptop', n: '104', t: 'Softphone', d: 'Una aplicación en el computador o en el celular puede funcionar como una extensión más.' },
+];
+const links = [
+  'M470 100Q300 24 120 100', 'M470 100Q390 62 310 100', 'M470 100Q420 230 250 262', 'M470 100Q480 260 330 306', 'M470 100Q530 60 588 62',
+];
+const wires = [
+  'M510 114V176H46V330H92', 'M510 176H598V183', 'M200 176V347', 'M300 176V181', 'M120 176V100', 'M310 176V100', 'M250 176V262', 'M400 176V240', 'M172 176V320',
+];
+const outlets: [number, number][] = [[120, 100], [310, 100], [250, 262], [400, 240], [172, 320], [300, 181]];
+
+---
+<div class="plan" data-plan data-layer="cam">
+  <div class="plan-bar" role="tablist" aria-label="Capas del sistema de seguridad">
+    {layers.map((l, i) => (
+      <button type="button" role="tab" class={i === 0 ? 'on' : ''} aria-selected={i === 0 ? 'true' : 'false'} data-layer-btn={l.k} data-t={l.t} data-d={l.d} data-h={l.h} data-i={l.icon}>
+        <Icon name={l.icon} /><span>{l.n}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="plan-stage">
+    <span class="plan-live" aria-hidden="true"><i></i>REC</span>
+    <svg viewBox="0 0 640 430" role="img" aria-label="Plano de un local de ejemplo con cámaras, cableado, alarma, videoportero y telefonía">
+      <defs>
+        <pattern id="sgdots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(255,255,255,.07)"/></pattern>
+      </defs>
+      <rect x="0" y="0" width="640" height="430" fill="url(#sgdots)"/>
+      <!-- calle -->
+      <rect x="0" y="352" width="640" height="78" fill="rgba(255,255,255,.025)"/>
+      <path class="road" d="M16 410H624"/>
+      <text class="room-l" x="30" y="426">CALLE</text>
+      <!-- muros -->
+      <rect class="bld" x="30" y="30" width="580" height="310" rx="10"/>
+      <path class="wall" d="M30 170H120M150 170H300M330 170H610M220 30V170M410 30V86M410 116V170M440 170V232M440 262V340"/>
+      <path class="win" d="M230 340H330"/>
+      <path class="gap" d="M72 340H128"/>
+      <path class="sgdr" d="M70 340A60 60 0 0 1 130 280M130 340V280"/>
+      <text class="room-l" x="46" y="52">OFICINA 1</text>
+      <text class="room-l" x="236" y="52">OFICINA 2</text>
+      <text class="room-l" x="426" y="52">SALA DE REDES</text>
+      <text class="room-l" x="46" y="192">ATENCIÓN</text>
+      <text class="room-l" x="456" y="192">BODEGA</text>
+
+      <!-- CABLEADO -->
+      <g class="ly ly-net">
+        {wires.map(d => <path class="wire" d={d} />)}
+        {outlets.map(([x, y]) => <rect class="outlet" x={x - 4} y={y - 4} width="8" height="8" rx="2" />)}
+        {net.map(a => (
+          <g class="sgh" tabindex="0" role="button" aria-label={a.t} data-t={a.t} data-d={a.d} transform={`translate(${a.x} ${a.y})`}>
+            <circle class="halo" r="13" /><circle class="dot" r="13" /><g class="ic" transform="translate(-7 -7) scale(.5833)" set:html={icons[a.i as string]} />
+          </g>
+        ))}
+      </g>
+
+      <!-- CÁMARAS -->
+      <g class="ly ly-cam">
+        {cams.map(c => <path class={`cone${c.ptz ? ' ptz' : ''}`} style={`transform-origin:${c.x}px ${c.y}px`} d={cone(c.x, c.y, c.a, c.fov, c.r)} />)}
+        {cams.map(c => (
+          <g class="sgh" tabindex="0" role="button" aria-label={c.t} data-t={c.t} data-d={c.d} transform={`translate(${c.x} ${c.y})`}>
+            <circle class="halo" r="13" /><circle class="dot" r="13" /><g class="ic" transform="translate(-7 -7) scale(.5833)" set:html={icons.cctv} />
+          </g>
+        ))}
+      </g>
+
+      <!-- ALARMA -->
+      <g class="ly ly-alm">
+        {pirs.map(p => <path class="cone pir" d={cone(p.x, p.y, p.a, p.fov, p.r)} />)}
+        <g class="siren-w" transform="translate(400 351)"><path d="M-22 -4A24 24 0 0 1 -22 4"/><path d="M-32 -9A34 34 0 0 1 -32 9"/><path d="M22 -4A24 24 0 0 0 22 4"/><path d="M32 -9A34 34 0 0 0 32 9"/></g>
+        {pirs.map(p => (
+          <g class="sgh" tabindex="0" role="button" aria-label={p.t} data-t={p.t} data-d={p.d} transform={`translate(${p.x} ${p.y})`}>
+            <circle class="halo" r="13" /><circle class="dot" r="13" /><g class="ic" transform="translate(-7 -7) scale(.5833)" set:html={icons.radar} />
+          </g>
+        ))}
+        {alm.map(a => (
+          <g class="sgh" tabindex="0" role="button" aria-label={a.t} data-t={a.t} data-d={a.d} transform={`translate(${a.x} ${a.y})`}>
+            <circle class="halo" r="13" /><circle class="dot" r="13" />
+            {a.i ? <g class="ic" transform="translate(-7 -7) scale(.5833)" set:html={icons[a.i]} /> : <g class="ic"><rect x="-5" y="-5" width="10" height="10" rx="1.2"/><path d="M0 -5V5M-5 0H5"/></g>}
+          </g>
+        ))}
+      </g>
+
+      <!-- ACCESO -->
+      <g class="ly ly-acc">
+        <g class="visit" transform="translate(112 394)"><circle r="7" cy="-10"/><path d="M-12 12C-12 -2 12 -2 12 12"/></g>
+        <path class="sig" d="M160 354Q166 340 172 326"/>
+        <path class="sig" d="M172 316Q206 306 232 300"/>
+        {acc.map(a => (
+          <g class="sgh" tabindex="0" role="button" aria-label={a.t} data-t={a.t} data-d={a.d} transform={`translate(${a.x} ${a.y})`}>
+            <circle class="halo" r="13" /><circle class="dot" r="13" /><g class="ic" transform="translate(-7 -7) scale(.5833)" set:html={icons[a.i as string]} />
+          </g>
+        ))}
+      </g>
+
+      <!-- TELEFONÍA -->
+      <g class="ly ly-tel">
+        {links.map(d => <path class="lnk" d={d} />)}
+        {tel.map(a => (
+          <g class="sgh" tabindex="0" role="button" aria-label={a.t} data-t={a.t} data-d={a.d} transform={`translate(${a.x} ${a.y})`}>
+            <circle class="halo" r="13" /><circle class="dot" r="13" /><g class="ic" transform="translate(-7 -7) scale(.5833)" set:html={icons[a.i as string]} />
+            {a.n && <text class="sgh-n" y="27">{a.n}</text>}
+          </g>
+        ))}
+      </g>
+    </svg>
+  </div>
+
+  <div class="plan-card" aria-live="polite">
+    <i class="pc-i"><Icon name="cctv" /></i>
+    <div><b class="pc-t">{layers[0].t}</b><p class="pc-d">{layers[0].d}</p></div>
+    <a class="pc-a" href={layers[0].h}>Ver detalle <Icon name="arrow" /></a>
+  </div>
+</div>

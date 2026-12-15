@@ -1,0 +1,71 @@
+---
+// Local de ejemplo para probar la alarma. Los atributos data-type (alámbrica, inalámbrica o mixta), data-st y data-int los cambia seg.ts.
+import { icons } from '../../data/icons';
+const f = (n: number) => n.toFixed(1);
+const cone = (x: number, y: number, a: number, fov: number, r: number) => {
+  const r1 = ((a - fov / 2) * Math.PI) / 180, r2 = ((a + fov / 2) * Math.PI) / 180;
+  return `M${x} ${y}L${f(x + r * Math.cos(r1))} ${f(y + r * Math.sin(r1))}A${r} ${r} 0 0 1 ${f(x + r * Math.cos(r2))} ${f(y + r * Math.sin(r2))}Z`;
+};
+---
+<svg class="alm" data-alarm data-type="wired" data-st="off" data-int="out" viewBox="0 0 520 320" role="img" aria-label="Local de ejemplo con alarma: central, teclado, sensor de movimiento, contactos de puerta y ventana, y sirena">
+  <!-- local -->
+  <rect class="rm" x="60" y="30" width="400" height="220" rx="10" />
+  <path class="rm-w" d="M100 250H160" />
+  <path class="rm-win" d="M460 100V170" />
+  <path class="rm-d" d="M100 250A60 60 0 0 1 160 190M160 250V190" />
+  <path class="road" d="M16 292H504" />
+
+  <!-- zona del sensor -->
+  <path class="zone" d={cone(436, 226, 225, 96, 200)} />
+
+  <!-- cables -->
+  <g class="w-wired">
+    <path d="M130 246H72V88" data-mix="w" />
+    <path d="M176 232V210H72" data-mix="w" />
+    <path d="M436 226H300V60H110" data-mix="r" />
+    <path d="M456 135H420V56H110" data-mix="r" />
+    <path d="M400 40H110" data-mix="w" />
+  </g>
+
+  <!-- central -->
+  <g class="panel" transform="translate(76 52)">
+    <rect class="pn-b" x="-18" y="-22" width="36" height="46" rx="6" />
+    <circle class="pn-led" cx="0" cy="-10" r="4" />
+    <path class="pn-l" d="M-9 4H9M-9 12H9" />
+  </g>
+  <!-- teclado -->
+  <g class="kpd" transform="translate(176 222)">
+    <rect x="-11" y="-16" width="22" height="32" rx="4" />
+    <path d="M-5 -8H5M-5 -1H5M-5 6H5" />
+  </g>
+  <!-- contacto de puerta -->
+  <g class="dev" data-k="door" data-mix="w" transform="translate(130 246)">
+    <circle class="dv-c" r="9" /><rect x="-4" y="-3" width="8" height="6" rx="1" />
+    <g class="radio"><path d="M12 -7A14 14 0 0 1 12 7" /><path d="M18 -12A22 22 0 0 1 18 12" /></g>
+  </g>
+  <!-- contacto de ventana -->
+  <g class="dev" data-k="win" data-mix="r" transform="translate(456 135)">
+    <circle class="dv-c" r="9" /><rect x="-4" y="-4" width="8" height="8" rx="1" /><path d="M0 -4V4M-4 0H4" />
+    <g class="radio"><path d="M-12 -7A14 14 0 0 0 -12 7" /><path d="M-18 -12A22 22 0 0 0 -18 12" /></g>
+  </g>
+  <!-- sensor de movimiento -->
+  <g class="dev" data-k="pir" data-mix="r" transform="translate(436 226)">
+    <circle class="dv-c" r="11" /><g transform="translate(-8 -8) scale(.667)" set:html={icons.radar} />
+    <g class="radio"><path d="M-14 -8A16 16 0 0 0 -14 8" /><path d="M-21 -13A25 25 0 0 0 -21 13" /></g>
+  </g>
+  <!-- sirena -->
+  <g class="dev sir" data-k="sir" data-mix="w" transform="translate(400 40)">
+    <circle class="dv-c" r="11" /><g transform="translate(-8 -8) scale(.667)" set:html={icons.siren} />
+    <g class="waves"><path d="M-18 -6A20 20 0 0 1 -18 6" /><path d="M-28 -12A32 32 0 0 1 -28 12" /><path d="M18 -6A20 20 0 0 0 18 6" /><path d="M28 -12A32 32 0 0 0 28 12" /></g>
+  </g>
+
+  <!-- baterías de los dispositivos inalámbricos -->
+  <g class="bat" data-mix="w" transform="translate(114 264)"><rect width="14" height="7" rx="1.5" /><path d="M16 2.5V4.5" /></g>
+  <g class="bat" data-mix="r" transform="translate(428 118)"><rect width="14" height="7" rx="1.5" /><path d="M16 2.5V4.5" /></g>
+  <g class="bat" data-mix="r" transform="translate(412 244)"><rect width="14" height="7" rx="1.5" /><path d="M16 2.5V4.5" /></g>
+
+  <!-- intruso -->
+  <g class="intr" transform="translate(0 0)">
+    <circle cx="0" cy="-13" r="7" /><path d="M-10 10Q-10 -4 0 -4Q10 -4 10 10Z" />
+  </g>
+</svg>

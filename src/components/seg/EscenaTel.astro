@@ -1,0 +1,31 @@
+---
+// Planta telefónica de una sede: llamada interna, entrante y saliente (se anima con seg.ts).
+import { icons } from '../../data/icons';
+const nodes = [
+  { k: 'e101', x: 130, y: 52, i: 'phonecall', n: '101' },
+  { k: 'e102', x: 430, y: 52, i: 'phonecall', n: '102' },
+  { k: 'e103', x: 130, y: 248, i: 'phonecall', n: '103' },
+  { k: 'e104', x: 430, y: 248, i: 'laptop', n: '104' },
+  { k: 'line', x: 36, y: 150, i: 'cloud', n: 'Línea' },
+  { k: 'cel', x: 524, y: 150, i: 'phone', n: 'Celular' },
+];
+---
+<svg class="tls" data-tel data-call="int" viewBox="0 0 560 300" role="img" aria-label="Una planta telefónica conecta las extensiones de una sede con la línea externa">
+  {nodes.map(n => <path class="lk" data-k={n.k} d={`M280 150L${n.x} ${n.y}`} />)}
+
+  <g class="pbx" transform="translate(220 112)">
+    <rect class="pbx-b" width="120" height="76" rx="14" />
+    <g transform="translate(48 8) scale(1)" set:html={icons.router} />
+    <text x="60" y="52">PLANTA</text>
+    <circle class="pl" cx="26" cy="64" r="2.4" /><circle class="pl" cx="38" cy="64" r="2.4" /><circle class="pl" cx="50" cy="64" r="2.4" />
+  </g>
+
+  {nodes.map(n => (
+    <g class="ph" data-k={n.k} transform={`translate(${n.x} ${n.y})`}>
+      <circle class="ph-r" r="22" />
+      <circle class="ph-c" r="22" />
+      <g transform="translate(-10 -10) scale(.8333)" set:html={icons[n.i]} />
+      <text class="ph-n" y="38">{n.n}</text>
+    </g>
+  ))}
+</svg>

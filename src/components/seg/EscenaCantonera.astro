@@ -1,0 +1,37 @@
+---
+// Vista desde arriba de una cantonera eléctrica: la hoja de la puerta, el pestillo y la pieza del marco que se libera con un pulso.
+import { icons } from '../../data/icons';
+---
+<svg class="cnt" data-cant data-lock="locked" data-pw="on" viewBox="0 0 520 300" role="img" aria-label="Vista superior de una cantonera eléctrica en el marco de una puerta">
+  <!-- marco -->
+  <rect class="frm" x="300" y="50" width="56" height="200" rx="6" />
+  <rect class="pocket" x="300" y="128" width="30" height="44" />
+
+  <!-- hoja de la puerta -->
+  <g class="dleaf" style="transform-origin:44px 150px">
+    <rect class="dl" x="44" y="134" width="216" height="32" rx="4" />
+    <path class="bolt" d="M260 141H298V159H260Z" />
+    <circle class="hinge" cx="52" cy="150" r="6" />
+    <path class="hnd" d="M196 150H226" />
+  </g>
+
+  <!-- cantonera -->
+  <g class="strike">
+    <rect class="sbody" x="296" y="112" width="40" height="76" rx="5" />
+    <g class="keeper" style="transform-origin:298px 128px"><rect x="298" y="123" width="34" height="10" rx="3" /></g>
+    <rect class="coil" x="336" y="118" width="22" height="64" rx="4" />
+    <circle class="pled" cx="347" cy="132" r="4" />
+  </g>
+
+  <!-- energía -->
+  <g class="pwr" transform="translate(432 62)">
+    <circle class="pw-c" r="26" />
+    <g transform="translate(-13 -13) scale(1.08)" set:html={icons.plugzap} />
+  </g>
+  <path class="pw-w" d="M432 88V150H358" />
+  <text class="cap" x="488" y="68">12 V</text>
+  <text class="cap" x="150" y="196">Puerta</text>
+  <text class="cap" x="328" y="274">Marco</text>
+  <path class="ldr" d="M328 46V108" />
+  <text class="cap cap-k" x="328" y="38">Cantonera</text>
+</svg>

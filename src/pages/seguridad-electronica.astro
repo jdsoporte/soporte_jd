@@ -1,0 +1,674 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import PlanoSeg from '../components/seg/PlanoSeg.astro';
+import EscenaCable from '../components/seg/EscenaCable.astro';
+import EscenaPuerta from '../components/seg/EscenaPuerta.astro';
+import EscenaCantonera from '../components/seg/EscenaCantonera.astro';
+import EscenaAlarma from '../components/seg/EscenaAlarma.astro';
+import EscenaTel from '../components/seg/EscenaTel.astro';
+import { SITE, URL_SEG, wa, municipios, servicios, faqs, items, casos } from '../data/seg';
+import '../styles/seg.css';
+
+const title = 'Seguridad electrónica en Montería y Córdoba | Soporte JD';
+const description = 'Cámaras Hikvision, Dahua y EZVIZ, cableado estructurado, videoporteros, cantoneras, alarmas, plantas telefónicas y telefonía IP en Montería y todo Córdoba.';
+const keywords = [
+  'seguridad electrónica Montería', 'cámaras de seguridad Montería', 'instalación de cámaras Montería', 'cámaras Hikvision Montería', 'cámaras Dahua Montería',
+  'cámaras EZVIZ Montería', 'cableado estructurado Montería', 'videoporteros Montería', 'cantoneras eléctricas Montería', 'control de acceso Montería',
+  'alarmas Montería', 'alarmas inalámbricas Montería', 'alarmas alámbricas Montería', 'planta telefónica Montería', 'telefonía IP Montería',
+  'seguridad electrónica Córdoba', 'cámaras de seguridad Córdoba', 'cableado estructurado Córdoba', 'telefonía IP Córdoba', 'Soporte JD',
+].join(', ');
+
+const area = [
+  { '@type': 'City', name: 'Montería' },
+  { '@type': 'AdministrativeArea', name: 'Córdoba' },
+];
+const areaCompleta = [
+  ...area,
+  ...municipios.filter(m => m !== 'Montería').map(m => ({ '@type': 'City', name: m, containedInPlace: { '@type': 'AdministrativeArea', name: 'Córdoba' } })),
+];
+const prov = { '@id': `${SITE}/#negocio` };
+
+const schemas = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${URL_SEG}#pagina`, url: URL_SEG, name: title, description, inLanguage: 'es-CO',
+    isPartOf: { '@type': 'WebSite', name: 'Soporte JD', url: SITE }, about: { '@id': `${URL_SEG}#servicio` },
+    breadcrumb: { '@id': `${URL_SEG}#migas` }, primaryImageOfPage: `${SITE}/img/camaras-3.jpg`,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': `${URL_SEG}#migas`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Soporte JD', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Seguridad electrónica y redes', item: URL_SEG },
+    ],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'Service', '@id': `${URL_SEG}#servicio`, name: 'Seguridad electrónica y redes en Montería y Córdoba',
+    serviceType: 'Seguridad electrónica, cableado estructurado y telefonía', provider: prov, areaServed: areaCompleta, url: URL_SEG,
+    description: 'Instalación y reparación de cámaras de seguridad Hikvision, Dahua y EZVIZ, cableado estructurado, videoporteros, cantoneras eléctricas, alarmas alámbricas e inalámbricas, plantas telefónicas y telefonía IP.',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog', name: 'Servicios de seguridad electrónica y redes',
+      itemListElement: servicios.map(s => ({ '@type': 'Offer', itemOffered: { '@id': `${URL_SEG}#${s.id}` } })),
+    },
+  },
+  ...servicios.map(s => ({
+    '@context': 'https://schema.org', '@type': 'Service', '@id': `${URL_SEG}#${s.id}`, name: s.t, serviceType: s.tipo, description: s.desc,
+    provider: prov, areaServed: area, url: `${URL_SEG}${s.href}`,
+  })),
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+
+// Glifos de los tipos de cámara (viewBox 64)
+const glifos: Record<string, string> = {
+  domo: '<path d="M8 46h48"/><path d="M16 46a16 16 0 0 1 32 0"/><circle cx="32" cy="41" r="5"/><circle cx="32" cy="41" r="1.6"/><path d="M32 22v-6"/>',
+  bala: '<path d="M10 12v40"/><path d="M10 28h11"/><rect x="21" y="22" width="30" height="15" rx="5"/><path d="M19 19h27"/><circle cx="51" cy="29.5" r="3"/>',
+  ptz: '<path d="M32 10v8"/><path d="M18 42a14 14 0 0 1 28 0"/><path d="M16 42h32"/><circle cx="32" cy="37" r="4"/><path d="M8 54c12 6 36 6 48 0"/><path d="M8 54l1-6M8 54l6 1M56 54l-1-6M56 54l-6 1"/>',
+  pez: '<circle cx="32" cy="32" r="21"/><circle cx="32" cy="32" r="12"/><circle cx="32" cy="32" r="4"/><path d="M13 22c10 6 28 6 38 0"/><path d="M13 42c10-6 28-6 38 0"/>',
+  wifi: '<rect x="13" y="36" width="38" height="16" rx="7"/><circle cx="32" cy="44" r="4"/><path d="M32 36v-5"/><path d="M22 24a14 14 0 0 1 20 0"/><path d="M26 28a8 8 0 0 1 12 0"/>',
+};
+const tipos = [
+  { id: 'domo', n: 'Domo', g: 'domo', d: 'Discreta: no se nota hacia dónde apunta. Se instala en techos y aleros, en interiores y exteriores.' },
+  { id: 'bala', n: 'Bala', g: 'bala', d: 'Forma alargada y buen alcance. Muy común en fachadas, patios y parqueaderos.' },
+  { id: 'ptz', n: 'PTZ', g: 'ptz', d: 'Gira, se inclina y acerca la imagen (pan, tilt y zoom) y se controla desde el grabador o la aplicación. Cubre áreas amplias con una sola cámara.' },
+  { id: 'pez', n: 'Ojo de pez', g: 'pez', d: 'Lente panorámico que ve todo un espacio con una sola cámara. La aplicación endereza la imagen para que se vea natural.' },
+  { id: 'wifi', n: 'WiFi', g: 'wifi', d: 'Se conecta a tu red inalámbrica y se maneja desde la aplicación. Práctica para casas y negocios pequeños; necesita corriente eléctrica cerca.' },
+];
+
+const masCards = [
+  { icon: 'wifi', t: 'Redes WiFi', d: 'Cobertura estable en casas, locales y oficinas, conectada al cableado estructurado.' },
+  { icon: 'bolt', t: 'UPS y respaldo de energía', d: 'Mantenimiento y reparación de UPS, con revisión y cambio de baterías, para que el rack y los grabadores sigan encendidos.' },
+  { icon: 'server', t: 'Servidores', d: 'Mantenimiento y reparación de servidores para tu empresa.' },
+  { icon: 'laptop', t: 'Equipos de cómputo', d: 'Venta, diagnóstico, reparación, formateo y mantenimiento preventivo de computadores y portátiles.' },
+  { icon: 'wrench', t: 'Reparación y ampliación', d: 'Revisamos circuitos de cámaras, redes y alarmas que ya tienes, y los reparamos o ampliamos.' },
+  { icon: 'code', t: 'Software a la medida', d: 'Doret, Medicta, Mi Menú Digital o un sistema hecho para tu proceso, del mismo equipo que instala la red.', href: '/' },
+];
+const caso0 = casos[0];
+---
+<Layout title={title} description={description} keywords={keywords} image={`${SITE}/img/camaras-3.jpg`} schemas={schemas}>
+
+<!-- PORTADA -->
+<section class="phero seg-hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/">Soporte JD</a><span>/</span><span>Seguridad electrónica</span></div>
+      <span class="pbadge"><i><Icon name="shield" /></i>Seguridad electrónica y redes</span>
+      <h1>Seguridad electrónica, cableado y telefonía en <em>Montería y todo Córdoba</em>.</h1>
+      <p class="sub">Cámaras Hikvision, Dahua y EZVIZ, cableado estructurado, videoporteros, cantoneras, alarmas, plantas telefónicas y telefonía IP. Lo diseñamos, lo instalamos y lo dejamos funcionando como un solo sistema.</p>
+      <div class="cta">
+        <a class="btn o" href={wa('Hola, quiero cotizar seguridad electrónica')} target="_blank" rel="noopener noreferrer"><Icon name="chat" />Cotizar por WhatsApp</a>
+        <a class="btn w" href="#cotizar"><Icon name="sliders" />Armar mi solución</a>
+      </div>
+      <div class="pill-row"><span>Hikvision</span><span>Dahua</span><span>EZVIZ</span><span>Cableado estructurado</span><span>Alarmas</span><span>Telefonía IP</span></div>
+      <p class="sg-where"><Icon name="pin" />Montería y los 30 municipios de Córdoba</p>
+    </div>
+    <PlanoSeg />
+  </div>
+</section>
+
+<!-- MENÚ DE LA PÁGINA -->
+<nav class="sg-nav" aria-label="Secciones de esta página" data-spy>
+  <div class="sg-nav-in">
+    <a href="#servicios-seg">Servicios</a>
+    <a href="#camaras">Cámaras</a>
+    <a href="#cableado">Cableado</a>
+    <a href="#videoporteros">Videoporteros</a>
+    <a href="#cantoneras">Cantoneras</a>
+    <a href="#alarmas">Alarmas</a>
+    <a href="#telefonia">Telefonía</a>
+    <a href="#mas">Y más</a>
+    <a href="#cotizar">Cotizar</a>
+    <a href="#cobertura">Cobertura</a>
+  </div>
+</nav>
+
+<!-- ÍNDICE DE SERVICIOS -->
+<section id="servicios-seg">
+  <div class="wrap">
+    <div class="sg-head reveal">
+      <span class="kicker">Todo en un solo lugar</span>
+      <h2>Seguridad, redes y comunicaciones para tu casa, local o empresa.</h2>
+      <p class="lead">Un solo equipo en Montería y Córdoba para cuidar lo que tienes, conectarlo y mantenerlo funcionando. Elige un servicio para ver el detalle.</p>
+    </div>
+    <div class="sg-svc reveal">
+      {servicios.map(s => (
+        <a class="sg-sv" href={s.href}>
+          <i><Icon name={s.icon} /></i><b>{s.t}</b><span>{s.d}</span><em>Ver detalle <Icon name="arrow" /></em>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- CÁMARAS -->
+<section id="camaras" class="sec-alt">
+  <div class="wrap">
+    <div class="sg-head reveal">
+      <span class="kicker">Cámaras de seguridad</span>
+      <h2>Cámaras Hikvision, Dahua y EZVIZ, en todas sus referencias.</h2>
+      <p class="lead">Elegimos la marca y el modelo según lo que necesitas cuidar y cuánto quieres ver. Instalamos, configuramos el grabador y dejamos el monitoreo listo en tu celular. También reparamos y ampliamos circuitos que ya tienes.</p>
+    </div>
+
+    <div class="sg-gal reveal">
+      <figure class="im big"><img src="/img/camaras-1.jpg" width="1000" height="1500" loading="lazy" alt="Cámaras de seguridad instaladas en la fachada de un local comercial en Montería" /><figcaption>Fachada con cámaras</figcaption></figure>
+      <figure class="im"><img src="/img/camaras-2.jpg" width="1400" height="933" loading="lazy" alt="Técnico configurando un grabador de video de seguridad" /><figcaption>Configuración del grabador</figcaption></figure>
+      <figure class="im"><img src="/img/camaras-3.jpg" width="1400" height="933" loading="lazy" alt="Monitoreo de las cámaras de un local desde un celular" /><figcaption>Monitoreo desde el celular</figcaption></figure>
+    </div>
+
+    <div class="sg-block reveal" data-tabs>
+      <h3>Elige una marca y mira qué ofrece</h3>
+      <div class="sg-tabs" role="tablist" aria-label="Marcas de cámaras">
+        <button type="button" role="tab" data-tab="hik" aria-selected="true">Hikvision</button>
+        <button type="button" role="tab" data-tab="dah" aria-selected="false">Dahua</button>
+        <button type="button" role="tab" data-tab="ezv" aria-selected="false">EZVIZ</button>
+      </div>
+
+      <div class="sg-panel" role="tabpanel" data-panel="hik">
+        <div class="sg-pl">
+          <h4>Hikvision</h4>
+          <p>Sistemas con grabador: cámaras analógicas de alta definición Turbo HD con DVR, o cámaras IP con NVR. Hay modelos para interiores, exteriores y puntos especiales.</p>
+          <div class="sg-app"><i><Icon name="phone" /></i><div><b>Aplicación Hik-Connect</b><span>Para ver cámaras, grabadores, videoporteros y paneles de alarma de Hikvision: imagen en vivo, reproducción, control PTZ y aviso cuando salta una alarma.</span></div></div>
+        </div>
+        <ul class="sg-tech">
+          <li><b>ColorVu</b><span>Imagen a color incluso con poca luz.</span></li>
+          <li><b>AcuSense</b><span>Analítica con inteligencia artificial que ayuda a evitar falsas alarmas por cambios de luz, vegetación o animales, y permite recibir alertas solo de personas y vehículos.</span></li>
+        </ul>
+      </div>
+      <div class="sg-panel" role="tabpanel" data-panel="dah" hidden>
+        <div class="sg-pl">
+          <h4>Dahua</h4>
+          <p>Cámaras IP con NVR y cámaras HDCVI con DVR, para casas, comercios y empresas.</p>
+          <div class="sg-app"><i><Icon name="phone" /></i><div><b>Aplicación DMSS</b><span>Reúne las cámaras, los NVR, los videoporteros y las alarmas de Dahua: ves en vivo y reproduces por WiFi o datos móviles, recibes notificaciones, controlas cámaras PTZ y endereza la imagen de las cámaras ojo de pez.</span></div></div>
+        </div>
+        <ul class="sg-tech">
+          <li><b>WizSense</b><span>Serie para profesionales que equilibra calidad y precio.</span></li>
+          <li><b>Full-color</b><span>Monitoreo en color las 24 horas, también con poca luz.</span></li>
+        </ul>
+      </div>
+      <div class="sg-panel" role="tabpanel" data-panel="ezv" hidden>
+        <div class="sg-pl">
+          <h4>EZVIZ</h4>
+          <p>Cámaras WiFi y 4G para interior y exterior, videoporteros y cerraduras inteligentes: soluciones sencillas para casas y negocios pequeños.</p>
+          <div class="sg-app"><i><Icon name="phone" /></i><div><b>Aplicación EZVIZ</b><span>Una sola aplicación para las cámaras, los videoporteros, las cerraduras y los sensores de EZVIZ: ves, hablas y recibes avisos desde el celular.</span></div></div>
+        </div>
+        <ul class="sg-tech">
+          <li><b>Cámaras WiFi</b><span>Se conectan a tu red inalámbrica y se instalan sin tender cable de datos.</span></li>
+          <li><b>Cerraduras inteligentes</b><span>Con huella, clave, tarjeta, llave o apertura desde el celular, según el modelo.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sg-block reveal" data-tabs>
+      <h3>Tipos de cámara</h3>
+      <div class="sg-tabs" role="tablist" aria-label="Tipos de cámara">
+        {tipos.map((t, i) => <button type="button" role="tab" data-tab={t.id} aria-selected={i === 0 ? 'true' : 'false'}>{t.n}</button>)}
+      </div>
+      {tipos.map((t, i) => (
+        <div class="sg-panel sg-tipo" role="tabpanel" data-panel={t.id} hidden={i !== 0}>
+          <svg class="sg-glifo" viewBox="0 0 64 64" aria-hidden="true" set:html={glifos[t.g]} />
+          <div><h4>Cámara {t.n === 'WiFi' || t.n === 'PTZ' ? t.n : t.n.toLowerCase()}</h4><p>{t.d}</p></div>
+        </div>
+      ))}
+    </div>
+
+    <div class="sg-block reveal">
+      <h3>El grabador, el cerebro del sistema</h3>
+      <div class="sg-cards3">
+        <article class="sg-c"><b>DVR</b><p>Graba cámaras analógicas de alta definición (Turbo HD en Hikvision, HDCVI en Dahua). Buena opción para aprovechar el cableado que ya existe.</p></article>
+        <article class="sg-c"><b>NVR</b><p>Graba cámaras IP por la red. Con un switch PoE, un solo cable lleva imagen y energía a cada cámara.</p></article>
+        <article class="sg-c"><b>XVR</b><p>Grabador híbrido: acepta cámaras analógicas de alta definición e IP. Útil para ampliar un sistema que ya tienes.</p></article>
+      </div>
+      <p class="sg-note">Todos guardan la imagen en disco duro. Según cuántas cámaras tengas y cuántos días quieras conservar, calculamos la capacidad.</p>
+    </div>
+
+    <div class="sg-calc reveal" data-calc-rec>
+      <div class="sg-calc-h"><i><Icon name="disk" /></i><div><h3>Calculadora de grabación</h3><p>Estima cuánto disco necesitas. Es una referencia: el consumo real depende de la cámara, la escena y la configuración.</p></div></div>
+      <div class="sg-fields">
+        <label>Cámaras<input type="number" min="1" max="64" value="8" data-f="n" inputmode="numeric" /></label>
+        <label>Resolución
+          <select data-f="mp"><option value="1">1 MP (720p)</option><option value="2" selected>2 MP (1080p)</option><option value="4">4 MP</option><option value="8">8 MP (4K)</option></select>
+        </label>
+        <label>Compresión
+          <select data-f="cod"><option value="2">H.264</option><option value="1" selected>H.265</option><option value="0.5">H.265+</option></select>
+        </label>
+        <label>Días a guardar<input type="number" min="1" max="180" value="30" data-f="d" inputmode="numeric" /></label>
+        <label>Horas de grabación al día<input type="number" min="1" max="24" value="24" data-f="h" inputmode="numeric" /></label>
+      </div>
+      <div class="sg-out" aria-live="polite">
+        <div><span>Disco estimado</span><b data-o="tb">5,2 TB</b></div>
+        <div><span>Consumo aproximado por cámara</span><b data-o="mbps">2 Mbps</b></div>
+        <div><span>Por día, en total</span><b data-o="gb">172,8 GB</b></div>
+      </div>
+      <p class="sg-fine">Referencia: 1 Mbps equivale a unos 10,8 GB por día y por cámara. Valores típicos en H.265: 1 MP ≈ 1 Mbps, 2 MP ≈ 2 Mbps, 4 MP ≈ 4 Mbps y 8 MP ≈ 8 Mbps; H.264 usa cerca del doble y H.265+ cerca de la mitad.</p>
+    </div>
+
+    <div class="acts reveal" style="margin-top:36px">
+      <a class="btn p" href={wa('Hola, quiero cotizar cámaras de seguridad')} target="_blank" rel="noopener noreferrer">Cotizar cámaras <Icon name="arrow" /></a>
+      <a class="btn l" href="#cotizar">Armar mi solución</a>
+    </div>
+  </div>
+</section>
+
+<!-- CABLEADO ESTRUCTURADO -->
+<section id="cableado">
+  <div class="wrap">
+    <div class="sg-head reveal">
+      <span class="kicker">Cableado estructurado</span>
+      <h2>La red bien hecha: la base de las cámaras, el WiFi y los teléfonos.</h2>
+      <p class="lead">El cableado estructurado ordena todos los puntos de datos y voz de tu local, oficina o empresa en un solo sistema. Cada punto llega por un cable UTP al patch panel del rack, rotulado y listo para conectarse al switch.</p>
+    </div>
+
+    <div class="sg-split reveal" data-flow="cable">
+      <ol class="tour-steps" aria-label="Recorrido de un punto de red">
+        <li><button type="button" data-step="0" class="on"><span class="n">1</span><span><b>Punto de red</b><small>En cada puesto instalamos una salida de datos y voz. Ahí se conecta un computador, una cámara IP, un teléfono IP o un punto WiFi.</small></span><i class="bar"><u></u></i></button></li>
+        <li><button type="button" data-step="1"><span class="n">2</span><span><b>Cable UTP</b><small>Un cable por punto, por canaleta o bandeja, hasta el rack. El cable instalado en la pared puede medir hasta 90 metros (enlace permanente).</small></span><i class="bar"><u></u></i></button></li>
+        <li><button type="button" data-step="2"><span class="n">3</span><span><b>Patch panel</b><small>Todos los cables terminan en el patch panel del rack, cada uno rotulado. Así se sabe a dónde va cada punto y es fácil ampliar o cambiar.</small></span><i class="bar"><u></u></i></button></li>
+        <li><button type="button" data-step="3"><span class="n">4</span><span><b>Switch</b><small>Conecta los puntos entre sí. Si es PoE, alimenta por el mismo cable las cámaras IP, los teléfonos IP y los puntos WiFi. Con los cables de conexión, el canal completo llega hasta 100 metros.</small></span><i class="bar"><u></u></i></button></li>
+        <li><button type="button" data-step="4"><span class="n">5</span><span><b>Internet y servidores</b><small>Del switch se sale a Internet y a los servidores. Con un UPS, el rack sigue encendido cuando se va la luz.</small></span><i class="bar"><u></u></i></button></li>
+      </ol>
+      <div>
+        <div class="sg-stage">
+          <div class="sg-pan wide"><EscenaCable /></div>
+          <button type="button" class="sg-play" data-play aria-label="Pausar la animación"><Icon name="play" /></button>
+        </div>
+        <p class="tour-cap" data-cap></p>
+        <figure class="sg-fig sg-under im">
+          <img src="/img/redes.jpg" width="761" height="497" loading="lazy" alt="Cableado estructurado organizado en un rack de datos" />
+          <figcaption>Rack con cableado ordenado</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sg-cols two reveal">
+      <div class="sg-card">
+        <h3>Categorías de cable</h3>
+        <table class="sg-tbl">
+          <thead><tr><th>Categoría</th><th>Qué soporta</th></tr></thead>
+          <tbody>
+            <tr><td><b>Cat 5e</b></td><td>Hasta 1 Gbps a 100 m. La mínima recomendada hoy.</td></tr>
+            <tr><td><b>Cat 6</b></td><td>1 Gbps a 100 m y 10 Gbps en tramos de hasta unos 55 m.</td></tr>
+            <tr><td><b>Cat 6A</b></td><td>10 Gbps hasta los 100 m completos.</td></tr>
+          </tbody>
+        </table>
+        <p class="sg-fine">La norma limita el cable instalado en la pared a 90 m por punto, y el canal completo a 100 m. Elegimos la categoría según lo que vayas a conectar.</p>
+      </div>
+      <div class="sg-card">
+        <h3>Qué incluye un cableado completo</h3>
+        <ul class="chk">
+          <li><Icon name="check" />Puntos de red de datos y voz en cada puesto</li>
+          <li><Icon name="check" />Cable UTP por canaleta o bandeja, ordenado</li>
+          <li><Icon name="check" />Patch panel y rack o gabinete</li>
+          <li><Icon name="check" />Rotulado de cada punto</li>
+          <li><Icon name="check" />Switch, con PoE si hay cámaras, teléfonos IP o WiFi</li>
+          <li><Icon name="check" />Prueba de cada punto antes de entregar</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sg-calc reveal" data-calc-poe>
+      <div class="sg-calc-h"><i><Icon name="plugzap" /></i><div><h3>Calculadora PoE: ¿alcanza la potencia del switch?</h3><p>PoE lleva energía por el mismo cable de red. Suma lo que consumen tus equipos y compáralo con la potencia total PoE del switch (la ves en su ficha técnica).</p></div></div>
+      <div class="sg-fields">
+        <label>Potencia PoE total del switch (W)<small>dato de la ficha técnica del switch</small><input type="number" min="1" max="2000" value="150" data-f="w" inputmode="numeric" /></label>
+        <label>Equipos clase 802.3af<small>hasta 15,4 W: cámaras fijas, teléfonos IP</small><input type="number" min="0" max="96" value="6" data-f="af" inputmode="numeric" /></label>
+        <label>Equipos clase 802.3at<small>hasta 30 W: cámaras PTZ, puntos WiFi potentes</small><input type="number" min="0" max="96" value="1" data-f="at" inputmode="numeric" /></label>
+        <label>Equipos clase 802.3bt<small>hasta 60 W: equipos de mayor consumo</small><input type="number" min="0" max="96" value="0" data-f="bt" inputmode="numeric" /></label>
+      </div>
+      <div class="sg-meter" aria-live="polite">
+        <div class="sg-bar"><u data-o="bar"></u></div>
+        <p><b data-o="need">123 W</b> necesarios de <b data-o="have">150 W</b> · <span data-o="msg">Cabe, con poco margen.</span></p>
+      </div>
+      <p class="sg-fine">Son los máximos de cada clase; el consumo real suele ser menor. Con 24 puertos y 370 W caben 24 equipos de 15,4 W, pero solo 12 de 30 W.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOPORTEROS -->
+<section id="videoporteros" class="sec-alt">
+  <div class="wrap">
+    <div class="sg-head reveal">
+      <span class="kicker">Videoporteros</span>
+      <h2>Ve quién llama, habla y abre la puerta sin salir.</h2>
+      <p class="lead">Instalamos videoporteros con monitor interior y con llamada al celular. Si el timbre suena y no estás, contestas desde la aplicación.</p>
+    </div>
+
+    <div class="sg-split rev reveal" data-flow="door">
+      <div>
+        <div class="sg-stage">
+          <div class="sg-pan wide"><EscenaPuerta /></div>
+          <button type="button" class="sg-play" data-play aria-label="Pausar la animación"><Icon name="play" /></button>
+        </div>
+        <p class="tour-cap" data-cap></p>
+      </div>
+      <ol class="tour-steps" aria-label="Cómo funciona un videoportero">
+        <li><button type="button" data-step="0" class="on"><span class="n">1</span><span><b>Alguien llama</b><small>El visitante presiona el pulsador de la placa exterior. Suena el monitor interior y, si el modelo tiene aplicación, también llega la llamada al celular.</small></span><i class="bar"><u></u></i></button></li>
+        <li><button type="button" data-step="1"><span class="n">2</span><span><b>Ves y hablas</b><small>La placa tiene cámara, micrófono y parlante: ves quién es y conversas sin abrir la puerta.</small></span><i class="bar"><u></u></i></button></li>
+        <li><button type="button" data-step="2"><span class="n">3</span><span><b>Abres</b><small>Con un botón del monitor o, según el modelo, desde la aplicación, la cantonera eléctrica libera el pestillo y la puerta se abre.</small></span><i class="bar"><u></u></i></button></li>
+      </ol>
+    </div>
+
+    <div class="sg-cols reveal">
+      <div class="sg-card">
+        <h3>Con monitor interior</h3>
+        <p>Placa exterior y monitor en la pared. Sirve para casas, locales y oficinas donde quieres ver y abrir desde adentro.</p>
+        <ul class="chk">
+          <li><Icon name="check" />Placa exterior con cámara, micrófono y parlante</li>
+          <li><Icon name="check" />Monitor interior para ver quién llama y hablar</li>
+          <li><Icon name="check" />Botón para abrir la puerta con la cantonera</li>
+        </ul>
+      </div>
+      <div class="sg-card">
+        <h3>Con aplicación en el celular</h3>
+        <p>La llamada llega también a tu celular. Hikvision (Hik-Connect), Dahua (DMSS) y EZVIZ tienen videoporteros que se manejan desde su aplicación.</p>
+        <ul class="chk">
+          <li><Icon name="check" />Contestas la llamada aunque no estés en casa</li>
+          <li><Icon name="check" />Ves y hablas con quien llama</li>
+          <li><Icon name="check" />Abres la puerta desde la aplicación, según el modelo</li>
+        </ul>
+      </div>
+      <figure class="sg-fig im">
+        <img src="/img/seguridad/videoportero.jpg" width="1152" height="690" loading="lazy" alt="Placa exterior de un videoportero con cámara, pulsador y parlante instalada en una pared" />
+        <figcaption>Imagen ilustrativa</figcaption>
+      </figure>
+    </div>
+    <p class="sg-note reveal">Cuéntanos tu caso (casa, local, oficina o conjunto) y te decimos qué sistema conviene y qué hace falta instalar.</p>
+  </div>
+</section>
+
+<!-- CANTONERAS -->
+<section id="cantoneras">
+  <div class="wrap">
+    <div class="sg-head reveal">
+      <span class="kicker">Cantoneras y control de acceso</span>
+      <h2>Cantoneras eléctricas: abre la puerta sin llave y decide quién entra.</h2>
+      <p class="lead">La cantonera eléctrica (contrachapa) va en el marco de la puerta. Cuando recibe un pulso eléctrico libera el pestillo y la puerta se abre. También instalamos cerraduras electromagnéticas y accesorios para puertas de vidrio.</p>
+    </div>
+
+    <div class="sg-split reveal" data-cant-wrap>
+      <div>
+        <div class="sg-stage">
+          <div class="sg-pan"><EscenaCantonera /></div>
+        </div>
+        <div class="sg-ctl">
+          <div class="sg-seg" role="radiogroup" aria-label="Qué hace sin energía">
+            <button type="button" role="radio" aria-checked="true" data-mode="secure">Cerrada sin energía</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="safe">Abierta sin energía</button>
+          </div>
+          <div class="acts">
+            <button type="button" class="btn o sm" data-act="pulse"><Icon name="unlock" />Enviar pulso</button>
+            <button type="button" class="btn l sm" data-act="cut"><Icon name="plugzap" />Cortar la energía</button>
+            <button type="button" class="btn l sm" data-act="restore">Restablecer</button>
+          </div>
+        </div>
+        <p class="sg-status" aria-live="polite"><b data-status>Puerta cerrada</b><span data-msg>Con energía y sin pulso, la cantonera mantiene el pestillo bloqueado.</span></p>
+      </div>
+      <div class="sg-side">
+        <h3>Cómo funciona</h3>
+        <ul class="chk">
+          <li><Icon name="check" />Se instala en el marco, donde entra el pestillo de la cerradura.</li>
+          <li><Icon name="check" />Un pulso eléctrico la libera: la puerta abre sin usar la llave.</li>
+          <li><Icon name="check" />Se activa desde un videoportero, un botón de salida, un teclado, un lector o la aplicación.</li>
+          <li><Icon name="check" />Muchas se pueden configurar para quedar cerradas o abiertas cuando falta la energía.</li>
+        </ul>
+        <div class="sg-chips2"><span>Videoportero</span><span>Botón de salida</span><span>Teclado</span><span>Lector de tarjeta</span><span>Aplicación</span></div>
+      </div>
+    </div>
+
+    <div class="sg-cards3 reveal">
+      <article class="sg-c"><i><Icon name="key" /></i><b>Cantonera eléctrica</b><p>La pieza del marco con mecanismo eléctrico. Funciona con las cerraduras de pestillo (resbalón) y es la opción habitual con videoporteros y citófonos.</p></article>
+      <article class="sg-c"><i><Icon name="lock" /></i><b>Cerradura electromagnética</b><p>Un electroimán y una placa metálica: la puerta se mantiene cerrada por fuerza magnética, sin pestillo que se mueva. Se libera al cortarse la corriente.</p></article>
+      <article class="sg-c"><i><Icon name="door" /></i><b>Para puertas de vidrio</b><p>Existen cerraduras eléctricas y electromagnéticas con herrajes para puertas de vidrio, para locales y oficinas con acceso controlado.</p></article>
+    </div>
+    <p class="sg-note reveal">Las puertas de salida de emergencia se planean con cuidado: según el caso conviene un modo que libere la puerta cuando falte la energía.</p>
+  </div>
+</section>
+
+<!-- ALARMAS -->
+<section id="alarmas" class="sec-alt">
+  <div class="wrap">
+    <div class="sg-head reveal">
+      <span class="kicker">Alarmas</span>
+      <h2>Alarmas alámbricas, inalámbricas o mixtas.</h2>
+      <p class="lead">Una central, sensores en puertas y zonas de paso, una sirena y batería de respaldo. Elige el tipo y prueba cómo reacciona el sistema.</p>
+    </div>
+
+    <div class="sg-split reveal" data-alarm-wrap>
+      <div>
+        <div class="sg-stage">
+          <div class="sg-pan"><EscenaAlarma /></div>
+          <div class="sg-toast" data-toast aria-live="polite" hidden><Icon name="bellring" /><span></span></div>
+        </div>
+        <div class="sg-ctl">
+          <div class="acts">
+            <button type="button" class="btn o sm" data-a="arm"><Icon name="lock" />Armar</button>
+            <button type="button" class="btn l sm" data-a="door"><Icon name="door" />Abrir la puerta</button>
+            <button type="button" class="btn l sm" data-a="enter">Entrar al local</button>
+            <button type="button" class="btn l sm" data-a="disarm"><Icon name="unlock" />Desarmar</button>
+          </div>
+        </div>
+        <p class="sg-status" aria-live="polite"><b data-status>Alarma desarmada</b><span data-msg>Pulsa «Armar» y luego intenta entrar para ver cómo reacciona.</span></p>
+      </div>
+
+      <div class="sg-side" data-tabs data-sync="alarm">
+        <div class="sg-tabs" role="tablist" aria-label="Tipo de alarma">
+          <button type="button" role="tab" data-tab="wired" aria-selected="true">Alámbrica</button>
+          <button type="button" role="tab" data-tab="radio" aria-selected="false">Inalámbrica</button>
+          <button type="button" role="tab" data-tab="mixed" aria-selected="false">Mixta</button>
+        </div>
+        <div class="sg-panel one" role="tabpanel" data-panel="wired">
+          <h4>Alámbrica</h4>
+          <p>Los sensores se conectan a la central con cable. No dependen de baterías ni de señales de radio, y es muy estable para instalaciones nuevas o con cableado previsto.</p>
+          <p class="sg-con"><b>Ten en cuenta:</b> requiere pasar cable, y si lo cortan o se va la luz deja de funcionar, por eso lleva batería de respaldo.</p>
+        </div>
+        <div class="sg-panel one" role="tabpanel" data-panel="radio" hidden>
+          <h4>Inalámbrica</h4>
+          <p>Los sensores funcionan con baterías y se comunican con la central por radio. Se instala sin romper paredes, ideal para locales y casas ya terminadas.</p>
+          <p class="sg-con"><b>Ten en cuenta:</b> las baterías de los sensores se cambian cada cierto tiempo, y la señal puede interferirse con inhibidores.</p>
+        </div>
+        <div class="sg-panel one" role="tabpanel" data-panel="mixed" hidden>
+          <h4>Mixta</h4>
+          <p>Combina las dos: cable en los puntos críticos, como la puerta principal y la sirena, e inalámbrico donde pasar cable no es práctico.</p>
+          <p class="sg-con"><b>Ten en cuenta:</b> es la mejor opción cuando una parte del lugar ya está terminada y otra no.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-duo reveal">
+    <div class="sg-cards4">
+      <article class="sg-c"><i><Icon name="shield" /></i><b>Central</b><p>Recibe los sensores y activa la sirena, con batería de respaldo.</p></article>
+      <article class="sg-c"><i><Icon name="radar" /></i><b>Sensores de movimiento</b><p>Detectan movimiento dentro del lugar cuando la alarma está armada. Hay modelos que ignoran animales pequeños.</p></article>
+      <article class="sg-c"><i><Icon name="door" /></i><b>Contactos magnéticos</b><p>Avisan cuando se abre una puerta o una ventana.</p></article>
+      <article class="sg-c"><i><Icon name="siren" /></i><b>Sirena y teclado</b><p>La sirena alerta y disuade; el teclado arma y desarma con una clave.</p></article>
+    </div>
+    <figure class="sg-fig im">
+      <img src="/img/seguridad/alarma.jpg" width="1152" height="690" loading="lazy" alt="Teclado de alarma con pantalla y un sensor redondo instalados en la pared de un pasillo" />
+      <figcaption>Imagen ilustrativa</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<!-- TELEFONÍA -->
+<section id="telefonia">
+  <div class="wrap">
+    <div class="sg-head reveal">
+      <span class="kicker">Plantas telefónicas y telefonía IP</span>
+      <h2>Una sede, todas las extensiones conectadas.</h2>
+      <p class="lead">Una planta telefónica (PBX) administra las llamadas internas y externas de tu sede entre todas sus extensiones. Instalamos plantas analógicas, plantas IP y telefonía IP sobre tu red de datos.</p>
+    </div>
+
+    <div class="sg-split reveal" data-flow="tel">
+      <ol class="tour-steps" aria-label="Tipos de llamada en una planta telefónica">
+        <li><button type="button" data-step="0" class="on"><span class="n">1</span><span><b>Llamada interna</b><small>De la extensión 101 a la 103 sin salir a la calle: la planta las comunica dentro de la sede.</small></span><i class="bar"><u></u></i></button></li>
+        <li><button type="button" data-step="1"><span class="n">2</span><span><b>Llamada entrante</b><small>Entra por la línea externa y la planta la envía a la extensión que corresponda.</small></span><i class="bar"><u></u></i></button></li>
+        <li><button type="button" data-step="2"><span class="n">3</span><span><b>Llamada saliente</b><small>Desde cualquier extensión, incluso un softphone en el computador o el celular, la planta saca la llamada por la línea externa.</small></span><i class="bar"><u></u></i></button></li>
+      </ol>
+      <div>
+        <div class="sg-stage">
+          <div class="sg-pan"><EscenaTel /></div>
+          <button type="button" class="sg-play" data-play aria-label="Pausar la animación"><Icon name="play" /></button>
+        </div>
+        <p class="tour-cap" data-cap></p>
+      </div>
+    </div>
+
+    <div class="sg-cols2 reveal">
+      <article class="sg-card" id="telefonia-planta">
+        <h3><Icon name="headset" />Planta telefónica para una sede</h3>
+        <ul class="chk">
+          <li><Icon name="check" />Extensiones internas para cada puesto o área</li>
+          <li><Icon name="check" />Llamadas internas entre extensiones</li>
+          <li><Icon name="check" />Conexión a las líneas externas de la sede</li>
+          <li><Icon name="check" />Planta analógica o planta IP, según lo que ya tengas</li>
+        </ul>
+      </article>
+      <article class="sg-card" id="telefonia-ip">
+        <h3><Icon name="phonecall" />Telefonía IP</h3>
+        <ul class="chk">
+          <li><Icon name="check" />La voz viaja por tu red de datos, sobre el cableado estructurado</li>
+          <li><Icon name="check" />Teléfonos IP, que pueden alimentarse por PoE</li>
+          <li><Icon name="check" />Softphones: el computador o el celular como extensión</li>
+          <li><Icon name="check" />Conexión a la red pública por troncal SIP</li>
+        </ul>
+      </article>
+      <figure class="sg-fig im">
+        <img src="/img/seguridad/telefonia-ip.jpg" width="1152" height="690" loading="lazy" alt="Teléfono IP de escritorio con pantalla y auricular junto a un portátil" />
+        <figcaption>Imagen ilustrativa</figcaption>
+      </figure>
+    </div>
+
+    <div class="sg-block reveal" data-tabs>
+      <h3>¿Qué tipo de planta me conviene?</h3>
+      <div class="sg-tabs" role="tablist" aria-label="Tipos de planta telefónica">
+        <button type="button" role="tab" data-tab="ana" aria-selected="true">Planta analógica</button>
+        <button type="button" role="tab" data-tab="ipbx" aria-selected="false">Planta IP (IP-PBX)</button>
+        <button type="button" role="tab" data-tab="virt" aria-selected="false">Central virtual</button>
+      </div>
+      <div class="sg-panel one" role="tabpanel" data-panel="ana">
+        <p>Un equipo físico conectado a la red telefónica tradicional con líneas analógicas. Tiene sentido cuando ya tienes la instalación y solo necesitas mantenerla o ampliarla.</p>
+      </div>
+      <div class="sg-panel one" role="tabpanel" data-panel="ipbx" hidden>
+        <p>Un equipo en tu oficina que usa IP en lugar de líneas analógicas. Se conecta a la red pública con una troncal SIP y trabaja con teléfonos IP y softphones. Es la opción habitual para una sede nueva.</p>
+      </div>
+      <div class="sg-panel one" role="tabpanel" data-panel="virt" hidden>
+        <p>El sistema vive en servidores del proveedor y no necesitas un equipo en la oficina: solo teléfonos IP o aplicaciones y una buena conexión a Internet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Y MUCHO MÁS -->
+<section id="mas" class="sec-alt">
+  <div class="wrap">
+    <div class="sg-head reveal">
+      <span class="kicker">Y mucho más</span>
+      <h2>Todo lo que sostiene tu seguridad y tu red.</h2>
+      <p class="lead">Un sistema de cámaras, una red o una planta telefónica solo sirven si tienen energía, equipos sanos y alguien que los cuide. También nos encargamos de eso.</p>
+    </div>
+    <div class="sg-svc sg-svc3 reveal">
+      {masCards.map(c => (
+        <a class="sg-sv" href={c.href ?? '/#servicios'}>
+          <i><Icon name={c.icon} /></i><b>{c.t}</b><span>{c.d}</span><em>Ver más <Icon name="arrow" /></em>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ARMA TU SOLUCIÓN -->
+<section id="cotizar" class="dark sg-quote">
+  <div class="wrap">
+    <div class="sg-head reveal">
+      <span class="kicker">Arma tu solución</span>
+      <h2>Cuéntanos qué quieres proteger y te escribimos la propuesta.</h2>
+      <p class="lead">Elige el lugar, marca lo que necesitas y tu municipio. Se abre WhatsApp con el mensaje ya escrito, listo para enviar.</p>
+    </div>
+
+    <div class="sg-qgrid reveal" data-builder>
+      <div class="sg-qf">
+        <fieldset>
+          <legend><span>1</span>¿Qué quieres proteger?</legend>
+          <div class="sg-cases" role="radiogroup" aria-label="Lugar">
+            {casos.map((c, i) => (
+              <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-case={c.id} data-sug={c.sug.join(',')} data-t={c.t}><Icon name={c.icon} />{c.t}</button>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>2</span>¿Qué necesitas?</legend>
+          <div class="sg-checks">
+            {items.map(it => (
+              <label><input type="checkbox" value={it.id} data-item={it.t} checked={caso0.sug.includes(it.id)} /><span><Icon name="check" />{it.t}</span></label>
+            ))}
+          </div>
+          <label class="sg-sel" data-brand hidden>Marca de cámaras
+            <select data-f="marca"><option value="">Sin preferencia</option><option>Hikvision</option><option>Dahua</option><option>EZVIZ</option></select>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend><span>3</span>¿En qué municipio?</legend>
+          <label class="sg-sel">Municipio
+            <select data-f="muni">{municipios.map(m => <option>{m}</option>)}</select>
+          </label>
+          <label class="sg-sel">Algo más (opcional)
+            <textarea data-f="nota" rows="2" maxlength="220" placeholder="Por ejemplo: cuántas cámaras o cuántos puntos de red necesitas"></textarea>
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="sg-qo">
+        <div class="sg-chat">
+          <div class="sg-chat-h"><i><Icon name="chat" /></i><div><b>Soporte JD</b><span>+57 301 653 7553</span></div></div>
+          <div class="sg-chat-b"><p class="bub" data-msg></p></div>
+        </div>
+        <a class="btn o" data-send href="https://wa.me/573016537553" target="_blank" rel="noopener noreferrer"><Icon name="send" />Enviar por WhatsApp</a>
+        <p class="sg-fine">Se abre WhatsApp con este mensaje. No guardamos lo que eliges aquí.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COBERTURA -->
+<section id="cobertura">
+  <div class="wrap">
+    <div class="sg-head reveal">
+      <span class="kicker">Cobertura</span>
+      <h2>Seguridad electrónica en Montería y en los 30 municipios de Córdoba.</h2>
+      <p class="lead">Instalamos y reparamos cámaras de seguridad, cableado estructurado, videoporteros, alarmas y telefonía IP en Montería, Cereté, Lorica, Sahagún, Montelíbano, Planeta Rica, Tierralta y el resto del departamento. Busca el tuyo y cotiza con el mensaje ya armado.</p>
+    </div>
+    <div class="sg-muni reveal" data-muni>
+      <label class="sg-search"><Icon name="search" /><input type="search" placeholder="Busca tu municipio" aria-label="Buscar municipio" data-q autocomplete="off" /></label>
+      <ul class="sg-mchips">
+        {municipios.map((m, i) => <li><a href="#cotizar" data-m={m} class={i === 0 ? 'base' : ''}>{m}{i === 0 ? <small>base</small> : null}</a></li>)}
+      </ul>
+      <p class="sg-mnone" data-none hidden>No lo encontramos en la lista, pero escríbenos igual: <a href={wa('Hola, necesito seguridad electrónica en mi municipio de Córdoba')} target="_blank" rel="noopener noreferrer">cuéntanos dónde estás</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
+<section id="preguntas" class="loc">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Preguntas frecuentes</span>
+      <h2>Lo que más nos preguntan.</h2>
+      <p class="lead">Respuestas rápidas sobre cámaras, cableado, alarmas, accesos y telefonía. Si falta algo, escríbenos.</p>
+      <div class="pin"><Icon name="pin" />Montería, Córdoba, Colombia</div>
+    </div>
+    <div class="reveal">
+      {faqs.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </div>
+</section>
+
+<section class="cta-end">
+  <div class="wrap">
+    <h2>¿Listo para cuidar tu casa o tu negocio?</h2>
+    <p>Escríbenos por WhatsApp, cuéntanos qué necesitas y coordinamos la revisión técnica en Montería o en tu municipio.</p>
+    <a class="btn o" href={wa('Hola, quiero cotizar seguridad electrónica')} target="_blank" rel="noopener noreferrer"><Icon name="chat" />Escribir por WhatsApp</a>
+  </div>
+</section>
+
+<script>
+  import '../scripts/seg';
+</script>
+</Layout>
