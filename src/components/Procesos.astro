@@ -1,0 +1,110 @@
+---
+// «Así viaja un pedido»: dos recorridos animados con datos de ejemplo.
+// 1) el mesero toma la comanda en su celular y llega a la cuenta de la mesa y a la impresora de cocina;
+// 2) el cliente que está en casa pide con el enlace o el QR y el pedido llega al negocio.
+// Solo muestra funciones ya descritas en la página. Lo mueve src/scripts/phone.ts.
+import Icon from './Icon.astro';
+import PhoneApp from './PhoneApp.astro';
+import PhoneWaiter from './PhoneWaiter.astro';
+import TicketCard from './TicketCard.astro';
+
+const mesa = [
+  { t: 'Elige la mesa', d: 'Salas y mesas, con una cuenta por mesa o por persona, para comer o para llevar.' },
+  { t: 'Toma el pedido', d: 'Agrega los productos y las cantidades desde su celular, sin papel ni gritos a la cocina.' },
+  { t: 'Envía a cocina', d: 'La comanda sale sola en la impresora térmica de la cocina, de 58 u 80 mm, y la cuenta de la mesa se actualiza al instante.' },
+];
+const casa = [
+  { t: 'Pide con tu enlace o QR', d: 'Tu cliente abre el menú desde el celular, sin instalar nada, y agrega lo que quiere.' },
+  { t: 'Elige cómo recibirlo', d: 'Domicilio o recoger en el local. El valor del domicilio se calcula por barrio y se paga con las cuentas que tú configures.' },
+  { t: 'Lo envía por WhatsApp', d: 'Con un toque, el pedido sale completo hacia tu WhatsApp.' },
+  { t: 'Llega a tu negocio', d: 'Te llega al WhatsApp y al panel, con aviso con sonido. Tu equipo lo pasa de pendiente a entregado y el cliente lo sigue en vivo.' },
+];
+const lista = (pasos: { t: string; d: string }[], k: string, oculto = false) => ({ pasos, k, oculto });
+const listas = [lista(mesa, 'mesa'), lista(casa, 'casa', true)];
+---
+<section class="sim-s" id="procesos">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Así viaja un pedido</span>
+      <h2>Mira cómo llega cada pedido a tu negocio.</h2>
+      <p class="lead">Dos recorridos con datos de ejemplo: el mesero que toma la comanda en el salón y el cliente que pide desde su casa.</p>
+    </div>
+
+    <div class="sim reveal" data-sim data-sc="mesa">
+      <div class="sim-l">
+        <div class="sim-tabs" role="tablist" aria-label="Elige un recorrido">
+          <button type="button" role="tab" class="on" aria-selected="true" data-tab="mesa"><i><Icon name="table" /></i><span><b>En el salón</b><small>Mesero con celular</small></span></button>
+          <button type="button" role="tab" aria-selected="false" data-tab="casa"><i><Icon name="phone" /></i><span><b>Desde casa</b><small>Cliente con enlace o QR</small></span></button>
+        </div>
+        {listas.map(l => (
+          <ol class="tour-steps" data-steps={l.k} hidden={l.oculto}>
+            {l.pasos.map((s, i) => (
+              <li>
+                <button type="button" data-s={i} class={i === 0 ? 'on' : ''}>
+                  <span class="n">{i + 1}</span>
+                  <span><b>{s.t}</b><small>{s.d}</small></span>
+                  <i class="bar"><u></u></i>
+                </button>
+              </li>
+            ))}
+          </ol>
+        ))}
+        <p class="note" data-for="mesa">Si se anula un producto que ya se envió, la cocina recibe un ticket CANCELADO.</p>
+      </div>
+
+      <div class="sim-r">
+        <div class="sim-stage">
+          <div class="sim-ph" data-for="mesa"><PhoneWaiter /></div>
+          <div class="sim-ph" data-for="casa" hidden><PhoneApp sheet mode="sim" /></div>
+          <div class="sim-line" aria-hidden="true"><i class="pkt"><Icon name="bag" /></i></div>
+
+          <div class="sim-biz" data-for="mesa">
+            <div class="bz">
+              <div class="bz-h"><b>Mesas</b><span>Panel de tu equipo</span></div>
+              <div class="mt">
+                <div><b>Mesa 1</b><em>Libre</em><small>Toca para abrir</small></div>
+                <div><b>Mesa 2</b><em>Libre</em><small>Toca para abrir</small></div>
+                <div class="t3"><b>Mesa 3</b><em class="off">Libre</em><small class="off">Toca para abrir</small><em class="on-b pr">Ocupada</em><small class="on-b am">$ 34.000 · 1 cuenta</small></div>
+                <div><b>Mesa 4</b><em>Libre</em><small>Toca para abrir</small></div>
+              </div>
+            </div>
+            <TicketCard />
+          </div>
+
+          <div class="sim-biz" data-for="casa" hidden>
+            <div class="bz wc">
+              <div class="wc-top"><i>C</i><div><b>Cliente de ejemplo</b><small>WhatsApp de tu negocio</small></div><span class="tag-n">1 nuevo</span></div>
+              <div class="wc-body">
+                <p class="wc-wait">Aquí llegará el pedido</p>
+                <div class="wc-msg">
+                  <b>Nuevo pedido · Domicilio</b>
+                  <div class="rw"><span>1 x Choripapa</span><span>$ 12.000</span></div>
+                  <div class="rw"><span>1 x Hamburguesa doble carne</span><span>$ 15.000</span></div>
+                  <div class="rw"><span>Domicilio</span><span>$ 4.000</span></div>
+                  <div class="rw"><b>Total</b><b>$ 31.000</b></div>
+                  <div>Pago: Nequi · Barrio: Centro</div>
+                  <div>Dirección: de ejemplo</div>
+                  <time>9:42</time>
+                </div>
+              </div>
+            </div>
+            <div class="bz">
+              <div class="bz-h"><b>Pedidos</b><span>Panel de tu equipo</span></div>
+              <div class="pd-box">
+                <p class="pd-empty">Sin pedidos nuevos</p>
+                <div class="pd-row">
+                  <span class="pd-bell"><Icon name="bell" /></span>
+                  <div><b>Pedido nuevo</b><small>Domicilio · $ 31.000</small></div>
+                  <span class="pd-st"><span class="s1">Pendiente</span><span class="s2">En preparación</span><span class="s3">En camino</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="sim-re" data-replay hidden><Icon name="play" />Ver de nuevo</button>
+        </div>
+        <p class="demo-note" style="color:var(--mut);margin-top:14px;font-size:13.5px">Datos de ejemplo: nombres, productos, precios y direcciones son de muestra.</p>
+      </div>
+    </div>
+  </div>
+</section>

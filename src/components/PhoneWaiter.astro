@@ -1,0 +1,38 @@
+---
+// Celular del mesero con una comanda de ejemplo (datos de muestra). Lo mueve src/scripts/phone.ts.
+import Icon from './Icon.astro';
+import { P, fmt } from '../data/menu';
+const filas = ['choripapa', 'perro-suizo', 'hamb-doble'].map(k => P[k]);
+---
+<div class="dv dv-w" data-waiter role="img" aria-label="Celular del mesero con la comanda de la mesa 3 de ejemplo: elige la mesa, agrega productos y envía a cocina">
+  <div class="dv-scr">
+    <div class="dv-sb"><b>9:41</b><span class="dv-ic"><u></u><u></u><u></u><u></u><i></i></span></div>
+    <i class="dv-isl"></i>
+    <div class="app wt">
+      <header class="wt-hd">
+        <span class="wt-bk"><Icon name="back" /></span>
+        <div><b data-wt>Mesas</b><small data-ws>Elige una mesa</small></div>
+        <span class="wt-av">U</span>
+      </header>
+      <div class="wt-body">
+        <p class="wt-lb">Salón principal</p>
+        <div class="wt-mesas">{[1, 2, 3, 4].map(n => <span data-m={n}>Mesa {n}</span>)}</div>
+        <div class="wt-seg"><span class="on">Para comer</span><span>Para llevar</span></div>
+        <ul class="wt-l">
+          {filas.map(p => (
+            <li data-k={p.k} data-p={p.p}>
+              <img src={p.img} alt="" width="192" height="192" decoding="async" />
+              <div><b>{p.n}</b><small>{fmt(p.p)}</small></div>
+              <span class="qty"><u>−</u><b>0</b><u>+</u></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="wt-foot">
+        <div class="wt-tot"><span>Total</span><b data-wtot>$ 0</b></div>
+        <span class="wt-send" data-wsend>Enviar a cocina</span>
+      </div>
+    </div>
+    <i class="dv-home"></i>
+  </div>
+</div>

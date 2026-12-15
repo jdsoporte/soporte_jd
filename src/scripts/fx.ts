@@ -1,4 +1,7 @@
 // Efectos de la portada y de las páginas de producto: vitrina, dictado, puntos de interés y recorrido.
+// Los celulares animados y el simulador de pedidos viven en ./phone.
+import './phone';
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
 
@@ -165,22 +168,4 @@ document.querySelectorAll<HTMLElement>('[data-mods]').forEach(root => {
     });
   });
   go(0);
-});
-
-/* ---- Del celular del mesero a la impresora ---- */
-document.querySelectorAll<HTMLElement>('[data-flow]').forEach(root => {
-  const btn = root.querySelector<HTMLButtonElement>('[data-send]');
-  if (!btn) return;
-  let t = 0;
-  const send = () => {
-    clearTimeout(t);
-    root.classList.remove('sent'); btn.classList.remove('done'); btn.textContent = 'Enviando…';
-    void root.offsetWidth;
-    t = window.setTimeout(() => {
-      root.classList.add('sent'); btn.classList.add('done'); btn.textContent = 'Enviado a cocina';
-      t = window.setTimeout(() => { btn.classList.remove('done'); btn.textContent = 'Enviar a cocina'; }, 6000);
-    }, reduce ? 0 : 700);
-  };
-  btn.addEventListener('click', send);
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); send(); } }), { threshold: .5 }).observe(root);
 });

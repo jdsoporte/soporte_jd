@@ -1,0 +1,79 @@
+---
+// Celular con el menú digital de un negocio de ejemplo (datos de muestra).
+// Se desplaza solo, agrega productos y muestra la barra «Ver pedido». Lo mueve src/scripts/phone.ts.
+import Icon from './Icon.astro';
+import { CATS, fmt } from '../data/menu';
+export interface Props { sheet?: boolean; mode?: string }
+const { sheet = false, mode = 'loop' } = Astro.props;
+---
+<div class="dv" data-app={mode} role="img" aria-label="Celular con el menú digital de un negocio de ejemplo: categorías con foto, productos con precio, botón Agregar y la barra Ver pedido">
+  <div class="dv-scr">
+    <div class="dv-sb"><b>9:41</b><span class="dv-ic"><u></u><u></u><u></u><u></u><i></i></span></div>
+    <i class="dv-isl"></i>
+    <div class="app">
+      <div class="app-tabs">{CATS.map((c, i) => <span data-c={i}>{c.n}</span>)}</div>
+      <div class="app-roll">
+        <header class="app-hd">
+          <div class="app-top">
+            <span class="app-logo"><span>Tu<br />logo<br />aquí</span></span>
+            <span class="app-cb"><Icon name="bag" /><em data-bn>0</em></span>
+          </div>
+          <h4>Tu empresa aquí</h4>
+          <p>Así se puede ver tu marca</p>
+          <div class="app-pl"><span><u></u>Abierto ahora</span><span><Icon name="pin" />Tu dirección</span></div>
+        </header>
+        <div class="app-search"><Icon name="search" /><span>Buscar en el menú</span></div>
+        <div class="app-cats">
+          {CATS.filter(c => c.tile).map((c, i) => (
+            <figure class={i === 0 ? 'on' : ''}>
+              <img src={c.tile} alt="" width="204" height="86" decoding="async" />
+              <figcaption>{c.n}</figcaption>
+              {i === 0 && <i><Icon name="check" /></i>}
+            </figure>
+          ))}
+        </div>
+        <div class="app-sec"><span>Comidas rápidas</span><Icon name="down" /></div>
+        {CATS.map((c, ci) => (
+          <section class="app-b" data-b={ci}>
+            <h5><i class="app-mk"></i><span><b>{c.n}</b><small>{c.d}</small></span></h5>
+            {c.prods.map(p => (
+              <article class="app-p">
+                <img src={p.img} alt="" width="192" height="192" decoding="async" />
+                <div>
+                  {p.best && <span class="app-best"><Icon name="star" />Más vendido</span>}
+                  <b>{p.n}</b>
+                  <small>{p.d}</small>
+                  <div class="app-pr"><strong>{fmt(p.p)}</strong><span class="app-add" data-k={p.k} data-n={p.n} data-p={p.p}>Agregar<em></em></span></div>
+                </div>
+              </article>
+            ))}
+          </section>
+        ))}
+        <div class="app-end"></div>
+      </div>
+      <div class="app-cart"><span class="app-cl"><Icon name="bag" /><em data-cn>0</em></span><b>Ver pedido</b><strong data-ct>$ 0</strong></div>
+      {sheet && (
+        <div class="app-sheet">
+          <div class="sh-pane sh-co">
+            <div class="sh-h"><b>Tu pedido</b><span class="sh-x"><Icon name="close" /></span></div>
+            <ul class="sh-ln" data-lines></ul>
+            <div class="sh-seg"><span class="on">Domicilio</span><span>Recoger en el local</span></div>
+            <div class="sh-f"><small>Barrio</small><b>Centro</b><em>Domicilio $ 4.000</em></div>
+            <div class="sh-f"><small>Forma de pago</small><b>Nequi</b></div>
+            <div class="sh-tot"><span>Total</span><b data-sht>$ 0</b></div>
+            <span class="sh-send"><Icon name="chat" /><span data-shs>Enviar pedido por WhatsApp</span></span>
+          </div>
+          <div class="sh-pane sh-tr">
+            <div class="sh-ok"><i><Icon name="check" /></i><b>¡Pedido enviado!</b><small>Tu negocio ya lo recibió</small></div>
+            <ol class="sh-trk" data-trk="0">
+              <li><i><Icon name="check" /></i><span><b>Pedido recibido</b><small>Llegó a WhatsApp y al panel</small></span></li>
+              <li><i><Icon name="check" /></i><span><b>En preparación</b><small>La cocina lo está armando</small></span></li>
+              <li><i><Icon name="check" /></i><span><b>En camino</b><small>Va hacia tu dirección</small></span></li>
+            </ol>
+          </div>
+        </div>
+      )}
+    </div>
+    <i class="dv-home"></i>
+  </div>
+</div>

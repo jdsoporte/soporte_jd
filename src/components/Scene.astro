@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import DianCard from './DianCard.astro';
 import NoteCard from './NoteCard.astro';
-import PhoneMenu from './PhoneMenu.astro';
+import PhoneApp from './PhoneApp.astro';
 import TicketCard from './TicketCard.astro';
 export interface Props { p: 'doret' | 'medicta' | 'menu'; on?: boolean; }
 const { p, on = false } = Astro.props;
@@ -54,7 +54,7 @@ const S = {
   {p === 'menu' && (
     <>
       <div class="fl fl-ticket"><TicketCard /></div>
-      <div class="fl fl-phone"><PhoneMenu /></div>
+      <div class="fl fl-phone"><PhoneApp /></div>
     </>
   )}
 </div>
