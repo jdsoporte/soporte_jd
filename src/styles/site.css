@@ -76,7 +76,7 @@ section{padding:112px 0}
 .mg b{font:800 16px var(--fd);color:var(--navy)}
 .mg span{font-size:13.5px;color:var(--mut);line-height:1.45}
 .mg em{font:700 12px var(--fd);font-style:normal;color:var(--c);margin-top:6px;display:flex;align-items:center;gap:6px}
-.progress{position:absolute;left:18px;right:18px;bottom:0;height:2px;border-radius:2px;overflow:hidden}
+.progress{position:absolute;left:20px;right:20px;bottom:3px;height:4px;border-radius:4px;overflow:hidden;background:rgba(11,29,69,.1)}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ffc46b);transform-origin:0 50%;transform:scaleX(var(--sp,0))}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:0;background:var(--bg);cursor:pointer;position:relative}
 .burger span{position:absolute;left:13px;right:13px;height:2px;background:var(--navy);border-radius:2px;transition:transform .3s var(--ease),top .3s var(--ease)}
@@ -324,6 +324,10 @@ footer{background:#040d22;color:#8da0c8;padding:80px 0 32px;font-size:15px}
 .wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .3s var(--ease)}
 .wa:hover{transform:scale(1.08)}
 body:has(.buybar) .wa{bottom:92px}
+.totop{position:fixed;right:27px;bottom:90px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(11,29,69,.14);background:#fff;color:var(--navy);display:grid;place-items:center;font-size:20px;padding:0;cursor:pointer;box-shadow:0 10px 26px rgba(6,19,46,.3);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s var(--ease),visibility 0s .3s,background .2s,color .2s}
+.totop.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.totop:hover{background:var(--navy);color:#fff}
+body:has(.buybar) .totop{bottom:162px}
 
 /* ---------- Páginas de producto ---------- */
 .phero{position:relative;background:var(--ink);color:#fff;padding:150px 0 120px;isolation:isolate;overflow-x:clip}

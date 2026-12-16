@@ -112,6 +112,18 @@ const todos = [negocio, ...schemas];
   </main>
   <Footer />
   <a class="wa" href="https://wa.me/573016537553?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20necesito%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><Icon name="chat" /></a>
+  <button class="totop" type="button" aria-label="Volver arriba" title="Volver arriba"><Icon name="up" /></button>
+  <script>
+    const up = document.querySelector<HTMLButtonElement>('.totop');
+    if (up) {
+      const reduceUp = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let pend = false;
+      const syncUp = () => { pend = false; up.classList.toggle('on', document.documentElement.scrollTop > 600); };
+      addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(syncUp); } }, { passive: true });
+      syncUp();
+      up.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduceUp ? 'auto' : 'smooth' }); up.blur(); });
+    }
+  </script>
   <script>
     import '../scripts/fx';
   </script>
