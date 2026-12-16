@@ -1,0 +1,143 @@
+---
+// Grabadores DVR, NVR y XVR: ilustración esquemática de la parte trasera, qué es cada uno, tabla comparativa y selector.
+import Icon from '../Icon.astro';
+import { glifos } from '../../data/camaras';
+import { wa } from '../../data/seg';
+
+// Piezas del dibujo (viewBox 460 x 300). Son ilustraciones esquemáticas, no fotos de un modelo.
+const cam = (y: number, g: string) => `<g class="r-cam" transform="translate(16 ${y}) scale(.86)">${glifos[g]}</g>`;
+const bnc = (y: number, on: boolean) => `<g class="r-port${on ? ' on' : ''}"><rect class="r-plug" x="241" y="${y - 7}" width="16" height="14" rx="3"/><circle class="r-bnc" cx="268" cy="${y}" r="11"/><circle class="r-pin" cx="268" cy="${y}" r="4"/></g>`;
+const rj = (cx: number, y: number, on: boolean) => `<g class="r-port${on ? ' on' : ''}"><rect class="r-rj" x="${cx - 17}" y="${y - 13}" width="34" height="26" rx="3"/><path class="r-rjp" d="M${cx - 10} ${y + 2}v9m5-9v9m5-9v9m5-9v9m5-9v9m5-9v9"/></g>`;
+const plugRj = (y: number) => `<rect class="r-plug" x="237" y="${y - 7}" width="16" height="14" rx="3"/>`;
+const hdmi = (cx: number, y: number) => `<path class="r-hdmi" d="M${cx - 20} ${y - 8}h40l-5 16h-30z"/>`;
+const jack = (cx: number, y: number) => `<circle class="r-pwr" cx="${cx}" cy="${y}" r="10"/><circle class="r-pin" cx="${cx}" cy="${y}" r="3.5"/>`;
+const lb = (x: number, y: number, t: string, c = '', a = 'middle') => `<text class="r-lb ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const panel = (t: string) => `<rect class="r-panel" x="236" y="22" width="208" height="256" rx="16"/><text class="r-title" x="340" y="48" text-anchor="middle">${t} · PARTE TRASERA</text>`;
+
+const dvrSvg = [
+  panel('DVR'), lb(268, 72, 'BNC'),
+  bnc(90, true), bnc(126, true), bnc(162, false), bnc(198, false),
+  rj(372, 90, false), lb(372, 116, 'LAN'), hdmi(372, 152), lb(372, 178, 'HDMI'), jack(372, 214), lb(372, 240, 'Energía'),
+  cam(36, 'domo'), cam(156, 'bala'), lb(8, 22, 'cámaras analógicas HD', 'dim', 'start'),
+  '<path class="r-cab" d="M68 64C150 64 190 90 241 90"/><path class="r-cab" d="M68 184C150 184 190 126 241 126"/>',
+  lb(150, 50, 'coaxial (BNC)'),
+  '<g class="r-src"><rect x="16" y="102" width="84" height="42" rx="10"/><text x="58" y="128" text-anchor="middle">Fuente</text></g><path class="r-pw" d="M58 102V94M58 144V154"/>',
+  lb(162, 118, 'energía aparte', 'amber'),
+].join('');
+
+const nvrSvg = [
+  panel('NVR'), lb(268, 72, 'PoE'),
+  rj(268, 90, true), rj(268, 126, true), rj(268, 162, false), rj(268, 198, false),
+  plugRj(90), plugRj(126),
+  rj(372, 90, false), lb(372, 116, 'LAN'), hdmi(372, 152), lb(372, 178, 'HDMI'), jack(372, 214), lb(372, 240, 'Energía'),
+  cam(36, 'domo'), cam(156, 'bala'), lb(8, 22, 'cámaras IP', 'dim', 'start'),
+  '<path class="r-cab net" d="M68 64C150 64 190 90 237 90"/><path class="r-cab net" d="M68 184C150 184 190 126 237 126"/>',
+  lb(150, 50, 'imagen + energía', 'cyan'),
+].join('');
+
+const xvrSvg = [
+  panel('XVR'), lb(268, 72, 'BNC'),
+  bnc(90, true), bnc(126, false), bnc(158, false),
+  rj(268, 196, true), plugRj(196), lb(268, 222, 'LAN'),
+  hdmi(372, 100), lb(372, 126, 'HDMI'), jack(372, 170), lb(372, 196, 'Energía'),
+  cam(36, 'domo'), cam(156, 'bala'),
+  '<path class="r-cab" d="M68 64C150 64 190 90 241 90"/>',
+  lb(150, 50, 'coaxial (BNC)'),
+  '<g class="r-src"><rect x="16" y="102" width="84" height="38" rx="10"/><text x="58" y="126" text-anchor="middle">Fuente</text></g><path class="r-pw" d="M58 102V94"/>',
+  '<path class="r-cab net" d="M68 184H112"/><g class="r-sw"><rect x="112" y="170" width="100" height="40" rx="10"/><text x="162" y="194" text-anchor="middle">Switch PoE</text></g><path class="r-cab net" d="M212 190C228 190 226 196 237 196"/>',
+  lb(90, 228, 'cámara IP', 'cyan'), lb(8, 22, 'cámara analógica HD', 'dim', 'start'),
+].join('');
+
+const grabadores = [
+  {
+    id: 'dvr', n: 'DVR', full: 'Grabador de video digital', svg: dvrSvg,
+    aria: 'Ilustración: dos cámaras analógicas conectadas por cable coaxial a las entradas BNC de un DVR; una fuente de poder aparte les da energía.',
+    cap: 'Dos cables por cámara: uno de video (coaxial) y otro de energía.',
+    que: 'Recibe por cable coaxial (conector BNC) la imagen de cámaras analógicas de alta definición, como Turbo HD en Hikvision o HDCVI en Dahua, y la graba en el disco.',
+    mejor: 'Es la opción más económica y sencilla. Aprovecha el cableado coaxial que ya existe: muchos sistemas se renuevan cambiando solo las cámaras y el grabador.',
+    cuidado: 'Cada cámara suele necesitar su propia alimentación, aparte del cable de video. Tiene menos analítica inteligente que un sistema IP.',
+  },
+  {
+    id: 'nvr', n: 'NVR', full: 'Grabador de video en red', svg: nvrSvg,
+    aria: 'Ilustración: dos cámaras IP conectadas por un cable de red a los puertos PoE de un NVR, que lleva imagen y energía por el mismo cable.',
+    cap: 'Un solo cable de red por cámara lleva la imagen y la energía (PoE).',
+    que: 'Graba cámaras IP que se conectan por la red. La imagen ya llega procesada y comprimida desde la cámara; el NVR la guarda y la administra.',
+    mejor: 'Un solo cable de red lleva imagen y energía (PoE) si el NVR o el switch tienen PoE. Da mejor calidad de imagen y más funciones: analítica con inteligencia artificial (personas, vehículos y, según la cámara, rostros y placas) y audio.',
+    cuidado: 'Necesita una red ordenada, con cableado estructurado y un switch PoE con potencia suficiente, y cámaras IP compatibles con el NVR. Las cámaras IP suelen costar más que las analógicas.',
+  },
+  {
+    id: 'xvr', n: 'XVR', full: 'Grabador híbrido', svg: xvrSvg,
+    aria: 'Ilustración: una cámara analógica conectada por coaxial a una entrada BNC y una cámara IP conectada por un switch PoE al puerto de red de un XVR.',
+    cap: 'Acepta cámaras analógicas por coaxial y, según el modelo, cámaras IP por la red.',
+    que: 'Es un grabador híbrido: acepta cámaras analógicas de alta definición por coaxial y, según el modelo, también cámaras IP por la red. Está pensado para modernizar un sistema que ya tienes.',
+    mejor: 'Aprovechas el cableado coaxial existente y puedes sumar cámaras IP donde haga falta, sin cambiar de grabador. También sirve para un sistema nuevo con cámaras analógicas.',
+    cuidado: 'Los canales y la resolución máxima dependen del modelo: se revisa la ficha técnica (cuántos canales analógicos y cuántos IP). Las cámaras analógicas siguen necesitando su alimentación.',
+  },
+];
+
+const filas = [
+  { t: 'Cámaras que acepta', v: ['Analógicas de alta definición (Turbo HD, HDCVI)', 'Cámaras IP', 'Analógicas de alta definición y, según el modelo, IP'] },
+  { t: 'Cable de la cámara', v: ['Coaxial con conectores BNC', 'Cable de red (UTP)', 'Coaxial BNC y cable de red'] },
+  { t: 'Energía de la cámara', v: ['Fuente aparte, además del cable de video', 'Por el mismo cable de red con PoE', 'Fuente aparte las analógicas; PoE las IP'] },
+  { t: 'Analítica inteligente', v: ['Limitada, según el modelo', 'Amplia, según la cámara y el NVR: personas, vehículos y, en algunos modelos, rostros y placas', 'Depende del modelo y de la cámara'] },
+  { t: 'Mejor para', v: ['Renovar o ampliar con poco presupuesto donde ya hay cable coaxial', 'Sistemas nuevos y proyectos con reconocimiento de placas o rostros', 'Modernizar un sistema existente sin romper paredes'] },
+];
+
+const opciones = [
+  { r: 'nvr', t: 'Voy a instalar un sistema nuevo', caso: 'sistema nuevo', m: 'NVR con cámaras IP y PoE: un solo cable por cámara, mejor imagen y más funciones. Es lo que recomendamos para un sistema nuevo.' },
+  { r: 'nvr', t: 'Quiero reconocer placas o rostros', caso: 'reconocimiento de placas o rostros', m: 'NVR con cámaras IP con analítica. El reconocimiento de placas y de rostros depende del modelo de cámara y de grabador; lo definimos según el caso.' },
+  { r: 'dvr', t: 'Ya tengo cable coaxial y cámaras analógicas', caso: 'ya tengo cable coaxial y cámaras analógicas', m: 'DVR: aprovechas el cable y las cámaras que ya tienes. Si más adelante quieres sumar cámaras IP, un XVR deja esa puerta abierta.' },
+  { r: 'xvr', t: 'Tengo coaxial y quiero sumar cámaras IP', caso: 'tengo coaxial y quiero sumar cámaras IP', m: 'XVR: mantienes el cable coaxial y las cámaras analógicas y agregas cámaras IP donde haga falta. Revisamos cuántos canales analógicos e IP acepta el modelo.' },
+];
+const R = (r: string) => r.toUpperCase();
+const msgWa = (o: { r: string; caso: string }) => wa(`Hola, quiero cotizar un sistema de cámaras con ${R(o.r)}. Mi caso: ${o.caso}.`);
+---
+<div class="sg-block reveal sg-recb" id="grabadores">
+  <h3>El grabador, el cerebro del sistema</h3>
+  <p class="sg-sub">Recibe la imagen de todas las cámaras, la guarda en el disco duro y te la muestra en vivo y en el celular. Hay tres tipos y la diferencia está en las cámaras que aceptan y en cómo llegan los cables. Elige uno para ver su parte trasera y para qué sirve.</p>
+
+  <div data-tabs>
+    <div class="sg-tabs" role="tablist" aria-label="Tipos de grabador">
+      {grabadores.map((g, i) => <button type="button" role="tab" data-tab={g.id} aria-selected={i === 0 ? 'true' : 'false'}>{g.n}</button>)}
+    </div>
+    {grabadores.map((g, i) => (
+      <div class="sg-panel rec" role="tabpanel" data-panel={g.id} hidden={i !== 0}>
+        <figure class="rec-fig">
+          <div class="sg-stage"><div class="sg-pan wide"><svg class="rec-svg" viewBox="0 0 460 300" role="img" aria-label={g.aria} set:html={g.svg} /></div></div>
+          <figcaption>{g.cap} <span>Ilustración esquemática, no es la foto de un modelo.</span></figcaption>
+        </figure>
+        <div class="rec-txt">
+          <h4>{g.n} <small>{g.full}</small></h4>
+          <dl class="plc-dl">
+            <div><dt>Qué es</dt><dd>{g.que}</dd></div>
+            <div class="good"><dt>Lo mejor</dt><dd>{g.mejor}</dd></div>
+            <div class="no"><dt>Ten en cuenta</dt><dd>{g.cuidado}</dd></div>
+          </dl>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="sg-tw" tabindex="0" role="region" aria-label="Comparación de DVR, NVR y XVR">
+    <table class="sg-tbl sg-cmp" role="table">
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="sr">Característica</span></th>{grabadores.map(g => <th scope="col" role="columnheader">{g.n}</th>)}</tr></thead>
+      <tbody role="rowgroup">
+        {filas.map(f => <tr role="row"><th scope="row" role="rowheader">{f.t}</th>{f.v.map((v, j) => <td role="cell" data-g={grabadores[j].n}>{v}</td>)}</tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sg-ch" data-choose>
+    <h4>¿Cuál me conviene?</h4>
+    <div class="sg-ch-opts" role="radiogroup" aria-label="Tu situación">
+      {opciones.map((o, i) => <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-r={o.r} data-caso={o.caso} data-m={o.m}>{o.t}</button>)}
+    </div>
+    <div class="sg-status sg-ch-out" data-k="ok" aria-live="polite">
+      <b data-ct>Te conviene un {R(opciones[0].r)}</b><span data-cm>{opciones[0].m}</span>
+    </div>
+    <div class="acts">
+      <a class="btn o sm" data-send href={msgWa(opciones[0])} target="_blank" rel="noopener noreferrer"><Icon name="chat" /><span data-cb>Cotizar con {R(opciones[0].r)}</span></a>
+      <a class="btn l sm" href="#calculadora"><Icon name="disk" />Calcular el disco que necesita</a>
+    </div>
+  </div>
+</div>

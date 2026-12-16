@@ -7,16 +7,22 @@ import EscenaPuerta from '../components/seg/EscenaPuerta.astro';
 import EscenaCantonera from '../components/seg/EscenaCantonera.astro';
 import EscenaAlarma from '../components/seg/EscenaAlarma.astro';
 import EscenaTel from '../components/seg/EscenaTel.astro';
+import EscenaCfg from '../components/seg/EscenaCfg.astro';
+import Ubicacion from '../components/seg/Ubicacion.astro';
+import Grabador from '../components/seg/Grabador.astro';
+import { glifos, tipos } from '../data/camaras';
 import { SITE, URL_SEG, wa, municipios, servicios, faqs, items, casos } from '../data/seg';
 import '../styles/seg.css';
 
 const title = 'Seguridad electrónica en Montería y Córdoba | Soporte JD';
-const description = 'Cámaras Hikvision, Dahua y EZVIZ, cableado estructurado, videoporteros, cantoneras, alarmas, plantas telefónicas y telefonía IP en Montería y todo Córdoba.';
+const description = 'Cámaras Hikvision, Dahua y EZVIZ, antivandálicas, cableado, videoporteros, alarmas, telefonía IP y call center con Issabel en Montería y todo Córdoba.';
 const keywords = [
   'seguridad electrónica Montería', 'cámaras de seguridad Montería', 'instalación de cámaras Montería', 'cámaras Hikvision Montería', 'cámaras Dahua Montería',
   'cámaras EZVIZ Montería', 'cableado estructurado Montería', 'videoporteros Montería', 'cantoneras eléctricas Montería', 'control de acceso Montería',
   'alarmas Montería', 'alarmas inalámbricas Montería', 'alarmas alámbricas Montería', 'planta telefónica Montería', 'telefonía IP Montería',
-  'seguridad electrónica Córdoba', 'cámaras de seguridad Córdoba', 'cableado estructurado Córdoba', 'telefonía IP Córdoba', 'Soporte JD',
+  'cámaras antivandálicas Montería', 'cámaras domo Montería', 'reconocimiento de placas Montería', 'reconocimiento facial Montería', 'DVR NVR XVR Montería',
+  'call center Montería', 'troncal SIP Montería', 'Issabel Montería', 'central telefónica Montería', 'PBX Montería',
+  'seguridad electrónica Córdoba', 'cámaras de seguridad Córdoba', 'cableado estructurado Córdoba', 'telefonía IP Córdoba', 'call center Córdoba', 'Soporte JD',
 ].join(', ');
 
 const area = [
@@ -45,7 +51,7 @@ const schemas = [
   {
     '@context': 'https://schema.org', '@type': 'Service', '@id': `${URL_SEG}#servicio`, name: 'Seguridad electrónica y redes en Montería y Córdoba',
     serviceType: 'Seguridad electrónica, cableado estructurado y telefonía', provider: prov, areaServed: areaCompleta, url: URL_SEG,
-    description: 'Instalación y reparación de cámaras de seguridad Hikvision, Dahua y EZVIZ, cableado estructurado, videoporteros, cantoneras eléctricas, alarmas alámbricas e inalámbricas, plantas telefónicas y telefonía IP.',
+    description: 'Instalación y reparación de cámaras de seguridad Hikvision, Dahua y EZVIZ (incluidas antivandálicas), cableado estructurado, videoporteros, cantoneras eléctricas, alarmas alámbricas e inalámbricas, plantas telefónicas, telefonía IP y call center con Issabel.',
     hasOfferCatalog: {
       '@type': 'OfferCatalog', name: 'Servicios de seguridad electrónica y redes',
       itemListElement: servicios.map(s => ({ '@type': 'Offer', itemOffered: { '@id': `${URL_SEG}#${s.id}` } })),
@@ -58,22 +64,6 @@ const schemas = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 
-// Glifos de los tipos de cámara (viewBox 64)
-const glifos: Record<string, string> = {
-  domo: '<path d="M8 46h48"/><path d="M16 46a16 16 0 0 1 32 0"/><circle cx="32" cy="41" r="5"/><circle cx="32" cy="41" r="1.6"/><path d="M32 22v-6"/>',
-  bala: '<path d="M10 12v40"/><path d="M10 28h11"/><rect x="21" y="22" width="30" height="15" rx="5"/><path d="M19 19h27"/><circle cx="51" cy="29.5" r="3"/>',
-  ptz: '<path d="M32 10v8"/><path d="M18 42a14 14 0 0 1 28 0"/><path d="M16 42h32"/><circle cx="32" cy="37" r="4"/><path d="M8 54c12 6 36 6 48 0"/><path d="M8 54l1-6M8 54l6 1M56 54l-1-6M56 54l-6 1"/>',
-  pez: '<circle cx="32" cy="32" r="21"/><circle cx="32" cy="32" r="12"/><circle cx="32" cy="32" r="4"/><path d="M13 22c10 6 28 6 38 0"/><path d="M13 42c10-6 28-6 38 0"/>',
-  wifi: '<rect x="13" y="36" width="38" height="16" rx="7"/><circle cx="32" cy="44" r="4"/><path d="M32 36v-5"/><path d="M22 24a14 14 0 0 1 20 0"/><path d="M26 28a8 8 0 0 1 12 0"/>',
-};
-const tipos = [
-  { id: 'domo', n: 'Domo', g: 'domo', d: 'Discreta: no se nota hacia dónde apunta. Se instala en techos y aleros, en interiores y exteriores.' },
-  { id: 'bala', n: 'Bala', g: 'bala', d: 'Forma alargada y buen alcance. Muy común en fachadas, patios y parqueaderos.' },
-  { id: 'ptz', n: 'PTZ', g: 'ptz', d: 'Gira, se inclina y acerca la imagen (pan, tilt y zoom) y se controla desde el grabador o la aplicación. Cubre áreas amplias con una sola cámara.' },
-  { id: 'pez', n: 'Ojo de pez', g: 'pez', d: 'Lente panorámico que ve todo un espacio con una sola cámara. La aplicación endereza la imagen para que se vea natural.' },
-  { id: 'wifi', n: 'WiFi', g: 'wifi', d: 'Se conecta a tu red inalámbrica y se maneja desde la aplicación. Práctica para casas y negocios pequeños; necesita corriente eléctrica cerca.' },
-];
-
 const masCards = [
   { icon: 'wifi', t: 'Redes WiFi', d: 'Cobertura estable en casas, locales y oficinas, conectada al cableado estructurado.' },
   { icon: 'bolt', t: 'UPS y respaldo de energía', d: 'Mantenimiento y reparación de UPS, con revisión y cambio de baterías, para que el rack y los grabadores sigan encendidos.' },
@@ -83,6 +73,111 @@ const masCards = [
   { icon: 'code', t: 'Software a la medida', d: 'Doret, Medicta, Mi Menú Digital o un sistema hecho para tu proceso, del mismo equipo que instala la red.', href: '/' },
 ];
 const caso0 = casos[0];
+
+// Call center con Issabel: pasos del recorrido y fichas de configuración.
+// Los valores son ejemplos con datos ficticios (el dominio .example no existe); los datos reales los entrega el proveedor.
+type Fila = [string, string | [string, string][]];
+const pasos: { t: string; s: string; ruta?: string; filas: Fila[] }[] = [
+  {
+    t: 'Troncal SIP', s: 'Conecta la central con tu proveedor de telefonía por Internet. Con los datos del proveedor se crea una vez y queda registrada.',
+    ruta: 'PBX → PBX Configuration → Trunks',
+    filas: [
+      ['Nombre', 'proveedor-principal'],
+      ['Servidor del proveedor', 'sip.proveedor.example'],
+      ['Puerto', '5060 por UDP es lo habitual; con TLS, 5061. Tu proveedor indica el suyo'],
+      ['Autenticación', 'Registro con usuario y clave, o autorización por IP, según el proveedor'],
+      ['Llamadas simultáneas', 'Las que incluya tu contrato (por ejemplo, 10)'],
+      ['Códecs', 'G.711 (a-law o u-law, según el proveedor); G.729 si el proveedor y la central lo soportan'],
+      ['Al terminar', 'Se comprueba que la troncal quede registrada y se hacen llamadas de prueba de entrada y de salida'],
+    ],
+  },
+  {
+    t: 'Ruta entrante', s: 'Por cada número que contratas se crea una ruta que dice a dónde va la llamada que entra.',
+    ruta: 'PBX → PBX Configuration → Inbound Routes',
+    filas: [
+      ['Número (DID)', 'El número que marca el cliente, solo con dígitos (por ejemplo, 6000000000)'],
+      ['Una ruta por número', 'Cada línea o número que contratas tiene su propia ruta'],
+      ['Destino', 'Una extensión, un grupo de timbrado, un menú de voz, una cola, el buzón de voz o una condición de horario'],
+      ['Lo que configuramos', 'La ruta envía la llamada a la condición de horario, para que dentro y fuera del horario tengan destinos distintos'],
+    ],
+  },
+  {
+    t: 'Horario', s: 'La central revisa la hora: dentro del horario de atención la llamada va al menú de voz; fuera de horario, a un mensaje y al buzón.',
+    filas: [
+      ['Horario de atención (ejemplo)', 'Lunes a viernes de 8:00 a 18:00 y sábados de 8:00 a 12:00'],
+      ['Festivos', 'Un grupo de fechas aparte, que se atiende como fuera de horario'],
+      ['Dentro de horario', 'Menú de voz'],
+      ['Fuera de horario', 'Mensaje con el horario de atención, buzón de voz y aviso por correo'],
+    ],
+  },
+  {
+    t: 'Menú de voz', s: 'El cliente escucha el saludo y marca una opción: 1 ventas, 2 soporte, 0 operador.',
+    filas: [
+      ['Saludo', 'Una grabación con el nombre de tu empresa, por ejemplo: «Bienvenido. Esta llamada puede ser grabada.»'],
+      ['Opciones (ejemplo)', '1 Ventas, 2 Soporte, 0 Operador'],
+      ['Destino de cada opción', 'Una cola, una extensión, un grupo de timbrado u otro menú'],
+      ['Si no marca nada o se equivoca', 'Repite el menú y después pasa al operador'],
+    ],
+  },
+  {
+    t: 'Cola y agentes', s: 'La llamada espera en la cola con música y la central la timbra a los agentes según la estrategia que elijas.',
+    filas: [
+      ['Cola (ejemplo)', 'Soporte, con música en espera y, si quieres, aviso de la posición en la fila'],
+      ['Quién atiende', 'Agentes fijos, o agentes dinámicos que inician y cierran sesión desde su teléfono'],
+      ['Estrategia de timbrado', [
+        ['ringall', 'suenan todos a la vez (la predeterminada)'],
+        ['leastrecent', 'el agente que lleva más tiempo sin atender'],
+        ['fewestcalls', 'el que ha atendido menos llamadas'],
+        ['random', 'uno al azar'],
+        ['rrmemory', 'en rotación, recordando por dónde iba'],
+        ['linear', 'en un orden fijo'],
+      ]],
+      ['Si nadie contesta', 'Pasado el tiempo máximo de espera, la llamada se desvía al buzón, a otra cola o a una extensión'],
+    ],
+  },
+  {
+    t: 'Llamadas salientes', s: 'Los agentes marcan hacia afuera por la misma troncal, con rutas según el destino y una segunda troncal de respaldo.',
+    filas: [
+      ['Rutas de salida', 'Se definen por patrón de marcación: por ejemplo celulares (un 3 y nueve dígitos más), fijos y larga distancia'],
+      ['Número que ve quien recibe', 'El número de la empresa, según lo permita el proveedor'],
+      ['Respaldo', 'Si la primera troncal falla, la llamada sale por una segunda troncal'],
+      ['Control de gasto y fraude', 'Se bloquean los destinos que no usas, como los internacionales, y se limita qué extensiones pueden llamar a dónde'],
+    ],
+  },
+  {
+    t: 'Grabación y reportes', s: 'Las llamadas se graban en tu servidor y quedan en un registro con el que se arman los reportes.',
+    filas: [
+      ['Grabación', 'De todas las llamadas o solo de algunas (por extensión, cola o ruta). Se guardan en el disco del servidor'],
+      ['Registro de llamadas', 'Fecha, hora, origen, destino, duración y resultado de cada llamada'],
+      ['Reportes', 'Llamadas atendidas y perdidas, tiempos de espera y actividad por agente, según el módulo instalado'],
+      ['Conservación', 'Tú decides cuánto tiempo se guardan las grabaciones y quién puede escucharlas; se calcula el disco necesario'],
+    ],
+  },
+];
+const ventajas = [
+  { icon: 'server', t: 'Tus llamadas y grabaciones, en tu servidor', d: 'La central, los audios y el registro de llamadas quedan en un equipo de tu empresa, bajo tu control, sin depender de que un tercero los guarde.' },
+  { icon: 'wallet', t: 'Sin licencia por cada extensión', d: 'Issabel PBX, que corre sobre Asterisk, es de código abierto: sumar extensiones no cobra licencia por puesto. Algunos módulos adicionales, como los de contact center, pueden tener licencia propia: se define al cotizar.' },
+  { icon: 'network', t: 'Llamadas internas que no dependen de Internet', d: 'Entre extensiones de la misma red las llamadas siguen funcionando aunque se caiga el Internet. Las llamadas externas sí dependen del enlace y de la troncal, por eso se puede agregar un respaldo.' },
+  { icon: 'sliders', t: 'Se adapta a tu proceso', d: 'Menús de voz, horarios, colas y reglas hechas a la medida de tu operación. Si necesitas conectarlo con otro sistema, lo evaluamos como desarrollo a la medida.' },
+  { icon: 'chart', t: 'Supervisión y reportes', d: 'Registro de cada llamada, grabaciones y reportes de llamadas atendidas y perdidas, para medir la atención y capacitar a tu equipo.' },
+  { icon: 'users', t: 'Crece contigo', d: 'Agregar extensiones, agentes o colas es configuración, no una compra nueva por puesto. El límite lo marcan la capacidad del servidor y de tu red.' },
+];
+const estable = [
+  { t: 'Servidor dedicado y dimensionado', d: 'Un equipo solo para la central, con capacidad para las llamadas simultáneas y las grabaciones que esperas.' },
+  { t: 'Energía respaldada', d: 'UPS para el servidor, el switch y el router, para que una falla de luz no corte las llamadas ni dañe los discos.' },
+  { t: 'Red preparada para la voz', d: 'Cableado estructurado, switch PoE para los teléfonos IP y una red de voz priorizada (VLAN y QoS), para que la voz no compita con la descarga de archivos.' },
+  { t: 'Seguridad', d: 'Firewall, claves fuertes, bloqueo de intentos fallidos y restricciones de marcación contra intrusos y fraude. Issabel cuenta con módulos de seguridad como firewall y port knocking.' },
+  { t: 'Copias de seguridad', d: 'Respaldo programado de la configuración y de las grabaciones, y una prueba de que se puede restaurar.' },
+  { t: 'Respaldo de la conexión', d: 'Una segunda troncal o un segundo enlace de Internet, para que las llamadas sigan si una vía falla.' },
+  { t: 'Actualizaciones planeadas', d: 'Se hacen fuera del horario de atención y con respaldo previo.' },
+];
+const cuidado = [
+  'El servidor es tuyo: si falla, el servicio se detiene hasta repararlo. Por eso se cuidan la energía, los respaldos y un plan de recuperación.',
+  'Un servidor de telefonía expuesto a Internet recibe intentos de ataque y de fraude: la seguridad no es opcional.',
+  'Las llamadas externas dependen de tu Internet y de tu proveedor de troncal.',
+  'Las funciones avanzadas de contact center, como la consola del agente o las campañas de llamadas, pueden requerir módulos adicionales, algunos con licencia. Se define al cotizar.',
+  'No prometemos porcentajes de disponibilidad: dependen del servidor, la red y los proveedores.',
+];
 ---
 <Layout title={title} description={description} keywords={keywords} image={`${SITE}/img/camaras-3.jpg`} schemas={schemas}>
 
@@ -94,12 +189,12 @@ const caso0 = casos[0];
       <div class="crumbs"><a href="/">Soporte JD</a><span>/</span><span>Seguridad electrónica</span></div>
       <span class="pbadge"><i><Icon name="shield" /></i>Seguridad electrónica y redes</span>
       <h1>Seguridad electrónica, cableado y telefonía en <em>Montería y todo Córdoba</em>.</h1>
-      <p class="sub">Cámaras Hikvision, Dahua y EZVIZ, cableado estructurado, videoporteros, cantoneras, alarmas, plantas telefónicas y telefonía IP. Lo diseñamos, lo instalamos y lo dejamos funcionando como un solo sistema.</p>
+      <p class="sub">Cámaras Hikvision, Dahua y EZVIZ, cableado estructurado, videoporteros, cantoneras, alarmas, plantas telefónicas, telefonía IP y call center. Lo diseñamos, lo instalamos y lo dejamos funcionando como un solo sistema.</p>
       <div class="cta">
         <a class="btn o" href={wa('Hola, quiero cotizar seguridad electrónica')} target="_blank" rel="noopener noreferrer"><Icon name="chat" />Cotizar por WhatsApp</a>
         <a class="btn w" href="#cotizar"><Icon name="sliders" />Armar mi solución</a>
       </div>
-      <div class="pill-row"><span>Hikvision</span><span>Dahua</span><span>EZVIZ</span><span>Cableado estructurado</span><span>Alarmas</span><span>Telefonía IP</span></div>
+      <div class="pill-row"><span>Hikvision</span><span>Dahua</span><span>EZVIZ</span><span>Cableado estructurado</span><span>Alarmas</span><span>Telefonía IP</span><span>Call center</span></div>
       <p class="sg-where"><Icon name="pin" />Montería y los 30 municipios de Córdoba</p>
     </div>
     <PlanoSeg />
@@ -116,6 +211,7 @@ const caso0 = casos[0];
     <a href="#cantoneras">Cantoneras</a>
     <a href="#alarmas">Alarmas</a>
     <a href="#telefonia">Telefonía</a>
+    <a href="#call-center">Call center</a>
     <a href="#mas">Y más</a>
     <a href="#cotizar">Cotizar</a>
     <a href="#cobertura">Cobertura</a>
@@ -206,22 +302,21 @@ const caso0 = casos[0];
       {tipos.map((t, i) => (
         <div class="sg-panel sg-tipo" role="tabpanel" data-panel={t.id} hidden={i !== 0}>
           <svg class="sg-glifo" viewBox="0 0 64 64" aria-hidden="true" set:html={glifos[t.g]} />
-          <div><h4>Cámara {t.n === 'WiFi' || t.n === 'PTZ' ? t.n : t.n.toLowerCase()}</h4><p>{t.d}</p></div>
+          <div>
+            <h4>Cámara {t.n === 'WiFi' || t.n === 'PTZ' ? t.n : t.n.toLowerCase()}</h4>
+            <p>{t.d}</p>
+            {t.pts && <ul class="chk">{t.pts.map(p => <li><Icon name="check" />{p}</li>)}</ul>}
+            <p class="sg-ideal"><b>Ideal para:</b> {t.ideal}</p>
+          </div>
         </div>
       ))}
     </div>
 
-    <div class="sg-block reveal">
-      <h3>El grabador, el cerebro del sistema</h3>
-      <div class="sg-cards3">
-        <article class="sg-c"><b>DVR</b><p>Graba cámaras analógicas de alta definición (Turbo HD en Hikvision, HDCVI en Dahua). Buena opción para aprovechar el cableado que ya existe.</p></article>
-        <article class="sg-c"><b>NVR</b><p>Graba cámaras IP por la red. Con un switch PoE, un solo cable lleva imagen y energía a cada cámara.</p></article>
-        <article class="sg-c"><b>XVR</b><p>Grabador híbrido: acepta cámaras analógicas de alta definición e IP. Útil para ampliar un sistema que ya tienes.</p></article>
-      </div>
-      <p class="sg-note">Todos guardan la imagen en disco duro. Según cuántas cámaras tengas y cuántos días quieras conservar, calculamos la capacidad.</p>
-    </div>
+    <Ubicacion />
 
-    <div class="sg-calc reveal" data-calc-rec>
+    <Grabador />
+
+    <div class="sg-calc reveal" id="calculadora" data-calc-rec>
       <div class="sg-calc-h"><i><Icon name="disk" /></i><div><h3>Calculadora de grabación</h3><p>Estima cuánto disco necesitas. Es una referencia: el consumo real depende de la cámara, la escena y la configuración.</p></div></div>
       <div class="sg-fields">
         <label>Cámaras<input type="number" min="1" max="64" value="8" data-f="n" inputmode="numeric" /></label>
@@ -553,11 +648,108 @@ const caso0 = casos[0];
         <p>El sistema vive en servidores del proveedor y no necesitas un equipo en la oficina: solo teléfonos IP o aplicaciones y una buena conexión a Internet.</p>
       </div>
     </div>
+    <p class="sg-note reveal">¿Necesitas atender muchas llamadas con agentes, menú de voz y reportes? Mira cómo montamos un <a href="#call-center">call center con Issabel y troncal SIP</a> en un servidor de tu empresa.</p>
+  </div>
+</section>
+
+<!-- CALL CENTER Y TRONCAL SIP -->
+<section id="call-center" class="sec-alt">
+  <div class="wrap">
+    <div class="sg-head reveal">
+      <span class="kicker">Troncal SIP, Issabel y call center</span>
+      <h2>Tu central y tu call center en un servidor propio, con Issabel.</h2>
+      <p class="lead">Issabel es una plataforma de telefonía de código abierto, construida sobre Asterisk y con una interfaz web para administrarla. La instalamos en un servidor de tu empresa en Montería o en Córdoba, la conectamos a tu proveedor por troncal SIP y dejamos listos las llamadas entrantes, el menú de voz, las colas de agentes, las llamadas salientes y la grabación.</p>
+    </div>
+
+    <div class="sg-split reveal" data-flow="cfg">
+      <ol class="tour-steps" aria-label="Configuración de una central Issabel, paso a paso">
+        {pasos.map((p, i) => (
+          <li><button type="button" data-step={i} class={i === 0 ? 'on' : undefined}><span class="n">{i + 1}</span><span><b>{p.t}</b><small>{p.s}</small></span><i class="bar"><u></u></i></button></li>
+        ))}
+      </ol>
+      <div>
+        <div class="sg-stage">
+          <div class="sg-pan wide"><EscenaCfg /></div>
+          <button type="button" class="sg-play" data-play aria-label="Pausar la animación"><Icon name="play" /></button>
+        </div>
+        <p class="tour-cap" data-cap></p>
+        <div class="sg-ctl">
+          <div class="acts">
+            <button type="button" class="btn o sm" data-llam="open"><Icon name="phonecall" />Llamar dentro de horario</button>
+            <button type="button" class="btn l sm" data-llam="closed"><Icon name="clock" />Llamar fuera de horario</button>
+          </div>
+        </div>
+        <p class="sg-status" data-k="info" aria-live="polite"><b data-llam-t>Simulador de llamada entrante</b><span data-llam-m>Pulsa uno de los botones para ver cómo viaja una llamada por esta configuración.</span></p>
+      </div>
+    </div>
+
+    <div class="cfg-fics reveal">
+      <div class="cfg-fh"><h3>Así queda cada paso en Issabel</h3><p>Elige un paso del recorrido para ver cómo se configura. Los valores son ejemplos con datos ficticios.</p></div>
+      <div class="cfg-stack">
+        {pasos.map((p, i) => (
+          <article class={`cfg-fic${i === 0 ? ' on' : ''}`} data-fic={i}>
+            <header><span class="n">{i + 1}</span><h4>{p.t}</h4>{p.ruta && <code class="cfg-path">{p.ruta}</code>}</header>
+            <dl class="sg-kv">
+              {p.filas.map(([k, v]) => (
+                <div><dt>{k}</dt><dd>{typeof v === 'string' ? v : <ul class="sg-strat">{v.map(([a, b]) => <li><code>{a}</code> {b}</li>)}</ul>}</dd></div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+      <p class="sg-fine">Los nombres de los menús (en inglés, como aparecen en Issabel) pueden variar según la versión y el idioma. Los datos reales de la troncal los entrega tu proveedor y nunca se publican.</p>
+    </div>
+
+    <div class="sg-block reveal">
+      <h3>Ventajas de tener tu call center en tu propio servidor</h3>
+      <div class="sg-cards3">
+        {ventajas.map(v => <article class="sg-c"><i><Icon name={v.icon} /></i><b>{v.t}</b><p>{v.d}</p></article>)}
+      </div>
+    </div>
+
+    <div class="sg-cols two reveal">
+      <div class="sg-card">
+        <h3><Icon name="shield" />Estabilidad y confiabilidad: lo que se cuida</h3>
+        <p>Un call center no puede caerse en horas de atención. La estabilidad no viene de un botón: se diseña desde el servidor, la energía y la red.</p>
+        <ul class="chk">
+          {estable.map(e => <li><Icon name="check" /><span><b>{e.t}.</b> {e.d}</span></li>)}
+        </ul>
+      </div>
+      <div class="sg-card sg-warn">
+        <h3><Icon name="alert" />Ten en cuenta</h3>
+        <p>Un servidor propio da control, y también responsabilidad. Esto es lo que conviene saber antes de decidir:</p>
+        <ul class="chk">
+          {cuidado.map(c => <li><Icon name="alert" /><span>{c}</span></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="sg-calc reveal" data-calc-bw>
+      <div class="sg-calc-h"><i><Icon name="network" /></i><div><h3>¿Cuánto Internet necesitan las llamadas?</h3><p>Cada llamada simultánea usa una parte del enlace, tanto en subida como en bajada. Calcula cuánto necesitas para las llamadas externas por la troncal.</p></div></div>
+      <div class="sg-fields">
+        <label>Llamadas simultáneas por la troncal<input type="number" min="1" max="500" value="10" data-f="n" inputmode="numeric" /></label>
+        <label>Códec
+          <select data-f="cod"><option value="87.2">G.711 (calidad estándar de telefonía)</option><option value="31.2">G.729 (comprimido, usa menos)</option></select>
+        </label>
+      </div>
+      <div class="sg-out" aria-live="polite">
+        <div><span>Cada llamada, por sentido</span><b data-o="uno">87,2 kbps</b></div>
+        <div><span>Total en subida y en bajada</span><b data-o="tot">872 kbps</b></div>
+        <div><span>En megabits por segundo</span><b data-o="mb">0,87 Mbps</b></div>
+      </div>
+      <p class="sg-fine">Cálculo con paquetes de 20 milisegundos: (carga de voz + 40 bytes de cabeceras IP, UDP y RTP + 18 de Ethernet) × 8 × 50 paquetes por segundo. Es una referencia: el consumo real cambia con el tipo de enlace, el cifrado y los demás servicios que compartan la conexión.</p>
+    </div>
+
+    <div class="acts reveal" style="margin-top:36px">
+      <a class="btn p" href={wa('Hola, quiero cotizar un call center con Issabel y troncal SIP')} target="_blank" rel="noopener noreferrer">Cotizar call center <Icon name="arrow" /></a>
+      <a class="btn l" href="#cotizar">Armar mi solución</a>
+    </div>
+    <p class="sg-fine reveal">Issabel y Asterisk son marcas de sus respectivos titulares. Soporte JD instala y configura la solución; no es el fabricante del software.</p>
   </div>
 </section>
 
 <!-- Y MUCHO MÁS -->
-<section id="mas" class="sec-alt">
+<section id="mas">
   <div class="wrap">
     <div class="sg-head reveal">
       <span class="kicker">Y mucho más</span>

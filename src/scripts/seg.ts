@@ -1,6 +1,7 @@
 // Interacciones de la página de seguridad electrónica y redes.
 // Cada bloque busca sus elementos por atributos data-*; si uno no está en la página, simplemente no hace nada.
-import { WA_NUM } from '../data/seg';
+import { WA_NUM, wa } from '../data/seg';
+import { escenarios, draw, veredicto, alt, c1, niveles, anchoPx } from '../data/ubicacion';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
@@ -69,7 +70,8 @@ function stepper(root: HTMLElement, onStep: (n: number) => void, ms = 6500) {
   play?.addEventListener('click', () => { auto = !auto; elapsed = 0; sync(); });
   watch(root, v => { vis = v; });
   sync(); go(0);
-  if (reduce) return;
+  const handle = { pause: () => { auto = false; sync(); } };
+  if (reduce) return handle;
   const tick = (t: number) => {
     const dt = Math.min(t - last, 100); last = t;
     if (auto && vis && !document.hidden) {
@@ -80,6 +82,7 @@ function stepper(root: HTMLElement, onStep: (n: number) => void, ms = 6500) {
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+  return handle;
 }
 
 $$('[data-flow=cable]').forEach(root => {
@@ -108,6 +111,89 @@ $$('[data-flow=tel]').forEach(root => {
   if (!svg) return;
   const calls = ['int', 'in', 'out'];
   stepper(root, k => { svg.dataset.call = calls[k] ?? 'int'; });
+});
+
+/* ---- Call center con Issabel: configuración paso a paso y simulador de una llamada ---- */
+type Paso = { on: string[]; done: string[]; c: number[]; rec?: boolean };
+type Ev = Paso & { t: string; m: string };
+// Qué nodos y conectores se iluminan en cada paso de la configuración (los números son los data-c de EscenaCfg).
+const CFG: Paso[] = [
+  { on: ['tronc'], done: ['prov'], c: [0] },
+  { on: ['ruta'], done: ['prov', 'tronc'], c: [0, 1] },
+  { on: ['hor', 'cer'], done: ['prov', 'tronc', 'ruta'], c: [0, 1, 2, 4] },
+  { on: ['ivr'], done: ['prov', 'tronc', 'ruta', 'hor'], c: [0, 1, 2, 3] },
+  { on: ['cola', 'ag'], done: ['prov', 'tronc', 'ruta', 'hor', 'ivr'], c: [0, 1, 2, 3, 5, 6] },
+  { on: ['ag', 'tronc', 'prov'], done: [], c: [8, 0] },
+  { on: ['rec'], done: ['prov', 'tronc', 'ruta', 'hor', 'ivr', 'cola', 'ag'], c: [0, 1, 2, 3, 5, 6, 7], rec: true },
+];
+const SIM_MS = 1800;
+const RUTA = ['prov', 'tronc', 'ruta', 'hor'];
+const SIM: Record<'open' | 'closed', { ev: Ev[]; fin: [string, string, string] }> = {
+  open: {
+    ev: [
+      { on: ['prov'], done: [], c: [], t: 'Entra la llamada', m: 'Un cliente marca tu número y la llamada llega desde tu proveedor de telefonía.' },
+      { on: ['tronc'], done: ['prov'], c: [0], t: 'Llega por la troncal SIP', m: 'La troncal, registrada con tu proveedor, recibe la llamada y se la entrega a la central.' },
+      { on: ['ruta'], done: ['prov', 'tronc'], c: [0, 1], t: 'La ruta entrante la recibe', m: 'La ruta de ese número envía la llamada a la condición de horario.' },
+      { on: ['hor'], done: ['prov', 'tronc', 'ruta'], c: [0, 1, 2], t: 'La central revisa el horario', m: 'Es martes a las 10:00 a. m., dentro del horario de atención: la llamada sigue al menú de voz.' },
+      { on: ['ivr'], done: RUTA, c: [0, 1, 2, 3], t: 'Menú de voz', m: 'El cliente escucha el saludo y marca 2 para Soporte.' },
+      { on: ['cola'], done: [...RUTA, 'ivr'], c: [0, 1, 2, 3, 5], t: 'Espera en la cola', m: 'Escucha la música en espera mientras la central timbra a los agentes de Soporte.' },
+      { on: ['ag'], done: [...RUTA, 'ivr', 'cola'], c: [0, 1, 2, 3, 5, 6], rec: true, t: 'Un agente contesta', m: 'La llamada se conecta con el agente y queda grabada en el servidor.' },
+      { on: ['rec'], done: [...RUTA, 'ivr', 'cola', 'ag'], c: [0, 1, 2, 3, 5, 6, 7], t: 'Registro y reportes', m: 'Al terminar, la llamada queda en el registro con su fecha, su duración y su resultado, y suma a los reportes.' },
+    ],
+    fin: ['Llamada atendida dentro de horario', 'Entró por la troncal, pasó por el horario y el menú de voz, esperó en la cola y la atendió un agente. Quedó grabada y registrada.', 'ok'],
+  },
+  closed: {
+    ev: [
+      { on: ['prov'], done: [], c: [], t: 'Entra la llamada', m: 'Un cliente marca tu número un sábado en la noche.' },
+      { on: ['tronc'], done: ['prov'], c: [0], t: 'Llega por la troncal SIP', m: 'La troncal recibe la llamada y se la entrega a la central.' },
+      { on: ['ruta'], done: ['prov', 'tronc'], c: [0, 1], t: 'La ruta entrante la recibe', m: 'La ruta de ese número envía la llamada a la condición de horario.' },
+      { on: ['hor', 'cer'], done: ['prov', 'tronc', 'ruta'], c: [0, 1, 2, 4], t: 'La central revisa el horario', m: 'Son las 8:00 p. m. de un sábado, fuera del horario de atención: la llamada va al mensaje de cerrado.' },
+      { on: ['cer'], done: RUTA, c: [0, 1, 2, 4], t: 'Mensaje y buzón de voz', m: 'El cliente escucha el horario de atención y puede dejar un mensaje en el buzón de voz. Al equipo le llega un aviso por correo.' },
+    ],
+    fin: ['Llamada fuera de horario: mensaje y buzón', 'No llegó a los agentes: la central la desvió al mensaje de cerrado y al buzón de voz.', 'warn'],
+  },
+};
+
+$$('[data-flow=cfg]').forEach(root => {
+  const svg = $<SVGElement>('svg[data-cfg]', root);
+  if (!svg) return;
+  const pan = $('.sg-pan', root);
+  const nodes = $$<SVGElement>('[data-n]', svg), links = $$<SVGElement>('[data-c]', svg);
+  const fics = $$('[data-fic]', root.closest('section') ?? document);
+  const box = $('.sg-status', root), st = $('[data-llam-t]', root), sm = $('[data-llam-m]', root), cap = $('[data-cap]', root);
+  const idle: [string, string] = [st?.textContent ?? '', sm?.textContent ?? ''];
+  let timers: number[] = [];
+  const halt = () => { timers.forEach(t => clearTimeout(t)); timers = []; };
+  const say = (t: string, m: string, k: string) => { if (st) st.textContent = t; if (sm) sm.textContent = m; if (box) box.dataset.k = k; };
+  const paint = (p: Paso) => {
+    nodes.forEach(n => {
+      const id = n.dataset.n ?? '';
+      n.classList.toggle('on', p.on.includes(id));
+      n.classList.toggle('done', p.done.includes(id) && !p.on.includes(id));
+      n.classList.toggle('rec-on', !!p.rec && id === 'ag');
+    });
+    links.forEach(l => l.classList.toggle('on', p.c.includes(Number(l.dataset.c))));
+    follow(pan, nodes.find(n => n.dataset.n === p.on[0]) ?? null);
+  };
+  const run = stepper(root, k => {
+    halt(); say(idle[0], idle[1], 'info');
+    if (cap) cap.hidden = false;
+    paint(CFG[k]);
+    fics.forEach((f, i) => f.classList.toggle('on', i === k));
+  }, 7000);
+  $$('[data-llam]', root).forEach(b => b.addEventListener('click', () => {
+    const s = SIM[b.dataset.llam === 'closed' ? 'closed' : 'open'];
+    const n = s.ev.length;
+    halt(); run.pause();
+    if (cap) cap.hidden = true;                           // en pantallas angostas ese texto describe el paso de configuración, no la llamada
+    $$('[data-step]', root).forEach(x => { x.classList.remove('on'); x.setAttribute('aria-current', 'false'); });
+    const end = () => say(s.fin[0], s.fin[1], s.fin[2]);
+    const show = (i: number) => { paint(s.ev[i]); say(`Paso ${i + 1} de ${n}: ${s.ev[i].t}`, s.ev[i].m, 'info'); };
+    if (reduce) { paint(s.ev[n - 1]); end(); return; }
+    show(0);
+    for (let i = 1; i < n; i++) timers.push(window.setTimeout(() => show(i), i * SIM_MS));
+    timers.push(window.setTimeout(end, n * SIM_MS));
+  }));
 });
 
 /* ================= Plano del encabezado ================= */
@@ -340,6 +426,111 @@ $$('[data-calc-poe]').forEach(root => {
   };
   $$('[data-f]', root).forEach(el => { el.addEventListener('input', run); el.addEventListener('change', run); });
   run();
+});
+
+/* ================= Guía: qué cámara necesito y dónde la pongo ================= */
+$$('[data-plc]').forEach(root => {
+  $$('.plc', root).forEach(panel => {
+    const e = escenarios.find(x => x.id === panel.dataset.panel);
+    const ctl = $('[data-ctl]', panel), g = $('[data-g]', panel), svg = $('[data-svg]', panel);
+    const ver = $('.plc-ver', panel), vt = $('[data-vt]', panel), vm = $('[data-vm]', panel);
+    if (!e || !ctl || !g || !svg || !ver || !vt || !vm) return;
+    ctl.hidden = false;                                   // sin JavaScript los controles no se muestran: el dibujo queda con los valores de ejemplo
+    const rh = $<HTMLInputElement>('[data-r=h]', panel), rd = $<HTMLInputElement>('[data-r=d]', panel);
+    const vh = $('[data-v=h]', panel), vd = $('[data-v=d]', panel);
+    const pan = $('.sg-pan', panel);
+    // En pantallas angostas el dibujo se desliza de lado: al mover los controles, deja a la vista la cámara y el objetivo
+    // (si no caben los dos, el objetivo).
+    const keep = () => {
+      const t = $('.p-tgt', g), c = $('.p-cam', g);
+      if (!pan || !t || !c || pan.scrollWidth <= pan.clientWidth + 4) return;
+      const p = pan.getBoundingClientRect(), a = c.getBoundingClientRect(), b = t.getBoundingClientRect(), m = 24;
+      const fit = b.right - a.left <= p.width - 2 * m;
+      if (fit && a.left < p.left + m) pan.scrollLeft -= p.left + m - a.left;
+      else if (b.right > p.right - m) pan.scrollLeft += b.right - (p.right - m);
+      else if (!fit && b.left < p.left + m) pan.scrollLeft -= p.left + m - b.left;
+    };
+    const run = () => {
+      const h = num(rh, e.h[2]), d = rd ? num(rd, e.d[2]) : e.d[2];
+      g.innerHTML = draw(e, h, d);
+      keep();
+      const v = veredicto(e, h, d);
+      ver.dataset.k = v.k; vt.textContent = v.t; vm.textContent = v.m;
+      svg.setAttribute('aria-label', alt(e, h, d));
+      if (vh) vh.textContent = `${c1(h)} m`;
+      if (vd) vd.textContent = `${c1(d)} m`;
+      rh?.setAttribute('aria-valuetext', `${c1(h)} metros`);
+      rd?.setAttribute('aria-valuetext', `${c1(d)} metros`);
+    };
+    [rh, rd].forEach(r => r?.addEventListener('input', run));
+  });
+});
+
+/* ================= Calculadora de resolución (píxeles por metro) ================= */
+$$('[data-calc-res]').forEach(root => {
+  const f = (k: string) => $<HTMLInputElement>(`[data-f=${k}]`, root);
+  const o = (k: string) => $(`[data-o=${k}]`, root)!;
+  const lis = $$('[data-lv]', root), chips = $$('[data-w]', root);
+  const n0 = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 });
+  const ppmOf = (id: string) => niveles.find(n => n.id === id)?.ppm ?? 0;
+  const run = () => {
+    const w = clamp(num(f('w'), 8), 1, 80);
+    const px = anchoPx[String(Math.round(num(f('mp'), 4)))] ?? 2560;
+    const ppm = px / w;
+    const lv = niveles.find(n => ppm >= n.ppm);           // el nivel más alto que se alcanza
+    const ancho = (id: string) => nf.format(px / ppmOf(id));
+    o('ppm').textContent = `${n0.format(ppm)} px/m`;
+    o('lvl').textContent = lv?.t ?? 'Menos que detectar';
+    o('max').textContent = `${ancho('identificar')} m`;
+    let k = 'ok', txt = 'Alcanza para identificar a una persona, es decir, distinguirla de otra con seguridad.';
+    if (lv?.id === 'reconocer') { k = 'warn'; txt = `Alcanza para reconocer a alguien que ya conoces, pero no para identificar con seguridad a un desconocido. Para identificar, deja la zona en ${ancho('identificar')} m de ancho o menos, o sube la resolución.`; }
+    else if (lv?.id === 'observar') { k = 'warn'; txt = `Sirve para ver rasgos generales (ropa, tamaño y lo que hace), no para reconocer un rostro. Para reconocer, la zona debería medir ${ancho('reconocer')} m de ancho o menos, o necesitas más resolución.`; }
+    else if (lv?.id === 'detectar') { k = 'bad'; txt = `Solo alcanza para saber que hay una persona. Para ver rasgos generales, la zona debería medir ${ancho('observar')} m de ancho o menos, o necesitas más resolución.`; }
+    else if (!lv) { k = 'bad'; txt = `Con tan pocos píxeles por metro ni siquiera se detecta bien a una persona. Reduce el ancho de la zona (como máximo ${ancho('detectar')} m para detectar) o reparte la vigilancia en más cámaras.`; }
+    const box = o('txt');
+    box.textContent = txt; box.dataset.k = k;
+    lis.forEach(li => {
+      const p = ppmOf(li.dataset.lv ?? '');
+      li.classList.toggle('ok', ppm >= p);
+      li.classList.toggle('on', li.dataset.lv === lv?.id);
+    });
+    chips.forEach(c => c.setAttribute('aria-pressed', String(Number(c.dataset.w) === w)));
+  };
+  chips.forEach(c => c.addEventListener('click', () => { const i = f('w'); if (i) i.value = c.dataset.w ?? '8'; run(); }));
+  $$('[data-f]', root).forEach(el => { el.addEventListener('input', run); el.addEventListener('change', run); });
+  run();
+});
+
+/* ================= Calculadora de ancho de banda de las llamadas ================= */
+$$('[data-calc-bw]').forEach(root => {
+  const f = (k: string) => $(`[data-f=${k}]`, root);
+  const o = (k: string) => $(`[data-o=${k}]`, root)!;
+  const n0 = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 });
+  const n2 = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const run = () => {
+    const n = clamp(Math.round(num(f('n'), 10)), 1, 500), kbps = num(f('cod'), 87.2);
+    const tot = n * kbps;
+    o('uno').textContent = `${nf.format(kbps)} kbps`;
+    o('tot').textContent = `${n0.format(Math.round(tot))} kbps`;
+    o('mb').textContent = `${n2.format(tot / 1000)} Mbps`;
+  };
+  $$('[data-f]', root).forEach(el => { el.addEventListener('input', run); el.addEventListener('change', run); });
+  run();
+});
+
+/* ================= ¿Cuál grabador me conviene? ================= */
+$$('[data-choose]').forEach(root => {
+  const btns = $$('[data-r]', root);
+  const ct = $('[data-ct]', root), cm = $('[data-cm]', root), cb = $('[data-cb]', root);
+  const send = $<HTMLAnchorElement>('[data-send]', root);
+  if (!btns.length || !ct || !cm || !cb || !send) return;
+  radios(btns, b => {
+    const r = (b.dataset.r ?? 'nvr').toUpperCase();
+    ct.textContent = `Te conviene un ${r}`;
+    cm.textContent = b.dataset.m ?? '';
+    cb.textContent = `Cotizar con ${r}`;
+    send.href = wa(`Hola, quiero cotizar un sistema de cámaras con ${r}. Mi caso: ${b.dataset.caso ?? ''}.`);
+  });
 });
 
 /* ================= Armador de solución ================= */

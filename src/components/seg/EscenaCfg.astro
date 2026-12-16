@@ -1,0 +1,34 @@
+---
+// Recorrido de una llamada en una central Issabel: troncal SIP, ruta entrante, horario, menú de voz, cola, agentes, salientes y grabación (se anima con seg.ts).
+import { icons } from '../../data/icons';
+const nodes = [
+  { id: 'prov', x: 10, y: 150, i: 'cloud', t: 'Proveedor', s: 'Línea y números' },
+  { id: 'tronc', x: 160, y: 150, i: 'network', t: 'Troncal SIP', s: 'Registro y canales' },
+  { id: 'ruta', x: 310, y: 150, i: 'route', t: 'Ruta entrante', s: 'Número (DID)' },
+  { id: 'hor', x: 460, y: 150, i: 'clock', t: 'Horario', s: '¿Abierto?' },
+  { id: 'ivr', x: 610, y: 150, i: 'keypad', t: 'Menú de voz', s: 'Opciones (IVR)' },
+  { id: 'cola', x: 610, y: 294, i: 'users', t: 'Cola', s: 'Espera y orden' },
+  { id: 'ag', x: 460, y: 294, i: 'headset', t: 'Agentes', s: 'Extensiones' },
+  { id: 'rec', x: 310, y: 294, i: 'rec', t: 'Grabación', s: 'Y reportes' },
+  { id: 'cer', x: 460, y: 6, i: 'voicemail', t: 'Cerrado', s: 'Mensaje y buzón', alt: true },
+];
+const conns = [
+  'M130 202H160', 'M280 202H310', 'M430 202H460', 'M580 202H610', 'M520 150V110', 'M670 254V294', 'M610 346H580', 'M460 346H430',
+];
+---
+<svg class="cbl cfg" data-cfg viewBox="0 0 740 456" role="img" aria-label="Recorrido de una llamada entrante en una central Issabel: proveedor, troncal SIP, ruta entrante, condición de horario, menú de voz, cola, agentes y grabación; las llamadas salientes salen por la misma troncal">
+  {conns.map((d, i) => <path class={`cn${i === 4 ? ' alt' : ''}`} data-c={i} d={d} />)}
+  <g class="cn out" data-c="8"><path d="M520 398V424H220V258" /><path class="hd" d="M213 268L220 256L227 268" /></g>
+  <text class="cn-l out" data-c="8" x="370" y="446">Llamadas salientes</text>
+  <text class="cn-l alt" data-c="4" x="530" y="135">fuera de horario</text>
+
+  {nodes.map(n => (
+    <g class={`nd${n.alt ? ' alt' : ''}`} data-n={n.id} transform={`translate(${n.x} ${n.y})`}>
+      <rect class="nd-b" width="120" height="104" rx="18" />
+      <g class="nd-i1" transform="translate(40 14) scale(1.7)" set:html={icons[n.i]} />
+      <text class="nd-t" x="60" y="82">{n.t}</text>
+      <text class="nd-s" x="60" y="97">{n.s}</text>
+      {n.id === 'ag' && <g class="bdg" transform="translate(39 -9)"><rect width="42" height="20" rx="10" /><text x="21" y="14.5">REC</text></g>}
+    </g>
+  ))}
+</svg>

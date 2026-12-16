@@ -1,0 +1,82 @@
+---
+// Guía «¿Qué cámara necesito y dónde la pongo?» y calculadora de resolución (se mueven con seg.ts).
+import Icon from '../Icon.astro';
+import { escenarios, draw, veredicto, alt, c1, niveles } from '../../data/ubicacion';
+const num = (n: number) => String(n);
+---
+<div class="sg-block reveal sg-plcb" id="ubicacion">
+  <h3>¿Qué cámara necesito y dónde la pongo?</h3>
+  <p class="sg-sub">La mejor cámara, mal ubicada, no sirve. Elige lo que quieres lograr: te decimos qué tipo de cámara conviene y cómo instalarla. Con los controles puedes mover la altura y la distancia para ver cómo cambia el ángulo.</p>
+
+  <div data-tabs data-plc>
+    <div class="sg-tabs" role="tablist" aria-label="Qué quieres lograr">
+      {escenarios.map((e, i) => (
+        <button type="button" role="tab" data-tab={e.id} aria-selected={i === 0 ? 'true' : 'false'}><Icon name={e.icon} />{e.tab}</button>
+      ))}
+    </div>
+
+    {escenarios.map((e, i) => {
+      const v = veredicto(e, e.h[2], e.d[2]);
+      return (
+        <div class="sg-panel plc" role="tabpanel" data-panel={e.id} hidden={i !== 0}>
+          <div class="plc-fig">
+            <div class="sg-stage plc-stage">
+              <div class="sg-pan wide">
+                <svg class="plc-svg" viewBox="0 0 520 300" role="img" aria-label={alt(e, e.h[2], e.d[2])} data-svg><g data-g set:html={draw(e, e.h[2], e.d[2])} /></svg>
+              </div>
+              <p class="sg-swipe" aria-hidden="true">Desliza de lado para ver todo el dibujo</p>
+            </div>
+            <div class="plc-ctl" data-ctl hidden>
+              <label>Altura de la cámara <b data-v="h">{c1(e.h[2])} m</b>
+                <input type="range" min={num(e.h[0])} max={num(e.h[1])} step="0.1" value={num(e.h[2])} data-r="h" aria-label={`Altura de la cámara, de ${c1(e.h[0])} a ${c1(e.h[1])} metros`} />
+              </label>
+              {e.modo === 'lado' && (
+                <label>Distancia al objetivo <b data-v="d">{c1(e.d[2])} m</b>
+                  <input type="range" min={num(e.d[0])} max={num(e.d[1])} step="0.1" value={num(e.d[2])} data-r="d" aria-label={`Distancia al objetivo, de ${c1(e.d[0])} a ${c1(e.d[1])} metros`} />
+                </label>
+              )}
+            </div>
+            <p class="sg-status plc-ver" data-k={v.k} aria-live="polite"><b data-vt>{v.t}</b><span data-vm>{v.m}</span></p>
+          </div>
+          <div class="plc-txt">
+            <h4>{e.titulo}</h4>
+            <dl class="plc-dl">
+              <div><dt>Cámara recomendada</dt><dd>{e.camara}</dd></div>
+              <div><dt>Cómo instalarla</dt><dd>{e.instalar}</dd></div>
+              <div class="no"><dt>Evita</dt><dd>{e.evita}</dd></div>
+            </dl>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+  <p class="sg-fine">Las alturas y distancias son ejemplos que puedes ajustar; la cuña amarilla es ilustrativa, porque el campo de visión real depende del lente. Los límites de ángulo son valores de referencia de guías de fabricantes: cada lugar se revisa en sitio antes de instalar.</p>
+</div>
+
+<div class="sg-calc reveal" data-calc-res>
+  <div class="sg-calc-h"><i><Icon name="scanface" /></i><div><h3>¿Cuánta resolución necesito?</h3><p>Entre más ancha sea la zona que quieres ver, menos detalle recibe cada persona. Calcula cuántos píxeles por metro llegan a la zona y qué puedes hacer con ellos.</p></div></div>
+  <div class="sg-fields">
+    <label>Ancho de la zona que quieres ver (m)<small>medido donde pasa la persona o el vehículo</small>
+      <input type="number" min="1" max="80" step="0.5" value="8" data-f="w" inputmode="decimal" />
+    </label>
+    <label>Resolución de la cámara
+      <select data-f="mp"><option value="1">1 MP (720p)</option><option value="2">2 MP (1080p)</option><option value="4" selected>4 MP</option><option value="8">8 MP (4K)</option></select>
+    </label>
+  </div>
+  <div class="sg-chips2 sg-quick" role="group" aria-label="Ejemplos de ancho de la zona">
+    <button type="button" data-w="2">Mostrador (2 m)</button>
+    <button type="button" data-w="4">Entrada (4 m)</button>
+    <button type="button" data-w="8">Calle ancha (8 m)</button>
+    <button type="button" data-w="20">Parqueadero (20 m)</button>
+  </div>
+  <div class="sg-out" aria-live="polite">
+    <div><span>Detalle en la zona</span><b data-o="ppm">320 px/m</b></div>
+    <div><span>Qué se puede hacer</span><b data-o="lvl">Identificar</b></div>
+    <div><span>Ancho máximo para identificar</span><b data-o="max">10,2 m</b></div>
+  </div>
+  <p class="sg-status sg-res" data-k="ok" data-o="txt"></p>
+  <ul class="sg-lv" aria-label="Niveles de detalle de referencia">
+    {niveles.map(n => <li data-lv={n.id}><b>{n.t}</b><span>{n.d}</span><em>{n.ppm} px/m o más</em></li>)}
+  </ul>
+  <p class="sg-fine">Niveles de referencia de la norma IEC 62676-4 (edición 2014); ediciones más recientes cambiaron algunos valores. Para placas se revisa que la placa se vea grande en la imagen (como referencia, más de unos 130 píxeles de ancho). Es una estimación con los píxeles a lo ancho de la imagen: la nitidez real también depende de la luz, el lente y la compresión.</p>
+</div>
