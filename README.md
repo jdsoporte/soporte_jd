@@ -44,6 +44,11 @@ Van en `public/img/` (ver lista arriba). Las maquetas de software usan datos fic
 - `wrangler.jsonc` publica la carpeta `dist`.
 - Dominios: `soportejd.com` y `www.soportejd.com`.
 
+## Buscadores y respuestas de IA
+
+- `public/llms.txt`: resumen del negocio para asistentes de IA. Actualizarlo si cambian los servicios.
+- Después de publicar cambios: `node scripts/indexnow.mjs` avisa a Bing y a los demás buscadores que usan IndexNow.
+
 ## Contacto
 
 Soporte JD · Montería, Córdoba, Colombia

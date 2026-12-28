@@ -14,8 +14,8 @@ import { glifos, tipos } from '../data/camaras';
 import { SITE, URL_SEG, wa, municipios, servicios, faqs, items, casos } from '../data/seg';
 import '../styles/seg.css';
 
-const title = 'Seguridad electrónica en Montería y Córdoba | Soporte JD';
-const description = 'Cámaras Hikvision, Dahua y EZVIZ, antivandálicas, cableado, videoporteros, alarmas, telefonía IP y call center con Issabel en Montería y todo Córdoba.';
+const title = 'Cámaras de seguridad en Montería: instalación y soporte | Soporte JD';
+const description = 'Instalación, reparación y soporte de cámaras de seguridad Hikvision, Dahua y EZVIZ en Montería y Córdoba. Cableado, videoporteros, alarmas y telefonía IP.';
 const keywords = [
   'seguridad electrónica Montería', 'cámaras de seguridad Montería', 'instalación de cámaras Montería', 'cámaras Hikvision Montería', 'cámaras Dahua Montería',
   'cámaras EZVIZ Montería', 'cableado estructurado Montería', 'videoporteros Montería', 'cantoneras eléctricas Montería', 'control de acceso Montería',
@@ -49,9 +49,9 @@ const schemas = [
     ],
   },
   {
-    '@context': 'https://schema.org', '@type': 'Service', '@id': `${URL_SEG}#servicio`, name: 'Seguridad electrónica y redes en Montería y Córdoba',
-    serviceType: 'Seguridad electrónica, cableado estructurado y telefonía', provider: prov, areaServed: areaCompleta, url: URL_SEG,
-    description: 'Instalación y reparación de cámaras de seguridad Hikvision, Dahua y EZVIZ (incluidas antivandálicas), cableado estructurado, videoporteros, cantoneras eléctricas, alarmas alámbricas e inalámbricas, plantas telefónicas, telefonía IP y call center con Issabel.',
+    '@context': 'https://schema.org', '@type': 'Service', '@id': `${URL_SEG}#servicio`, name: 'Cámaras de seguridad, redes y telefonía en Montería y Córdoba',
+    serviceType: 'Cámaras de seguridad, seguridad electrónica, cableado estructurado y telefonía', provider: prov, areaServed: areaCompleta, url: URL_SEG,
+    description: 'Instalación, reparación, mantenimiento y soporte de cámaras de seguridad Hikvision, Dahua y EZVIZ (incluidas antivandálicas), cableado estructurado, videoporteros, cantoneras eléctricas, alarmas alámbricas e inalámbricas, plantas telefónicas, telefonía IP y call center con Issabel.',
     hasOfferCatalog: {
       '@type': 'OfferCatalog', name: 'Servicios de seguridad electrónica y redes',
       itemListElement: servicios.map(s => ({ '@type': 'Offer', itemOffered: { '@id': `${URL_SEG}#${s.id}` } })),
@@ -188,8 +188,8 @@ const cuidado = [
     <div>
       <div class="crumbs"><a href="/">Soporte JD</a><span>/</span><span>Seguridad electrónica</span></div>
       <span class="pbadge"><i><Icon name="shield" /></i>Seguridad electrónica y redes</span>
-      <h1>Seguridad electrónica, cableado y telefonía en <em>Montería y todo Córdoba</em>.</h1>
-      <p class="sub">Cámaras Hikvision, Dahua y EZVIZ, cableado estructurado, videoporteros, cantoneras, alarmas, plantas telefónicas, telefonía IP y call center. Lo diseñamos, lo instalamos y lo dejamos funcionando como un solo sistema.</p>
+      <h1>Cámaras de seguridad, cableado y telefonía en <em>Montería y todo Córdoba</em>.</h1>
+      <p class="sub">Instalamos, reparamos y damos soporte a cámaras Hikvision, Dahua y EZVIZ. También cableado estructurado, videoporteros, cantoneras, alarmas, telefonía IP y call center, como un solo sistema.</p>
       <div class="cta">
         <a class="btn o" href={wa('Hola, quiero cotizar seguridad electrónica')} target="_blank" rel="noopener noreferrer"><Icon name="chat" />Cotizar por WhatsApp</a>
         <a class="btn w" href="#cotizar"><Icon name="sliders" />Armar mi solución</a>

@@ -1,0 +1,20 @@
+# Soporte JD
+
+> Empresa de tecnología en Montería (Córdoba, Colombia). Instala, repara y da soporte a cámaras de seguridad, presta soporte técnico de equipos, desarrolla software a la medida, aplicativos y páginas web, y ofrece software propio en la nube.
+
+## Servicios
+
+- [Cámaras de seguridad, cableado, videoporteros, alarmas y telefonía IP](https://soportejd.com/seguridad-electronica/): instalación, reparación y soporte en Montería y todo Córdoba.
+- [Soporte técnico](https://soportejd.com/#servicios): computadores, UPS, servidores, redes y datos.
+- [Software a la medida, aplicativos y páginas web](https://soportejd.com/#medida): desarrollo para negocios.
+
+## Software propio
+
+- [Doret](https://soportejd.com/doret/): inventario, ventas, compras, caja, cartera y facturación electrónica DIAN.
+- [Medicta](https://soportejd.com/medicta/): historias clínicas con inteligencia artificial a partir del dictado de voz.
+- [Mi Menú Digital](https://soportejd.com/menu-digital/): pedidos por enlace o QR, mesas, domicilios, caja y tickets de cocina para restaurantes.
+
+## Contacto
+
+- WhatsApp: +57 301 653 7553 (https://wa.me/573016537553)
+- Ubicación: Montería, Córdoba, Colombia

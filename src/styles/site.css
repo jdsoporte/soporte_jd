@@ -99,6 +99,7 @@ section{padding:112px 0}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(247,147,30,.25)}
 .hero h1{color:#fff;font-size:clamp(40px,5.5vw,76px);font-weight:800;margin:22px 0 18px;letter-spacing:-.045em;line-height:1.03}
 .hero h1 em,.phero h1 em{font-style:normal;background:linear-gradient(95deg,#FFB454,#F7931E 55%,#FFD08A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .h1-k{display:block;font-size:clamp(16px,1.6vw,21px);font-weight:700;letter-spacing:0;line-height:1.35;color:#ffd08a;margin-bottom:14px}
 .hero .sub{font-size:clamp(17px,1.7vw,20.5px);color:#b7c5e6;max-width:680px;margin:0 auto}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 .trust{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;margin-top:24px;font-size:14px;color:#9fb1d6;list-style:none}

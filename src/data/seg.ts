@@ -25,6 +25,7 @@ export const servicios: Servicio[] = [
 ];
 
 export const faqs = [
+  { q: '¿Hacen instalación, soporte y mantenimiento de cámaras de seguridad en Montería?', a: 'Sí. Hacemos instalación de cámaras de seguridad nuevas en Montería y en todo Córdoba, y damos soporte, reparación y mantenimiento a las que ya están instaladas. Escríbenos por WhatsApp con el lugar y lo que necesitas o la falla que tienes.' },
   { q: '¿Qué marcas de cámaras de seguridad instalan en Montería?', a: 'Trabajamos con Hikvision, Dahua y EZVIZ, en las referencias que cada proyecto necesite: sistemas con grabador (DVR, NVR o XVR) y cámaras WiFi. Te ayudamos a elegir según el lugar, lo que quieres ver y tu presupuesto.' },
   { q: '¿Puedo ver las cámaras desde el celular?', a: 'Sí. Hikvision usa la aplicación Hik-Connect, Dahua usa DMSS y EZVIZ tiene su propia aplicación. Con ellas ves las cámaras en vivo, reproduces grabaciones y recibes notificaciones, siempre que el sistema tenga conexión a Internet.' },
   { q: '¿Qué es una cámara antivandálica y cuándo conviene?', a: 'Es una cámara, generalmente tipo domo, con carcasa reforzada que resiste golpes y suele tener protección contra polvo y agua. El índice IK10 equivale a un impacto de 20 julios, y IP66 o IP67 indican resistencia al polvo y al agua. Conviene en calles, fachadas, parqueaderos, escaleras y cualquier punto donde puedan golpearla. Se instala fuera del alcance de la mano y con la base bien fijada.' },

@@ -16,8 +16,8 @@ export interface Props {
 }
 
 const {
-  title = "Soporte JD | Software, cámaras de seguridad y soporte técnico en Montería",
-  description = "Soporte JD en Montería, Córdoba: software propio (Doret, Medicta y Mi Menú Digital), desarrollo de software a la medida, cámaras de seguridad, mantenimiento de UPS, servidores y equipos de cómputo.",
+  title = "Cámaras, software y soporte técnico en Montería | Soporte JD",
+  description = "Instalación y reparación de cámaras de seguridad, soporte técnico, redes, software a la medida, aplicativos y páginas web en Montería y todo Córdoba.",
   image = "https://soportejd.com/logo.jpg",
   schemas = [],
   prod,
@@ -31,7 +31,7 @@ const negocio = {
   "@type": "LocalBusiness",
   "@id": "https://soportejd.com/#negocio",
   "name": "Soporte JD",
-  "description": "Software propio, desarrollo de software a la medida, cámaras de seguridad, cableado estructurado, alarmas, videoporteros, telefonía IP y soporte técnico en Montería y todo Córdoba.",
+  "description": "Cámaras de seguridad, soporte técnico, redes, alarmas, videoporteros, telefonía IP, desarrollo de software a la medida, aplicativos, páginas web y software propio en Montería y todo Córdoba.",
   "url": "https://soportejd.com",
   "logo": "https://soportejd.com/logo.jpg",
   "image": "https://soportejd.com/logo.jpg",
@@ -60,14 +60,30 @@ const negocio = {
     "Alarmas de seguridad alámbricas e inalámbricas",
     "Plantas telefónicas y telefonía IP",
     "Mantenimiento de UPS y servidores",
-    "Redes y datos"
+    "Redes y datos",
+    "Soporte técnico de cámaras de seguridad",
+    "Soporte técnico de computadores",
+    "Desarrollo de aplicativos",
+    "Desarrollo de páginas web"
   ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servicios de Soporte JD",
+    "itemListElement": [
+      ["Instalación, reparación y soporte de cámaras de seguridad", "seguridad-electronica/#camaras"],
+      ["Soporte técnico de computadores, UPS y servidores", "#servicios"],
+      ["Desarrollo de software, aplicativos y páginas web a la medida", "#medida"],
+      ["Cableado estructurado y redes WiFi", "seguridad-electronica/#cableado"],
+      ["Videoporteros, cantoneras eléctricas y alarmas", "seguridad-electronica/#videoporteros"],
+      ["Telefonía IP, troncal SIP y call center con Issabel", "seguridad-electronica/#telefonia"]
+    ].map(([name, ruta]) => ({ "@type": "Offer", "itemOffered": { "@type": "Service", "name": name, "url": `https://soportejd.com/${ruta}` } }))
+  },
   "priceRange": "$$"
 };
 const todos = [negocio, ...schemas];
 ---
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
