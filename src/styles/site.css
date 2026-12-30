@@ -217,6 +217,9 @@ section{padding:112px 0}
 .sc .acts{position:relative;z-index:4}
 .sc .acts .btn{position:relative;z-index:4}
 .sc a.stretch::after{content:"";position:absolute;inset:0;z-index:2}
+.sc-more{position:relative;z-index:4;display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 16px 10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#dbe6ff;font:700 14px/1.35 var(--fd);transition:background .3s,border-color .3s,transform .3s var(--ease)}
+.sc-more .i{flex:none;color:var(--orange);font-size:17px}.sc-more .i:last-child{color:#9fb8f0;transition:transform .3s var(--ease)}
+.sc-more:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.26)}.sc-more:hover .i:last-child{transform:translateX(3px)}
 .sc-v{position:relative;flex:1}
 .sc-d{grid-column:span 12;flex-direction:row;min-height:560px;background:radial-gradient(700px 400px at 90% 0,rgba(36,87,230,.55),transparent 60%),linear-gradient(135deg,#071a45,#0b2766 55%,#12307A);color:#fff}
 .sc-d .sc-t{flex:0 0 44%;padding-bottom:44px;display:flex;flex-direction:column;justify-content:center}
