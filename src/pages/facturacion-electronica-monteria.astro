@@ -1,0 +1,218 @@
+---
+// Página por búsqueda: «facturación electrónica en Montería», «cómo facturar electrónicamente».
+// Los pasos y quiénes están obligados salen de las páginas oficiales de la DIAN (enlazadas abajo).
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import ProductHero from '../components/ProductHero.astro';
+import DemoDoret from '../components/DemoDoret.astro';
+import BuyBar from '../components/BuyBar.astro';
+
+const WA = "https://wa.me/573016537553?text=Hola%2C%20quiero%20facturar%20electr%C3%B3nicamente%20con%20Doret";
+const DIAN_PASOS = "https://micrositios.dian.gov.co/sistema-de-facturacion-electronica/preparate-pasos-para-ser-facturador-electronico/";
+const DIAN_OBLIGADOS = "https://www.dian.gov.co/impuestos/sociedades/Paginas/obligadosfacturar.aspx";
+
+const obligados = [
+  { icon: "store", t: "Comerciantes", d: "Toda persona o empresa que tenga la calidad de comerciante, sea o no contribuyente." },
+  { icon: "invoice", t: "Responsables de IVA", d: "Quienes tienen la responsabilidad 48 en el RUT." },
+  { icon: "users", t: "Profesionales independientes", d: "Quienes ejercen profesiones liberales o prestan servicios afines." },
+  { icon: "building", t: "Régimen Simple", d: "Los contribuyentes del Régimen Simple de Tributación." },
+];
+
+const pasos = [
+  { icon: "users", t: "Actualiza tu RUT", d: "Revisa que el correo del representante legal o de la persona natural esté al día, porque ahí llega el registro de la DIAN." },
+  { icon: "lock", t: "Regístrate en la DIAN", d: "En la sección de habilitación de factura electrónica, como empresa o como persona, y escoge el software con el que vas a facturar." },
+  { icon: "check", t: "Pasa el set de pruebas", d: "Envías facturas de prueba a la DIAN con la numeración de prueba hasta quedar en estado habilitado." },
+  { icon: "tag", t: "Pide tu numeración", d: "Solicitas la autorización de numeración de facturación electrónica y asocias los prefijos a tu software." },
+  { icon: "spark", t: "Empieza a facturar", d: "Indicas la fecha de inicio y desde ahí cada venta sale con su factura electrónica validada por la DIAN." },
+];
+
+const documentos = [
+  { icon: "invoice", t: "Factura electrónica", d: "Con su número y el CUFE a la vista, lista para enviar a tu cliente." },
+  { icon: "calc", t: "Notas crédito y débito", d: "Para anular, devolver o ajustar una factura sin enredos." },
+  { icon: "table", t: "Documento soporte", d: "Para tus compras a proveedores que no facturan." },
+  { icon: "disk", t: "PDF, XML y reporte de IVA", d: "Descarga cada documento y saca el IVA del periodo sin sumar a mano." },
+];
+
+const faqs = [
+  { q: "¿Qué necesito para empezar a facturar electrónicamente?", a: "Según la DIAN: el RUT actualizado, un software de facturación, un certificado de firma digital y un celular con internet. Con Doret el software ya lo tienes, en la nube y sin instalar nada." },
+  { q: "¿Estoy obligado a facturar electrónicamente?", a: "La DIAN obliga a los comerciantes, a los responsables de IVA, a quienes ejercen profesiones liberales y a los contribuyentes del Régimen Simple, entre otros. Las personas naturales tienen criterios propios, como tener más de un establecimiento. Si tienes dudas sobre tu caso, revísalo en la página de obligados de la DIAN o con tu contador." },
+  { q: "¿Qué es el set de pruebas?", a: "Es el paso en que envías facturas de prueba a la DIAN, con una numeración de prueba, hasta que el sistema te marca como habilitado. Después de eso ya facturas de verdad." },
+  { q: "¿Puedo facturar desde el celular?", a: "Sí. Doret funciona en la nube desde el computador, la tablet o el celular, con conexión a internet." },
+  { q: "¿Doret solo sirve para facturar?", a: "No. La misma venta descuenta el inventario, deja la cartera del cliente y se refleja en tu caja y en tus reportes, así no digitas dos veces." },
+];
+
+const schemas = [
+  {
+    "@context": "https://schema.org", "@type": "Service",
+    "name": "Facturación electrónica en Montería",
+    "serviceType": "Software de facturación electrónica DIAN",
+    "description": "Facturación electrónica DIAN con Doret, el software en la nube de Soporte JD: facturas, notas crédito y débito, documentos soporte, inventario y cartera conectados.",
+    "url": "https://soportejd.com/facturacion-electronica-monteria/",
+    "provider": { "@id": "https://soportejd.com/#negocio" },
+    "areaServed": [
+      { "@type": "City", "name": "Montería" },
+      { "@type": "AdministrativeArea", "name": "Córdoba" }
+    ],
+    "inLanguage": "es-CO",
+  },
+  {
+    "@context": "https://schema.org", "@type": "HowTo",
+    "name": "Cómo empezar a facturar electrónicamente en Colombia",
+    "step": pasos.map((p, i) => ({ "@type": "HowToStep", "position": i + 1, "name": p.t, "text": p.d })),
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://soportejd.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Facturación electrónica en Montería", "item": "https://soportejd.com/facturacion-electronica-monteria/" } ] },
+];
+---
+<Layout
+  title="Facturación electrónica en Montería | Doret · Soporte JD"
+  description="Factura electrónica DIAN desde el computador o el celular, con inventario y cartera conectados. Hecho en Montería por Soporte JD."
+  keywords="facturación electrónica Montería, factura electrónica DIAN, cómo facturar electrónicamente, software de facturación electrónica, programa para facturar, facturación electrónica Córdoba, Doret"
+  image="https://soportejd.com/img/software/doret-facturas.jpg"
+  schemas={schemas}
+  prod="doret"
+>
+
+<ProductHero
+  p="doret" icon="invoice" badge="Facturación electrónica DIAN" crumb="Facturación electrónica en Montería"
+  h1={["Facturación electrónica en Montería, ", "sin enredos", " con la DIAN."]}
+  sub="Factura ante la DIAN desde el computador o el celular con Doret, el software en la nube hecho en Montería. Cada factura descuenta tu inventario y deja la cartera al día."
+  cta={{ href: WA, label: "Quiero facturar" }}
+  demo="Probar facturando"
+  pills={["Validada por la DIAN", "Sin instalar nada", "Soporte en Montería"]}
+/>
+
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Antes de empezar</span>
+      <h2>¿Quién tiene que facturar electrónicamente?</h2>
+      <p class="lead">La DIAN obliga a facturar a estos grupos, entre otros. Si tu negocio vende o presta servicios, lo más probable es que estés en uno de ellos.</p>
+    </div>
+    <div class="grid4 reveal">
+      {obligados.map(o => <div class="fc"><div class="ic"><Icon name={o.icon} /></div><h3>{o.t}</h3><p>{o.d}</p></div>)}
+    </div>
+    <p class="note reveal">Las personas naturales tienen criterios propios, como tener más de un establecimiento o ser usuarios aduaneros. Revisa tu caso en la <a href={DIAN_OBLIGADOS} target="_blank" rel="noopener noreferrer">página de obligados a facturar de la DIAN</a>.</p>
+  </div>
+</section>
+
+<section class="sec-alt">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Paso a paso</span>
+      <h2>Cómo empezar a facturar electrónicamente.</h2>
+      <p class="lead">Son cinco pasos ante la DIAN. El software, que es la parte más técnica, ya lo pone Doret.</p>
+    </div>
+    <ol class="fe-steps reveal">
+      {pasos.map((p, i) => (
+        <li>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <i><Icon name={p.icon} /></i>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="src reveal">Pasos tomados de la guía <a href={DIAN_PASOS} target="_blank" rel="noopener noreferrer">«Pasos para ser facturador electrónico» de la DIAN</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Con Doret</span>
+      <h2>Todo lo que le facturas a la DIAN, en un solo sistema.</h2>
+      <p class="lead">Emites cada documento desde el mismo lugar donde vendes, cobras y llevas tu inventario.</p>
+    </div>
+    <figure class="fe-shot reveal">
+      <div class="fe-bar"><b></b><b></b><b></b><span>doret.soportejd.com · Facturación electrónica</span></div>
+      <img src="/img/software/doret-facturas.jpg" width="1600" height="227" loading="lazy" alt="Doret: lista de facturas electrónicas con su estado Aceptada DIAN y botones para imprimir o descargar el ZIP" />
+      <figcaption>Captura del sistema real con clientes y cifras de ejemplo.</figcaption>
+    </figure>
+    <div class="grid4 reveal">
+      {documentos.map(d => <div class="fc"><div class="ic"><Icon name={d.icon} /></div><h3>{d.t}</h3><p>{d.d}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<DemoDoret />
+
+<section class="sec-alt">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">¿Por qué con Soporte JD?</span>
+      <h2>Facturación electrónica con alguien cerca.</h2>
+    </div>
+    <div class="grid3 reveal">
+      <div class="fc"><div class="ic"><Icon name="pin" /></div><h3>Hecho en Montería</h3><p>Doret lo desarrollamos aquí, y nos escribes por WhatsApp a alguien que conoce tu sistema.</p></div>
+      <div class="fc"><div class="ic"><Icon name="cloud" /></div><h3>En la nube</h3><p>Sin instalar nada: entras desde el computador, la tablet o el celular.</p></div>
+      <div class="fc"><div class="ic"><Icon name="box" /></div><h3>Más que facturar</h3><p>Inventario, cartera, caja y reportes conectados a cada factura que emites.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="reveal"><span class="kicker">Preguntas frecuentes</span><h2>Lo que suelen preguntarnos.</h2></div>
+    <div class="reveal">{faqs.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </div>
+</section>
+
+<section class="sec-alt">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Sigue leyendo</span>
+      <h2>Conoce el sistema completo.</h2>
+    </div>
+    <div class="others reveal">
+      <a class="oc2" href="/doret/" style="--c:#2457E6">
+        <i><Icon name="invoice" /></i><b>Doret</b><span>Ventas, compras, inventario, rutas, cartera y facturación electrónica en un solo lugar.</span>
+        <em>Ver Doret <Icon name="arrow" /></em>
+      </a>
+      <a class="oc2" href="/menu-digital/" style="--c:#3340A5">
+        <i><Icon name="menu" /></i><b>Mi Menú Digital</b><span>Para restaurantes: pedidos por QR, mesas, domicilios y comandas a la cocina.</span>
+        <em>Ver Mi Menú Digital <Icon name="arrow" /></em>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-end">
+  <div class="wrap">
+    <h2>¿Listo para facturar electrónicamente?</h2>
+    <p>Escríbenos y te mostramos Doret facturando con los datos de tu negocio. Desde Montería, para todo Córdoba.</p>
+    <div class="acts c">
+      <a class="btn o" href={WA} target="_blank" rel="noopener noreferrer"><Icon name="chat" />Hablar por WhatsApp</a>
+      <a class="btn w" href="#demo"><Icon name="play" />Probar la demo</a>
+    </div>
+  </div>
+</section>
+
+<BuyBar nombre="Facturación electrónica" texto="Doret: factura DIAN, inventario y cartera" href={WA} boton="Quiero facturar" />
+</Layout>
+
+<style>
+  .fe-steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:52px;position:relative}
+  .fe-steps::before{content:"";position:absolute;left:8%;right:8%;top:62px;height:2px;background:linear-gradient(90deg,var(--accsoft),var(--acc),var(--accsoft));opacity:.6}
+  .fe-steps li{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 22px 24px;transition:transform .4s var(--ease),box-shadow .4s}
+  .fe-steps li:hover{transform:translateY(-5px);box-shadow:0 26px 50px -26px rgba(11,29,69,.3)}
+  .fe-steps .n{position:absolute;right:20px;top:16px;font:800 34px var(--fd);letter-spacing:-.04em;color:var(--accsoft)}
+  .fe-steps i{position:relative;width:52px;height:52px;border-radius:16px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:24px;font-style:normal;margin-bottom:18px;box-shadow:0 0 0 6px #fff}
+  .fe-steps h3{font-size:18px;margin-bottom:8px;letter-spacing:-.02em}
+  .fe-steps p{color:var(--mut);font-size:15px}
+  .src{margin-top:22px;font-size:14px;color:var(--mut)}
+  .src a,.note a{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .fe-shot{margin:44px 0 0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px rgba(11,29,69,.35)}
+  .fe-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:#f6f8fc}
+  .fe-bar b{width:10px;height:10px;border-radius:50%;background:#d5dcea}
+  .fe-bar b:nth-child(1){background:#ff6b5f}.fe-bar b:nth-child(2){background:#ffbd2e}.fe-bar b:nth-child(3){background:#28c840}
+  .fe-bar span{margin-left:10px;font:500 11.5px 'JetBrains Mono',monospace;color:var(--mut)}
+  .fe-shot img{display:block;width:100%;height:auto}
+  .fe-shot figcaption{padding:10px 18px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+  .fe-shot+.grid4{margin-top:26px}
+  @media(max-width:1100px){.fe-steps{grid-template-columns:repeat(3,1fr)}.fe-steps::before{display:none}}
+  @media(max-width:760px){.fe-shot{overflow-x:auto}.fe-shot img{min-width:720px}}
+  @media(max-width:760px){.fe-steps{grid-template-columns:1fr}}
+</style>
