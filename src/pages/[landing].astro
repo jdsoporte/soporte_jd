@@ -1,0 +1,134 @@
+---
+// Páginas por búsqueda (software y servicios). El contenido está en src/data/landings.ts.
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import LandingHero from '../components/LandingHero.astro';
+import BuyBar from '../components/BuyBar.astro';
+import DemoDoret from '../components/DemoDoret.astro';
+import DemoMenu from '../components/DemoMenu.astro';
+import DemoMedicta from '../components/DemoMedicta.astro';
+import { landings, waLink, type Landing } from '../data/landings';
+import '../styles/landing.css';
+
+export function getStaticPaths() {
+  return landings.map(l => ({ params: { landing: l.slug }, props: { l } }));
+}
+const { l } = Astro.props as { l: Landing };
+const url = `https://soportejd.com/${l.slug}/`;
+const WA = waLink(l.wa);
+
+const schemas = [
+  {
+    "@context": "https://schema.org", "@type": "Service",
+    "name": l.crumb, "serviceType": l.serviceType, "description": l.description, "url": url,
+    "provider": { "@id": "https://soportejd.com/#negocio" },
+    "areaServed": [{ "@type": "City", "name": "Montería" }, { "@type": "AdministrativeArea", "name": "Córdoba" }],
+    "inLanguage": "es-CO",
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": l.faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://soportejd.com/" },
+    { "@type": "ListItem", "position": 2, "name": l.crumb, "item": url } ] },
+];
+const head = (b: { kicker: string; h2: string; lead?: string }) => b;
+---
+<Layout title={l.title} description={l.description} keywords={l.keywords} image={l.image} schemas={schemas} prod={l.prod}>
+
+<LandingHero icon={l.icon} badge={l.badge} crumb={l.crumb} h1={l.h1} sub={l.sub}
+  cta={{ href: WA, label: l.ctaLabel }} second={l.second} pills={l.pills} visual={l.visual} />
+
+{l.blocks.map(b => {
+  if (b.type === 'demo') return b.which === 'doret' ? <DemoDoret /> : b.which === 'menu' ? <DemoMenu /> : <DemoMedicta />;
+  const h = head(b as any);
+  return (
+    <section id={b.id} class={(b as any).alt ? 'sec-alt' : undefined}>
+      <div class="wrap">
+        <div class="reveal">
+          <span class="kicker">{h.kicker}</span>
+          <h2>{h.h2}</h2>
+          {h.lead && b.type !== 'split' && <p class="lead">{h.lead}</p>}
+        </div>
+
+        {b.type === 'cards' && (
+          <div class={`grid${b.cols} reveal`}>
+            {b.items.map(it => <div class="fc"><div class="ic"><Icon name={it.icon} /></div><h3>{it.t}</h3><p>{it.d}</p></div>)}
+          </div>
+        )}
+        {b.type === 'cards' && b.note && <p class="note reveal">{b.note}</p>}
+
+        {b.type === 'steps' && (
+          <ol class={`lp-steps n${b.items.length} reveal`}>
+            {b.items.map((it, i) => (
+              <li><span class="n">{String(i + 1).padStart(2, '0')}</span><i><Icon name={it.icon} /></i><h3>{it.t}</h3><p>{it.d}</p></li>
+            ))}
+          </ol>
+        )}
+
+        {b.type === 'split' && (
+          <div class="lp-split reveal">
+            <figure class="im lp-split-im"><img src={b.img.src} width={b.img.w} height={b.img.h} loading="lazy" alt={b.img.alt} /><figcaption>{b.img.cap}</figcaption></figure>
+            <div>
+              <p class="lead">{b.lead}</p>
+              <ul class="chk">{b.list.map(t => <li><Icon name="check" />{t}</li>)}</ul>
+              {b.link && <a class="lp-link" href={b.link.href}>{b.link.label} <Icon name="arrow" /></a>}
+            </div>
+          </div>
+        )}
+
+        {b.type === 'compare' && (
+          <div class="compare reveal">
+            <div><span>{b.a}</span><span>{b.b}</span></div>
+            {b.rows.map(([x, y]) => <div><span>{x}</span><span>{y}</span></div>)}
+          </div>
+        )}
+
+        {b.type === 'table' && (
+          <div class="lp-tbl-w reveal">
+            <table class="lp-tbl">
+              <thead><tr>{b.head.map(t => <th>{t}</th>)}</tr></thead>
+              <tbody>{b.rows.map(r => <tr>{r.map((c, i) => i === 0 ? <td><b>{c}</b></td> : <td>{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        )}
+        {b.type === 'table' && b.note && <p class="note reveal">{b.note}</p>}
+      </div>
+    </section>
+  );
+})}
+
+<section>
+  <div class="wrap narrow">
+    <div class="reveal"><span class="kicker">Preguntas frecuentes</span><h2>Lo que suelen preguntarnos.</h2></div>
+    <div class="reveal">{l.faqs.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </div>
+</section>
+
+<section class="sec-alt">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Sigue leyendo</span>
+      <h2>También te puede servir.</h2>
+    </div>
+    <div class="others reveal">
+      {l.rel.map(o => (
+        <a class="oc2" href={o.href} style={`--c:${o.c}`}>
+          <i><Icon name={o.icon} /></i><b>{o.n}</b><span>{o.d}</span>
+          <em>Ver más <Icon name="arrow" /></em>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="cta-end">
+  <div class="wrap">
+    <h2>{l.end.h2}</h2>
+    <p>{l.end.p}</p>
+    <div class="acts c">
+      <a class="btn o" href={WA} target="_blank" rel="noopener noreferrer"><Icon name="chat" />Hablar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<BuyBar nombre={l.crumb} texto={l.bar} href={WA} boton={l.ctaLabel} />
+</Layout>

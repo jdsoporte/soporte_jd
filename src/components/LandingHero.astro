@@ -1,0 +1,56 @@
+---
+// Portada de las páginas por búsqueda. A la derecha va una escena de producto, una foto de un trabajo real
+// o una captura del sistema dentro de un marco de navegador.
+import Icon from './Icon.astro';
+import Scene from './Scene.astro';
+import type { Visual } from '../data/landings';
+export interface Props {
+  icon: string; badge: string; crumb: string; h1: [string, string, string]; sub: string;
+  cta: { href: string; label: string }; second?: { href: string; label: string }; pills: string[]; visual: Visual;
+}
+const { icon, badge, crumb, h1, sub, cta, second, pills, visual } = Astro.props;
+const ext = (h: string) => h.startsWith('http');
+---
+<section class="phero lp-hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/">Soporte JD</a><span>/</span><span>{crumb}</span></div>
+      <span class="pbadge"><i><Icon name={icon} /></i>{badge}</span>
+      <h1>{h1[0]}<em>{h1[1]}</em>{h1[2]}</h1>
+      <p class="sub">{sub}</p>
+      <div class="cta">
+        <a class="btn o" href={cta.href} target={ext(cta.href) ? '_blank' : undefined} rel={ext(cta.href) ? 'noopener noreferrer' : undefined}>{cta.label} <Icon name="arrow" /></a>
+        {second && <a class="btn w" href={second.href}><Icon name="play" />{second.label}</a>}
+      </div>
+      <div class="pill-row">{pills.map(t => <span>{t}</span>)}</div>
+    </div>
+    {visual.kind === 'scene' && <div class="show-stage"><Scene p={visual.p} on /></div>}
+    {visual.kind === 'photo' && (
+      <figure class="lp-photo">
+        <div class="lp-photo-im"><img src={visual.src} width={visual.w} height={visual.h} alt={visual.alt} fetchpriority="high" /></div>
+        <figcaption><i><Icon name={visual.capIcon ?? 'check'} /></i><span><b>{visual.cap}</b><small>{visual.capSub}</small></span></figcaption>
+      </figure>
+    )}
+    {visual.kind === 'shot' && (
+      <figure class="lp-shot">
+        <div class="lp-bar"><b></b><b></b><b></b><span>{visual.url}</span></div>
+        <img src={visual.src} width={visual.w} height={visual.h} alt={visual.alt} fetchpriority="high" />
+      </figure>
+    )}
+    {visual.kind === 'code' && (
+      <figure class="lp-code" aria-hidden="true">
+        <div class="lp-bar"><b></b><b></b><b></b><span>{visual.url}</span></div>
+        <div class="lp-code-b">
+          <aside><i></i><i></i><i></i><i></i></aside>
+          <div>
+            <u class="w60"></u><u class="w90"></u><u class="w75"></u>
+            <div class="lp-tiles"><span><Icon name="chart" /></span><span><Icon name="users" /></span><span><Icon name="box" /></span></div>
+            <u class="w80"></u><u class="w50"></u>
+          </div>
+        </div>
+        <div class="lp-code-chip"><Icon name="code" /><span>{visual.chip}</span></div>
+      </figure>
+    )}
+  </div>
+</section>
